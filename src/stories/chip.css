@@ -1,15 +1,15 @@
 .chip {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-family: 'Quicksand', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    border: 1px solid transparent;
-  }
-  .chip--neutral { background: #eef0f3; color: #3a3f47; }
-  .chip--success { background: #e3f6ea; color: #1e7a45; }
-  .chip--warning { background: #fff3dc; color: #9a6200; }
-  .chip--error   { background: #fde7e9; color: #b3261e; }
-  .chip--selected { border-color: currentColor; }
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+.chip--neutral { background: #F5F5F5; color: #0A0A0A; }
+.chip--success { background: #22AF74; color: #FFFFFF; }
+.chip--warning { background: #F2B030; color: #0A0A0A; }
+.chip--error   { background: #F42020; color: #FFFFFF; }
+.chip--selected { border-color: currentColor; }
