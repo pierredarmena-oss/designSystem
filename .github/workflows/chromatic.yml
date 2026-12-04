@@ -15,11 +15,11 @@ jobs:
   chromatic:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -27,11 +27,16 @@ jobs:
       - name: Installer les dépendances
         run: npm ci
 
+      # On construit le Storybook nous-mêmes avec npm (sinon Chromatic essaie yarn).
+      - name: Construire le Storybook
+        run: npm run build-storybook
+
       - name: Publier le Storybook sur Chromatic
         id: chromatic
         uses: chromaui/action@latest
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          storybookBuildDir: storybook-static
           exitZeroOnChanges: true
 
       - name: Mettre le lien du Storybook dans la PR
