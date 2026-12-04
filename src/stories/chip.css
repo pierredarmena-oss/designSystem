@@ -10,6 +10,6 @@
 }
 .chip--neutral { background: #F5F5F5; color: #0A0A0A; }
 .chip--success { background: #22AF74; color: #FFFFFF; }
-.chip--warning { background: #F2B030; color: #0A0A0A; }
+.chip--warning { background: #F2B030; color: #FFFFFF; } /* text/inverse */
 .chip--error   { background: #F42020; color: #FFFFFF; }
 .chip--selected { border-color: currentColor; }

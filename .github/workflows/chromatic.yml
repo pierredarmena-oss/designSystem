@@ -1,0 +1,50 @@
+# Publie le Storybook sur Chromatic à chaque PR (et à chaque mise à jour de main),
+# puis ajoute en commentaire de la PR le lien vers le Storybook à jour.
+name: Storybook (Chromatic)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  chromatic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      # On construit le Storybook nous-mêmes avec npm (sinon Chromatic essaie yarn).
+      - name: Construire le Storybook
+        run: npm run build-storybook
+
+      - name: Publier le Storybook sur Chromatic
+        id: chromatic
+        uses: chromaui/action@latest
+        with:
+          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          storybookBuildDir: storybook-static
+          exitZeroOnChanges: true
+
+      - name: Mettre le lien du Storybook dans la PR
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STORYBOOK_URL: ${{ steps.chromatic.outputs.storybookUrl }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none \
+            --body "📚 **Storybook de cette PR** : $STORYBOOK_URL"
