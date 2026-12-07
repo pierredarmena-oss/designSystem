@@ -1,0 +1,66 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as NotifStories from './Notif.stories';
+
+<Meta of={NotifStories} />
+
+<Title />
+
+**Status:** on prod · **Figma:** [Design System › Notif](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=5873-6994)
+
+A small round badge that shows a count, placed on an icon, a menu item or a tab to signal unread items, alerts or pending actions.
+
+<Canvas of={NotifStories.Default} />
+
+## Variants
+
+<Canvas of={NotifStories.AllVariants} />
+
+- **blue** (default): general notifications, unread count.
+- **green**: success or confirmed.
+- **orange**: warning or pending.
+- **red**: error or urgent alert.
+- **grey**: inactive, no action needed.
+
+The badge is a circle for one digit and grows for longer numbers.
+
+<Canvas of={NotifStories.Numbers} />
+
+## Usage
+
+### When to use
+
+- To show **how many** items wait for the user: unread messages, pending requests.
+- On top of an icon, a menu item or a tab.
+
+### When not to use
+
+- For text or a status label: use a **Chip**.
+- For an important message: use a banner or a **Toast**.
+
+## Do / Don't
+
+- ✓ Keep the number short: cap it (e.g. "99+").
+- ✓ Match the color to the meaning (red = urgent).
+- ✗ Don't show a badge with 0: hide it.
+- ✗ Don't rely on color alone: the number carries the information.
+
+## Accessibility
+
+- Give the parent element a meaningful label, e.g. "3 unread notifications", or use `ariaLabel`.
+- The number alone is not enough for screen readers out of context.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Background | `text/interactive` · `supporting/success` · `feedback/warning` · `feedback/error` · `action/disabled` |
+| Text | `text/inverse` |
+| Typography | `body/sm-bold` |
+| Radius | `radius/full` |
+| Padding | `spacing/2` horizontal · `spacing/1` vertical |
+
+## Properties
+
+Change the properties below: the badge at the top of the page updates live.
+
+<Controls of={NotifStories.Default} />

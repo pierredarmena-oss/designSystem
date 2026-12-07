@@ -1,0 +1,21 @@
+.notif {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 26px; /* keeps a perfect circle for one digit */
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  font-family: var(--font-family);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--font-weight-bold); /* body/sm-bold */
+  color: var(--color-text-inverse);
+  white-space: nowrap;
+}
+
+.notif--blue   { background: var(--color-text-interactive); }
+.notif--green  { background: var(--color-supporting-success); }
+.notif--orange { background: var(--color-feedback-warning); }
+.notif--red    { background: var(--color-feedback-error); }
+.notif--grey   { background: var(--color-action-disabled); }

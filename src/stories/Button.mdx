@@ -1,0 +1,108 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ButtonStories from './Button.stories';
+
+<Meta of={ButtonStories} />
+
+<Title />
+
+**Status:** on prod · **Figma:** [Design System › Button](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=5866-801)
+
+The main control to trigger an action. Six styles cover the whole hierarchy, from the main call to action to a destructive action.
+
+<Canvas of={ButtonStories.Default} />
+
+## Variants
+
+<Canvas of={ButtonStories.AllVariants} />
+
+### By style
+
+- **primary** (default): filled blue. The main action of the screen.
+- **secondary**: blue outline. An alternative next to a primary.
+- **brand**: gold outline. A brand action, used alone. Never disabled.
+- **text**: blue text, no box. A low-emphasis action ("Cancel", "Learn more").
+- **hyperlink**: underlined text. A link that navigates.
+- **delete**: red text. An irreversible action, always confirmed.
+
+### By size
+
+<Canvas of={ButtonStories.Small} />
+
+- **default**: the usual size, 16px text.
+- **small**: 14px text, for dense areas. Primary, secondary and brand only.
+
+### Loading
+
+<Canvas of={ButtonStories.Loading} />
+
+When a click starts a background action with no loading screen, the label is replaced by a spinner until it ends. The button keeps its size and can't be clicked meanwhile. Primary and secondary only.
+
+### Full width
+
+<Canvas of={ButtonStories.FullWidth} />
+
+On mobile, buttons stretch to the width of the screen. On web, they stop at 448px. Use `fullWidth`.
+
+### Disabled and icons
+
+<Canvas of={ButtonStories.Disabled} />
+<Canvas of={ButtonStories.WithIcons} />
+
+Icons go before or after the label, on primary and secondary buttons of default size only. The label always stays visible.
+
+## Usage
+
+### When to use
+
+- **One primary** per screen, for the main path.
+- **Secondary** next to a primary when there is a real alternative.
+- **Text** for an escape hatch or a "know more" below some content.
+
+### When not to use
+
+- For a link that navigates, prefer **hyperlink** (rendered as a link by developers).
+- Don't use **delete** for a non-destructive action.
+
+## Combinations
+
+**Cancel + Confirm.** Secondary on the left, primary on the right, same width.
+
+<Canvas of={ButtonStories.PairCancelConfirm} />
+
+**Primary + Text below.** One recommended path, with a discreet alternative.
+
+<Canvas of={ButtonStories.PairPrimaryText} />
+
+## Do / Don't
+
+- ✓ Use only one primary button per screen.
+- ✓ Pair delete with a confirmation step.
+- ✗ Don't disable a button without explaining why.
+- ✗ Don't use an icon without a label.
+- ✗ Don't pair brand with a primary on the same level.
+
+## Accessibility
+
+- Rendered as a real `<button>`: focusable, activated with Enter or Space.
+- Disabled uses `aria-disabled`: the button stays focusable, so screen readers can still find it.
+- Icons are decorative: the label carries the meaning.
+- While loading, the button is marked `aria-busy` and can't be clicked.
+- A visible focus ring appears with the keyboard.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Background | `action/default` · `action/disabled` (primary) |
+| Border | `border/default` · `border/subtle` · `border/brand` |
+| Text | `text/inverse` · `text/inverse-disabled` · `text/interactive` · `text/default` · `text/disabled` · `feedback/error` |
+| Typography | `body/md-bold` (default) · `body/sm-bold` (small, text, delete, hyperlink) |
+| Radius | `radius/sm` |
+| Padding | `spacing/4` horizontal · `spacing/2` vertical (default) |
+| Gap | `spacing/2` (default) · `spacing/1` (small) |
+
+## Properties
+
+Change the properties below: the button at the top of the page updates live.
+
+<Controls of={ButtonStories.Default} />

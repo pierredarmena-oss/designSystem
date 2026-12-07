@@ -1,35 +1,58 @@
+import type { ReactNode } from 'react';
+import '../tokens.css';
 import './button.css';
 
 export interface ButtonProps {
-  /** Is this the principal call to action on the page? */
-  primary?: boolean;
-  /** What background color to use */
-  backgroundColor?: string;
-  /** How large should the button be? */
-  size?: 'small' | 'medium' | 'large';
-  /** Button contents */
+  /** Text of the button (Figma `Text`). Always visible, even with icons. */
   label: string;
-  /** Optional click handler */
+  /** Visual style, matching the Figma `Style` property. */
+  style?: 'primary' | 'secondary' | 'brand' | 'text' | 'hyperlink' | 'delete';
+  /** Greyed out and not clickable. Stays focusable for screen readers. */
+  disabled?: boolean;
+  /** `small` = Figma `size=small`. Only for primary, secondary and brand. */
+  size?: 'default' | 'small';
+  /** Icon before the label (Figma `prefix icon`). Primary and secondary, default size only. */
+  prefixIcon?: ReactNode;
+  /** Icon after the label (Figma `suffix icon`). Primary and secondary, default size only. */
+  suffixIcon?: ReactNode;
+  /** Shows a spinner instead of the label while an action runs. Primary and secondary only. Not clickable meanwhile. */
+  loading?: boolean;
+  /** Stretches to the width of its container (mobile), up to 448px (web). */
+  fullWidth?: boolean;
+  /** Called on click. Not called when disabled or loading. */
   onClick?: () => void;
 }
 
-/** Primary UI component for user interaction */
+const sizable = ['primary', 'secondary', 'brand'];
+
 export const Button = ({
-  primary = false,
-  size = 'medium',
-  backgroundColor,
   label,
-  ...props
+  style = 'primary',
+  disabled = false,
+  size = 'default',
+  prefixIcon,
+  suffixIcon,
+  loading = false,
+  fullWidth = false,
+  onClick,
 }: ButtonProps) => {
-  const mode = primary ? 'storybook-button--primary' : 'storybook-button--secondary';
+  const small = size === 'small' && sizable.includes(style);
+  const busy = loading && (style === 'primary' || style === 'secondary');
+  const classes = ['btn', `btn--${style}`, small && 'btn--small', disabled && 'btn--disabled', busy && 'btn--loading', fullWidth && 'btn--full']
+    .filter(Boolean)
+    .join(' ');
   return (
     <button
       type="button"
-      className={['storybook-button', `storybook-button--${size}`, mode].join(' ')}
-      style={{ backgroundColor }}
-      {...props}
+      className={classes}
+      aria-disabled={disabled || busy || undefined}
+      aria-busy={busy || undefined}
+      onClick={disabled || busy ? undefined : onClick}
     >
+      {busy && <span className="btn__spinner" aria-hidden="true" />}
+      {prefixIcon && <span className="btn__icon">{prefixIcon}</span>}
       {label}
+      {suffixIcon && <span className="btn__icon">{suffixIcon}</span>}
     </button>
   );
 };

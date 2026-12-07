@@ -1,30 +1,78 @@
-.storybook-button {
-  display: inline-block;
-  cursor: pointer;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
   border: 0;
-  border-radius: 3em;
-  font-weight: 700;
-  line-height: 1;
-  font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-}
-.storybook-button--primary {
-  background-color: #e63946;
-  color: white;
-}
-.storybook-button--secondary {
-  box-shadow: rgba(0, 0, 0, 0.15) 0px 0px 0px 1px inset;
-  background-color: transparent;
-  color: #333;
-}
-.storybook-button--small {
-  padding: 10px 16px;
-  font-size: 12px;
-}
-.storybook-button--medium {
-  padding: 11px 20px;
-  font-size: 14px;
-}
-.storybook-button--large {
-  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  background: none;
+  font-family: var(--font-family);
   font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--font-weight-bold); /* body/md-bold */
+  white-space: nowrap;
+  cursor: pointer;
 }
+.btn:focus-visible { outline: 2px solid var(--color-action-default); outline-offset: 2px; }
+.btn__icon { display: inline-flex; }
+
+/* Small size (primary, secondary, brand) */
+.btn--small {
+  gap: var(--space-1);
+  min-height: 28px;
+  padding-block: 0;
+  font-size: 14px;
+  line-height: 20px; /* body/sm-bold */
+}
+
+/* Styles. Outlines use an inset shadow so the border does not change the size. */
+.btn--primary   { background: var(--color-action-default); color: var(--color-text-inverse); }
+.btn--secondary { box-shadow: inset 0 0 0 1px var(--color-border-default); color: var(--color-text-interactive); }
+.btn--brand     { box-shadow: inset 0 0 0 1px var(--color-border-brand); color: var(--color-text-default); }
+
+/* Text-like styles: no box, 14px text */
+.btn--text, .btn--delete, .btn--hyperlink {
+  min-height: 28px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.btn--text      { color: var(--color-text-interactive); }
+.btn--delete    { color: var(--color-feedback-error); }
+.btn--hyperlink { color: var(--color-text-default); line-height: 24px; min-height: 24px; text-decoration: underline; gap: var(--space-1); }
+
+/* Disabled */
+.btn--disabled { cursor: not-allowed; }
+.btn--primary.btn--disabled   { background: var(--color-action-disabled); color: var(--color-text-inverse-disabled); }
+.btn--secondary.btn--disabled { box-shadow: inset 0 0 0 1px var(--color-border-subtle); color: var(--color-text-disabled); }
+.btn--brand.btn--disabled,
+.btn--text.btn--disabled,
+.btn--delete.btn--disabled,
+.btn--hyperlink.btn--disabled { color: var(--color-text-disabled); }
+
+/* Full width: stretches on mobile, capped on web */
+.btn--full { width: 100%; max-width: 448px; }
+
+/* Loading: the label stays (hidden) so the button keeps its size */
+.btn--loading { position: relative; cursor: progress; color: transparent; }
+.btn--loading .btn__icon { visibility: hidden; }
+.btn__spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--btn-spinner, currentColor);
+  border-right-color: transparent;
+  animation: btn-spin 0.8s linear infinite;
+}
+.btn--small .btn__spinner { width: 16px; height: 16px; }
+.btn--primary   { --btn-spinner: var(--color-text-inverse); }
+.btn--secondary { --btn-spinner: var(--color-text-interactive); }
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .btn__spinner { animation-duration: 2.4s; } }
