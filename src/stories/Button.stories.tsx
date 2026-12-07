@@ -1,51 +1,99 @@
-import preview from '../../.storybook/preview';
-
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Fragment } from 'react';
 import { fn } from 'storybook/test';
-
 import { Button } from './Button';
+import { Star } from '../icons/Star';
+import { Check } from '../icons/Check';
 
-// More on how to set up stories at: https://storybook.js.org/docs/writing-stories#default-export
-const meta = preview.meta({
+const meta = {
   title: 'Example/Button',
   component: Button,
-  parameters: {
-    // Optional parameter to center the component in the Canvas. More info: https://storybook.js.org/docs/configure/story-layout
-    layout: 'centered',
-  },
-  // This component will have an automatically generated Autodocs entry: https://storybook.js.org/docs/writing-docs/autodocs
-  tags: ['autodocs'],
-  // More on argTypes: https://storybook.js.org/docs/api/arg-types
   argTypes: {
-    backgroundColor: { control: 'color' },
+    // Same values as the Figma properties
+    style: { control: 'inline-radio', options: ['primary', 'secondary', 'brand', 'text', 'hyperlink', 'delete'] },
+    size: { control: 'inline-radio', options: ['default', 'small'] },
+    disabled: { control: 'boolean' },
+    // Figma has an on/off toggle for each icon: here you pick "none" or the Figma placeholder icon
+    prefixIcon: { control: 'inline-radio', options: ['none', 'star'], mapping: { none: undefined, star: <Star /> } },
+    suffixIcon: { control: 'inline-radio', options: ['none', 'check'], mapping: { none: undefined, check: <Check /> } },
+    onClick: { table: { disable: true } },
   },
-  // Use `fn` to spy on the onClick arg, which will appear in the actions panel once invoked: https://storybook.js.org/docs/essentials/actions#story-args
-  args: { onClick: fn() },
-});
+  args: { label: 'Button', style: 'primary', size: 'default', disabled: false, onClick: fn() },
+} satisfies Meta<typeof Button>;
 
-// More on writing stories with args: https://storybook.js.org/docs/writing-stories/args
-export const Primary = meta.story({
-  args: {
-    primary: true,
-    label: 'Button',
-  },
-});
+export default meta;
+type Story = StoryObj<typeof meta>;
 
-export const Secondary = meta.story({
-  args: {
-    label: 'Button',
-  },
-});
+// Default = primary, default size: the Figma default. Use its controls to try every option.
+export const Default: Story = {};
 
-export const Large = meta.story({
-  args: {
-    size: 'large',
-    label: 'Button',
-  },
-});
+// By style
+export const Primary: Story = { args: { style: 'primary' } };
+export const Secondary: Story = { args: { style: 'secondary' } };
+export const Brand: Story = { args: { style: 'brand' } };
+export const Text: Story = { args: { style: 'text' } };
+export const Hyperlink: Story = { args: { style: 'hyperlink' } };
+export const Delete: Story = { args: { style: 'delete', label: 'Delete' } };
 
-export const Small = meta.story({
-  args: {
-    size: 'small',
-    label: 'Button',
-  },
-});
+// By size and state
+export const Small: Story = { args: { size: 'small' } };
+export const Disabled: Story = { args: { disabled: true } };
+export const WithIcons: Story = { name: 'With icons', args: { prefixIcon: <Star />, suffixIcon: <Check /> } };
+
+const styles = ['primary', 'secondary', 'brand', 'text', 'hyperlink', 'delete'] as const;
+const rows = [
+  { name: 'default', size: 'default', disabled: false },
+  { name: 'disabled', size: 'default', disabled: true },
+  { name: 'small', size: 'small', disabled: false },
+  { name: 'small disabled', size: 'small', disabled: true },
+] as const;
+
+// Only the 13 combinations drawn in Figma
+const inFigma = (s: string, size: string, disabled: boolean) =>
+  (size === 'default' || ['primary', 'secondary', 'brand'].includes(s)) && (!disabled || ['primary', 'secondary'].includes(s));
+
+export const AllVariants: Story = {
+  name: 'All variants',
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'max-content repeat(6, max-content)', gap: 16, alignItems: 'center', fontFamily: 'sans-serif', fontSize: 12, color: '#737373' }}>
+      <span />
+      {styles.map((s) => <span key={s}>{s}</span>)}
+      {rows.map((row) => (
+        <Fragment key={row.name}>
+          <span style={{ paddingRight: 8 }}>{row.name}</span>
+          {styles.map((s) => (
+            <div key={s}>
+              {inFigma(s, row.size, row.disabled) && <Button label="Button" style={s} size={row.size} disabled={row.disabled} />}
+            </div>
+          ))}
+        </Fragment>
+      ))}
+    </div>
+  ),
+};
+
+// ─── Combinations ───────────────────────────────────────────
+// From the spec's "Combinations" table.
+
+const screen = { width: 358, display: 'flex', gap: 'var(--space-4)', fontFamily: 'var(--font-family)' } as const;
+const full = { flex: 1, display: 'flex' } as const;
+
+export const PairCancelConfirm: Story = {
+  name: 'Combination: Cancel + Confirm',
+  render: () => (
+    <div style={screen}>
+      <div style={full}><Button label="Annuler" style="secondary" /></div>
+      <div style={full}><Button label="Confirmer" /></div>
+    </div>
+  ),
+};
+
+export const PairPrimaryText: Story = {
+  name: 'Combination: Primary + Text below',
+  render: () => (
+    <div style={{ ...screen, flexDirection: 'column', alignItems: 'center' }}>
+      <div style={{ width: '100%', display: 'flex' }}><Button label="Continuer" /></div>
+      <Button label="Plus tard" style="text" />
+    </div>
+  ),
+};
