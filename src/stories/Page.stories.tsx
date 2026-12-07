@@ -12,7 +12,7 @@ const meta = preview.meta({
     layout: 'fullscreen',
     // Le test « LoggedIn » clique sur un bouton : en côte à côte il y en aurait deux.
     // Cette page d'exemple (couleurs en dur) est donc capturée en light seulement.
-    chromatic: { modes: { light: { theme: 'light' } } },
+    chromatic: { modes: { 'light + dark': { disable: true }, light: { theme: 'light' } } },
   },
 });
 
