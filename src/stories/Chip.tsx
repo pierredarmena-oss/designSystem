@@ -6,7 +6,7 @@ export interface ChipProps {
   label: string;
   /** Color of the chip, matching the Figma `Status` property. */
   status?: 'blue' | 'green' | 'orange' | 'red' | 'grey' | 'neutral';
-  /** Size of the chip. `small` = Figma `Size=Md`, `big` = Figma `Size=Sm`. */
+  /** Size of the chip. `big` (default) = Figma `Size=Sm`, `small` = Figma `Size=Md`. */
   size?: 'small' | 'big';
   /** Adds an outline in the text color. Code only (not in Figma). */
   selected?: boolean;
@@ -14,7 +14,7 @@ export interface ChipProps {
   ariaLabel?: string;
 }
 
-export const Chip = ({ label, status = 'blue', size = 'small', selected = false, ariaLabel }: ChipProps) => {
+export const Chip = ({ label, status = 'blue', size = 'big', selected = false, ariaLabel }: ChipProps) => {
   return (
     <span className={`chip chip--${status} chip--${size}${selected ? ' chip--selected' : ''}`} aria-label={ariaLabel}>
       {label}
