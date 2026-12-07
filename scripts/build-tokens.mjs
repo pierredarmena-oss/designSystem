@@ -1,30 +1,15 @@
 // Transforme l'export Figma (tokens/tokens.json, plugin TokensBruecke)
-// en variables CSS (src/tokens.css). Lancé tout seul avant Storybook.
+// en variables CSS (src/tokens.css), puis écrit les pages Foundations
+// de Storybook (src/foundations/*.mdx). Lancé tout seul avant Storybook.
 // Ne modifie pas src/tokens.css à la main : il est recréé à chaque fois.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { PREFIXES, cssName, shadowName, shadowCss } from './tokens-lib.mjs';
+import { buildFoundations } from './build-foundations.mjs';
 
-// Collection Figma -> début du nom de la variable CSS.
-// Une collection absente de cette liste est ignorée (ex. Text string).
-const PREFIXES = {
-  'Primitives colors': 'color',
-  'Semantic colors': 'color',
-  Spacing: 'space',
-  'Border radius': 'radius',
-};
 const DARK_MODE = 'Dark';
 
 const tokens = JSON.parse(readFileSync('tokens/tokens.json', 'utf8'));
 const manual = readFileSync('tokens/manual.css', 'utf8');
-
-// "pro account" ou "cardPro" -> "pro-account", "card-pro"
-const kebab = (s) =>
-  String(s)
-    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-    .replace(/[\s_/]+/g, '-')
-    .toLowerCase();
-
-const cssName = (collection, path) =>
-  `--${[PREFIXES[collection], ...path].map(kebab).join('-')}`;
 
 // "{Primitives colors.neutral.n950}" -> "var(--color-neutral-n950)"
 function toCss(value) {
@@ -59,6 +44,12 @@ for (const [collection, group] of Object.entries(tokens)) {
   sections.push(section);
 }
 
+// Ombres : styles d'effet Figma (pas des variables, donc pas de mode sombre).
+const shadows = { title: 'Effect styles', light: [], dark: [] };
+for (const [name, node] of Object.entries(tokens['Effect-styles']?.shadow ?? {}))
+  if (node?.$type === 'shadow') shadows.light.push(`  ${shadowName([name])}: ${shadowCss(node.$value)};`);
+if (shadows.light.length) sections.push(shadows);
+
 const block = (key) =>
   sections
     .filter((s) => s[key].length)
@@ -80,3 +71,6 @@ ${manual}`;
 
 writeFileSync('src/tokens.css', css);
 console.log(`src/tokens.css généré (${sections.length} collections).`);
+
+const pages = buildFoundations(tokens);
+console.log(`Pages Foundations générées (${pages} pages dans src/foundations).`);

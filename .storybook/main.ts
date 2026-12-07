@@ -19,5 +19,9 @@ export default defineMain({
       },
     },
   ],
-  "framework": "@storybook/react-vite"
+  "framework": "@storybook/react-vite",
+  // Ordre du menu : Foundations avant les composants.
+  storySorts: [
+    { order: ['Foundations', ['Colors', 'Typography', 'Spacing', 'Radius', 'Shadow'], '*'] },
+  ],
 });
