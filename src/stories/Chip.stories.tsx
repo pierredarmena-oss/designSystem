@@ -16,18 +16,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-export const Blue: Story = { args: { label: 'Catégorie', status: 'blue' } };
-export const Green: Story = { args: { label: 'Validé', status: 'green' } };
-export const Orange: Story = { args: { label: 'En attente', status: 'orange' } };
-export const Red: Story = { args: { label: 'Refusé', status: 'red' } };
-export const Grey: Story = { args: { label: 'Archivé', status: 'grey' } };
-
-export const Neutral: Story = { args: { label: 'Brouillon', status: 'neutral' } };
-export const Selected: Story = { args: { label: 'Filtre', status: 'neutral', selected: true } };
-
-export const Small: Story = { args: { label: 'Small', size: 'small' } };
-export const Big: Story = { args: { label: 'Big', size: 'big' } };
-
 const statuses = ['blue', 'green', 'orange', 'red', 'grey'] as const;
 
 export const AllVariants: Story = {

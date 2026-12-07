@@ -1,4 +1,4 @@
-import { Meta, Title, Canvas, Controls, Story } from '@storybook/addon-docs/blocks';
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as ChipStories from './Chip.stories';
 
 <Meta of={ChipStories} />
@@ -7,138 +7,43 @@ import * as ChipStories from './Chip.stories';
 
 **Status:** on prod · **Figma:** [Design System › Chips](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=5873-6893)
 
-<Canvas of={ChipStories.AllVariants} />
-
-## Description
-
-The Chip component is a versatile UI element that displays information in a compact format. It is commonly used to represent tags, categories, or a status attached to an item (a request that is pending, a document that has been validated, a payment that failed).
-
-A chip is read, not clicked: it qualifies the content next to it. Its color carries the meaning at a glance, and its label makes that meaning explicit for everyone.
+A compact label that shows a tag, a category or a status next to the content it describes. A chip is read, not clicked.
 
 ## Properties
-
-Try every property live in the playground below.
 
 <Canvas of={ChipStories.Playground} />
 <Controls of={ChipStories.Playground} />
 
-| Property | Values | Default | Figma |
-|---|---|---|---|
-| `label` | text | — | text layer |
-| `status` | `blue` · `green` · `orange` · `red` · `grey` · `neutral` | `blue` | `Status` (`neutral` is code only) |
-| `size` | `small` · `big` | `small` | `Size` (`Md` = small, `Sm` = big) |
-| `selected` | `true` · `false` | `false` | — (code only) |
-| `ariaLabel` | text | — | — |
-
-> ℹ️ In Figma, `Size=Md` is the smaller chip (20px high) and `Size=Sm` is the bigger one (28px high). The code uses `small` and `big` so the name matches what you see.
-
-## States & Variants
+## Variants
 
 <Canvas of={ChipStories.AllVariants} />
 
-### By status
-
-**Blue (`action/default`)** is the default chip. Use it for neutral information or a tag that has no particular status, such as a category.
-
-<Canvas of={ChipStories.Blue} />
-
-**Green (`feedback/success`)** tells the user that something went well: a request was approved, a step is complete, a payment went through.
-
-<Canvas of={ChipStories.Green} />
-
-**Orange (`feedback/warning`)** signals something that needs attention but is not blocking: an item waiting for review, a deadline coming soon.
-
-<Canvas of={ChipStories.Orange} />
-
-**Red (`feedback/error`)** signals a problem the user must know about: a refused request, a failed action, a missing document.
-
-<Canvas of={ChipStories.Red} />
-
-**Grey (`action/disabled`)** marks something inactive or no longer relevant, such as an archived item.
-
-<Canvas of={ChipStories.Grey} />
-
-### Code only (not in Figma)
-
-These two options exist in the code but not in the Figma component yet.
-
-**Neutral** has a light grey background (`bg/subtle`) and dark text (`text/default`). Use it for a draft or a tag that should stay discreet.
-
-<Canvas of={ChipStories.Neutral} />
-
-**Selected** adds a 1px outline in the text color, for a chip used as an active filter. The outline is drawn inside the chip, so its height does not change.
-
-<Canvas of={ChipStories.Selected} />
-
-### By size
-
-**Small** is the default. It is 20px high, with Quicksand Medium text and no vertical padding. It fits inside lists, tables and cards where many chips sit next to other content.
-
-<Canvas of={ChipStories.Small} />
-
-**Big** is 28px high, with Quicksand Bold text and 4px of vertical padding. Use it when the status is the main information of the area, or in dense or dark contexts.
-
-<Canvas of={ChipStories.Big} />
+- **blue**: default, neutral information or category.
+- **green**: success.
+- **orange**: warning, needs attention.
+- **red**: error.
+- **grey**: disabled or inactive.
+- **small** (default) for lists, tables and cards. **big** for stronger emphasis.
 
 ## Tokens
 
-### Colors
-
-| Role | Token | Hex |
-|---|---|---|
-| Blue background | `action/default` | <span style={{display:'inline-block',width:12,height:12,borderRadius:3,background:'#89ADF7',marginRight:6}} />`#89ADF7` |
-| Green background | `feedback/success` | <span style={{display:'inline-block',width:12,height:12,borderRadius:3,background:'#22AF74',marginRight:6}} />`#22AF74` |
-| Orange background | `feedback/warning` | <span style={{display:'inline-block',width:12,height:12,borderRadius:3,background:'#F2B030',marginRight:6}} />`#F2B030` |
-| Red background | `feedback/error` | <span style={{display:'inline-block',width:12,height:12,borderRadius:3,background:'#F42020',marginRight:6}} />`#F42020` |
-| Grey background | `action/disabled` | <span style={{display:'inline-block',width:12,height:12,borderRadius:3,background:'#D4D4D4',marginRight:6}} />`#D4D4D4` |
-| Neutral background (code only) | `bg/subtle` | <span style={{display:'inline-block',width:12,height:12,borderRadius:3,background:'#F5F5F5',border:'1px solid #ccc',marginRight:6}} />`#F5F5F5` |
-| Neutral text (code only) | `text/default` | <span style={{display:'inline-block',width:12,height:12,borderRadius:3,background:'#0A0A0A',marginRight:6}} />`#0A0A0A` |
-| Text (all other styles) | `text/inverse` | <span style={{display:'inline-block',width:12,height:12,borderRadius:3,background:'#FFFFFF',border:'1px solid #ccc',marginRight:6}} />`#FFFFFF` |
-
-### Typography
-
-| Size | Token | Font | Weight | Size | Line height |
-|---|---|---|---|---|---|
-| Small | `body/sm` | Quicksand | Medium (500) | 14px | 20px |
-| Big | `body/sm-bold` | Quicksand | Bold (700) | 14px | 20px |
-
-### Spacing & shape
-
-| Property | Token | Value |
-|---|---|---|
-| Border radius | `radius.lg` | 20px |
-| Horizontal padding | `spacing.3` | 12px |
-| Vertical padding (small) | none | 0px |
-| Vertical padding (big) | `spacing.1` | 4px |
-| Height (small / big) | — | 20px / 28px |
+| Element | Token |
+|---|---|
+| Background | `action/default` · `feedback/success` · `feedback/warning` · `feedback/error` · `action/disabled` |
+| Text | `text/inverse` |
+| Typography | `body/sm` (small) · `body/sm-bold` (big) |
+| Radius | `radius/lg` |
+| Padding | `spacing/3` horizontal · `spacing/1` vertical (big) |
 
 ## Accessibility
 
-- Never rely on color alone: every chip must have a text label that says the status in words.
-- Use the `ariaLabel` prop when the label is not clear out of context, for example `ariaLabel="Status: pending"` on a chip that only says "Pending".
-- A chip is not interactive: it is a `<span>`, not a button, and it does not receive keyboard focus.
-- Text must keep enough contrast with its background (WCAG AA: 4.5:1 for 14px text).
+- Always show a text label: never rely on color alone.
+- Use `ariaLabel` when the label is not clear out of context.
+- Text must keep sufficient contrast with the background.
 
-> ⚠️ **Contrast check.** White text (`text/inverse`) on the current backgrounds does not reach 4.5:1: blue 2.2:1, green 2.8:1, orange 1.9:1, red 4.1:1, grey 1.5:1. Open the **Accessibility** tab of each story to see the details.
+## Do / Don't
 
-```jsx
-<Chip label="Pending" status="orange" ariaLabel="Status: pending" />
-```
-
-## Do
-
-- ✓ Use chips to represent tags, categories, or status information.
-- ✓ Keep chip labels concise (1–2 words).
-- ✓ Use the semantically correct color for the context (red for errors, green for success).
-- ✓ Use the **big** size when you need stronger visual emphasis or in dense or dark contexts.
-
-## Don't
-
-- ✗ Don't use chips for primary actions: use a Button instead.
-- ✗ Don't put long text inside chips.
-- ✗ Don't mix chip styles inconsistently within the same context.
-- ✗ Don't rely on chip color alone to convey status: always include a text label.
-
-## Known issue
-
-The white text (`text/inverse`) does not reach the WCAG AA contrast ratio on most chip colors. The code follows Figma as it is today: the fix has to be decided in Figma first (darker backgrounds, or dark text on light colors), then mirrored here.
+- ✓ Use chips for tags, categories or status. Keep labels to 1–2 words.
+- ✓ Match the color to the meaning (red = error, green = success).
+- ✗ Don't use a chip as a button.
+- ✗ Don't mix chip styles inconsistently in the same context.
