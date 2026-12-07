@@ -7,7 +7,39 @@ import * as ChipStories from './Chip.stories';
 
 **Status:** on prod · **Figma:** [Design System › Chips](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=5873-6893)
 
-A compact label that shows a tag, a category or a status next to the content it describes. A chip is read, not clicked.
+A compact label that highlights a key piece of information, most often a price or a marketing benefit, inside a card or a page. A chip is read, not clicked.
+
+## Usage
+
+### When to use
+
+- To **highlight an amount** the user cares about: an available balance, a price, a sum being collected.
+- To **highlight a marketing benefit** on an option: "Gratuit", "-20 %", "Nouveau".
+- Less often, to flag a **warning or error** on an item (orange or red), when it complements the main message.
+
+### When not to use
+
+- For an action the user can click: use a **Button**.
+- As the main way to alert the user: use a banner or an inline message, and keep the chip as a complement.
+- For long text: a chip holds 1–2 words or one amount.
+
+## In context
+
+**Amount card.** Place the chip on the right of the card, under a short caption. Use blue for the amount that matters (available), grey for the secondary one (used).
+
+<Canvas of={ChipStories.InContextAmountCard} />
+
+**Delivery option.** Place the chip at the end of the row, vertically centered, to highlight the benefit of the option.
+
+<Canvas of={ChipStories.InContextDeliveryOption} />
+
+**List row.** Align the chip with the title of the row, on the right, to show the amount tied to that line.
+
+<Canvas of={ChipStories.InContextListRow} />
+
+**Warning (less common).** Use orange or red only when the status needs attention, next to the item it concerns. Pair it with a clear text label.
+
+<Canvas of={ChipStories.InContextWarning} />
 
 ## Properties
 
@@ -52,7 +84,7 @@ A compact label that shows a tag, a category or a status next to the content it 
 
 ## Do / Don't
 
-- ✓ Use chips for tags, categories or status. Keep labels to 1–2 words.
+- ✓ Use chips to highlight an amount, a benefit or a status. Keep labels to 1–2 words or one amount.
 - ✓ Match the color to the meaning (red = error, green = success).
 - ✗ Don't use a chip as a button.
 - ✗ Don't mix chip styles inconsistently in the same context.
