@@ -4,12 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "tokens": "node scripts/build-tokens.mjs",
+    "dev": "node scripts/build-tokens.mjs && vite",
+    "build": "node scripts/build-tokens.mjs && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "storybook": "node scripts/build-tokens.mjs && storybook dev -p 6006",
+    "build-storybook": "node scripts/build-tokens.mjs && storybook build"
   },
   "dependencies": {
     "react": "^19.3.1",
