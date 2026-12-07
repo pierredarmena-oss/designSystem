@@ -38,6 +38,8 @@ jobs:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           storybookBuildDir: storybook-static
           exitZeroOnChanges: true
+          # Sur main, les changements sont acceptés d'office : main devient la référence.
+          autoAcceptChanges: main
 
       - name: Mettre le lien du Storybook dans la PR
         if: github.event_name == 'pull_request'
