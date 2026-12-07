@@ -1,0 +1,12 @@
+/* Tokens écrits à la main : ils ne sont pas des variables Figma
+   (l'ombre est un style d'effet, la police un style de texte).
+   Ce bloc est recopié tel quel à la fin de src/tokens.css. */
+:root {
+  /* Ombre */
+  --shadow-md: 0 2px 6px 1px rgba(0, 0, 0, 0.12);
+
+  /* Typo */
+  --font-family: 'Quicksand', sans-serif;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+}
