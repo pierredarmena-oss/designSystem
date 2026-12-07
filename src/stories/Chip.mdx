@@ -9,6 +9,28 @@ import * as ChipStories from './Chip.stories';
 
 A compact label that highlights a key piece of information, most often a price or a marketing benefit, inside a card or a page. A chip is read, not clicked.
 
+<Canvas of={ChipStories.Default} />
+
+## Variants
+
+<Canvas of={ChipStories.AllVariants} />
+
+### By status
+
+- **blue** (default): neutral information or category.
+- **green**: success.
+- **orange**: warning, needs attention.
+- **red**: error.
+- **grey**: disabled or inactive.
+
+### By size
+
+<Canvas of={ChipStories.Small} />
+<Canvas of={ChipStories.Big} />
+
+- **small** (default): for lists, tables and cards. Medium text.
+- **big**: stronger emphasis. Bold text.
+
 ## Usage
 
 ### When to use
@@ -39,30 +61,18 @@ Rebuilt from the Figma frames, with the real Chip component.
 
 <Canvas of={ChipStories.InContextScreen} />
 
-## Properties
+## Do / Don't
 
-<Canvas of={ChipStories.Default} />
-<Controls of={ChipStories.Default} />
+- ✓ Use chips to highlight an amount, a benefit or a status. Keep labels to 1–2 words or one amount.
+- ✓ Match the color to the meaning (red = error, green = success).
+- ✗ Don't use a chip as a button.
+- ✗ Don't mix chip styles inconsistently in the same context.
 
-## Variants
+## Accessibility
 
-<Canvas of={ChipStories.AllVariants} />
-
-### By status
-
-- **blue** (default): neutral information or category.
-- **green**: success.
-- **orange**: warning, needs attention.
-- **red**: error.
-- **grey**: disabled or inactive.
-
-### By size
-
-<Canvas of={ChipStories.Small} />
-<Canvas of={ChipStories.Big} />
-
-- **small** (default): for lists, tables and cards. Medium text.
-- **big**: stronger emphasis. Bold text.
+- Always show a text label: never rely on color alone.
+- Use `ariaLabel` when the label is not clear out of context.
+- Text must keep sufficient contrast with the background.
 
 ## Tokens
 
@@ -74,15 +84,8 @@ Rebuilt from the Figma frames, with the real Chip component.
 | Radius | `radius/lg` |
 | Padding | `spacing/3` horizontal · `spacing/1` vertical (big) |
 
-## Accessibility
+## Properties
 
-- Always show a text label: never rely on color alone.
-- Use `ariaLabel` when the label is not clear out of context.
-- Text must keep sufficient contrast with the background.
+Change the properties below: the chip at the top of the page updates live.
 
-## Do / Don't
-
-- ✓ Use chips to highlight an amount, a benefit or a status. Keep labels to 1–2 words or one amount.
-- ✓ Match the color to the meaning (red = error, green = success).
-- ✗ Don't use a chip as a button.
-- ✗ Don't mix chip styles inconsistently in the same context.
+<Controls of={ChipStories.Default} />
