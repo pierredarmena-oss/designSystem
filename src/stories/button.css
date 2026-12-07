@@ -52,3 +52,27 @@
 .btn--text.btn--disabled,
 .btn--delete.btn--disabled,
 .btn--hyperlink.btn--disabled { color: var(--color-text-disabled); }
+
+/* Full width: stretches on mobile, capped on web */
+.btn--full { width: 100%; max-width: 448px; }
+
+/* Loading: the label stays (hidden) so the button keeps its size */
+.btn--loading { position: relative; cursor: progress; color: transparent; }
+.btn--loading .btn__icon { visibility: hidden; }
+.btn__spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--btn-spinner, currentColor);
+  border-right-color: transparent;
+  animation: btn-spin 0.8s linear infinite;
+}
+.btn--small .btn__spinner { width: 16px; height: 16px; }
+.btn--primary   { --btn-spinner: var(--color-text-inverse); }
+.btn--secondary { --btn-spinner: var(--color-text-interactive); }
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .btn__spinner { animation-duration: 2.4s; } }

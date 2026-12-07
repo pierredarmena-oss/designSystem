@@ -15,7 +15,11 @@ export interface ButtonProps {
   prefixIcon?: ReactNode;
   /** Icon after the label (Figma `suffix icon`). Primary and secondary, default size only. */
   suffixIcon?: ReactNode;
-  /** Called on click. Not called when disabled. */
+  /** Shows a spinner instead of the label while an action runs. Primary and secondary only. Not clickable meanwhile. */
+  loading?: boolean;
+  /** Stretches to the width of its container (mobile), up to 448px (web). */
+  fullWidth?: boolean;
+  /** Called on click. Not called when disabled or loading. */
   onClick?: () => void;
 }
 
@@ -28,17 +32,24 @@ export const Button = ({
   size = 'default',
   prefixIcon,
   suffixIcon,
+  loading = false,
+  fullWidth = false,
   onClick,
 }: ButtonProps) => {
   const small = size === 'small' && sizable.includes(style);
-  const classes = ['btn', `btn--${style}`, small && 'btn--small', disabled && 'btn--disabled'].filter(Boolean).join(' ');
+  const busy = loading && (style === 'primary' || style === 'secondary');
+  const classes = ['btn', `btn--${style}`, small && 'btn--small', disabled && 'btn--disabled', busy && 'btn--loading', fullWidth && 'btn--full']
+    .filter(Boolean)
+    .join(' ');
   return (
     <button
       type="button"
       className={classes}
-      aria-disabled={disabled || undefined}
-      onClick={disabled ? undefined : onClick}
+      aria-disabled={disabled || busy || undefined}
+      aria-busy={busy || undefined}
+      onClick={disabled || busy ? undefined : onClick}
     >
+      {busy && <span className="btn__spinner" aria-hidden="true" />}
       {prefixIcon && <span className="btn__icon">{prefixIcon}</span>}
       {label}
       {suffixIcon && <span className="btn__icon">{suffixIcon}</span>}
