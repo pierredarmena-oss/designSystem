@@ -8,7 +8,7 @@ import { cssName, shadowName, shadowCss } from './tokens-lib.mjs';
 
 const OUT = 'src/foundations';
 
-// Une phrase d'usage par famille de couleurs sémantiques (propositions à valider).
+// Une phrase d'usage par famille de couleurs sémantiques (validées par Pierre le 2026-12-07).
 // Une famille ajoutée dans Figma s'affiche sans phrase.
 const USAGE = {
   text: 'Text and icons placed on a background. Start with `text/default`; use `subtle` for secondary information and `disabled` for unavailable content.',
@@ -81,12 +81,12 @@ export function buildFoundations(tokens) {
   let md = header(
     'Colors',
     'Generated from the Figma variables (`tokens/tokens.json`): every Figma push updates this page.\n\nUse **semantic** tokens in components: they switch automatically between light and dark mode. **Primitives** are the raw palette that semantic tokens point to; components should not use them directly.',
-    'Color, Proposal',
+    'Color',
   );
   md += '\n## Semantic colors\n\nEach row gives the Figma name, the CSS variable, and the value in light and dark mode with the primitive it points to.\n';
   for (const [family, items] of groupBy(list(tokens, 'Semantic colors'))) {
     md += `\n### ${family}\n\n`;
-    if (USAGE[family]) md += `<Proposal /> ${USAGE[family]}\n\n`;
+    if (USAGE[family]) md += `${USAGE[family]}\n\n`;
     md += '| Token | CSS variable | Light | Dark |\n| --- | --- | --- | --- |\n';
     for (const t of items) {
       const name = `**${cell(t.name)}**${t.description ? `<br/>${cell(t.description)}` : ''}`;

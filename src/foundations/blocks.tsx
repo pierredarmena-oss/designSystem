@@ -40,8 +40,3 @@ export function Sample({ family, weight, size, lineHeight, uppercase }: { family
   };
   return <span style={style}>Pay, save and manage your accounts</span>;
 }
-
-/** Étiquette « proposition » sur les phrases d'usage pas encore validées. */
-export function Proposal() {
-  return <span className="fd-badge">Proposal, to be validated by Pierre</span>;
-}
