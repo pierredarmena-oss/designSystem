@@ -28,3 +28,6 @@ storybook-static
 
 # Généré depuis tokens/tokens.json (npm run tokens)
 src/tokens.css
+
+# Pages Foundations générées depuis tokens/tokens.json (npm run tokens)
+src/foundations/*.mdx

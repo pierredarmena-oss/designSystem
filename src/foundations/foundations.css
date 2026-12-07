@@ -1,0 +1,11 @@
+/* Visuels des pages Foundations (pas un composant du DS). */
+.fd-chip {
+  display: inline-block; vertical-align: middle; width: 32px; height: 32px;
+  border-radius: 6px; overflow: hidden; border: 1px solid #0000001a;
+}
+.fd-chip > span { display: block; width: 100%; height: 100%; }
+/* damier : rend visibles les couleurs transparentes */
+.fd-checker { background: repeating-conic-gradient(#e5e5e5 0% 25%, #fff 0% 50%) 0 0 / 8px 8px; }
+.fd-bar { display: inline-block; height: 16px; background: #89adf7; border-radius: 2px; vertical-align: middle; }
+.fd-radius { display: inline-block; width: 128px; height: 96px; background: #89adf7; vertical-align: middle; }
+.fd-shadow { display: inline-block; width: 96px; height: 56px; margin: 12px; background: #fff; border-radius: 12px; }
