@@ -19,51 +19,66 @@ A chip is read, not clicked: it qualifies the content next to it. Its color carr
 
 Try every property live in the playground below.
 
-<Canvas of={ChipStories.Neutral} />
-<Controls of={ChipStories.Neutral} />
+<Canvas of={ChipStories.Playground} />
+<Controls of={ChipStories.Playground} />
 
-| Property | Figma values | Code values (today) |
-|---|---|---|
-| `style` / `variant` | blue · green · orange · red · grey | `neutral` · `success` · `warning` · `error` |
-| `size` | false (small) · true (big) | not implemented |
-| `selected` | not in Figma | `true` · `false` |
-| `label` | text | `string` |
+| Property | Values | Default | Figma |
+|---|---|---|---|
+| `label` | text | — | text layer |
+| `status` | `blue` · `green` · `orange` · `red` · `grey` · `neutral` | `blue` | `Status` (`neutral` is code only) |
+| `size` | `small` · `big` | `small` | `Size` (`Md` = small, `Sm` = big) |
+| `selected` | `true` · `false` | `false` | — (code only) |
+| `ariaLabel` | text | — | — |
 
-> ⚠️ **Code and Figma do not match yet.** See [Implementation gaps](#implementation-gaps) at the bottom of this page.
+> ℹ️ In Figma, `Size=Md` is the smaller chip (20px high) and `Size=Sm` is the bigger one (28px high). The code uses `small` and `big` so the name matches what you see.
 
 ## States & Variants
 
-### By style
+<Canvas of={ChipStories.AllVariants} />
 
-**Blue (`action/default`)** is the default chip. Use it for neutral information or a tag that has no particular status, such as a category. *Not available in code yet.*
+### By status
 
-**Green (`feedback/success`)** tells the user that something went well: a request was approved, a step is complete, a payment went through. In code: `variant="success"`.
+**Blue (`action/default`)** is the default chip. Use it for neutral information or a tag that has no particular status, such as a category.
 
-<Canvas of={ChipStories.Success} />
+<Canvas of={ChipStories.Blue} />
 
-**Orange (`feedback/warning`)** signals something that needs attention but is not blocking: an item waiting for review, a deadline coming soon. In code: `variant="warning"`.
+**Green (`feedback/success`)** tells the user that something went well: a request was approved, a step is complete, a payment went through.
 
-<Canvas of={ChipStories.Warning} />
+<Canvas of={ChipStories.Green} />
 
-**Red (`feedback/error`)** signals a problem the user must know about: a refused request, a failed action, a missing document. In code: `variant="error"`.
+**Orange (`feedback/warning`)** signals something that needs attention but is not blocking: an item waiting for review, a deadline coming soon.
 
-<Canvas of={ChipStories.Error} />
+<Canvas of={ChipStories.Orange} />
 
-**Grey (`action/disabled`)** marks something inactive or no longer relevant, such as an archived item. *Not available in code yet.* The code currently has a `neutral` variant instead, with a light grey background and dark text, which does not exist in Figma.
+**Red (`feedback/error`)** signals a problem the user must know about: a refused request, a failed action, a missing document.
+
+<Canvas of={ChipStories.Red} />
+
+**Grey (`action/disabled`)** marks something inactive or no longer relevant, such as an archived item.
+
+<Canvas of={ChipStories.Grey} />
+
+### Code only (not in Figma)
+
+These two options exist in the code but not in the Figma component yet.
+
+**Neutral** has a light grey background (`bg/subtle`) and dark text (`text/default`). Use it for a draft or a tag that should stay discreet.
 
 <Canvas of={ChipStories.Neutral} />
 
-### By size
-
-**Small (`size = false`)** is the default. It fits inside lists, tables and cards where many chips sit next to other content.
-
-**Big (`size = true`)** gives the chip more visual weight. Use it when the status is the main information of the area, or in dense or dark contexts. *Not available in code yet.*
-
-### Selected (code only)
-
-The code has a `selected` prop that adds a border in the text color. It is not part of the Figma component.
+**Selected** adds a 1px outline in the text color, for a chip used as an active filter. The outline is drawn inside the chip, so its height does not change.
 
 <Canvas of={ChipStories.Selected} />
+
+### By size
+
+**Small** is the default. It is 20px high, with Quicksand Medium text and no vertical padding. It fits inside lists, tables and cards where many chips sit next to other content.
+
+<Canvas of={ChipStories.Small} />
+
+**Big** is 28px high, with Quicksand Bold text and 4px of vertical padding. Use it when the status is the main information of the area, or in dense or dark contexts.
+
+<Canvas of={ChipStories.Big} />
 
 ## Tokens
 
@@ -76,14 +91,16 @@ The code has a `selected` prop that adds a border in the text color. It is not p
 | Orange background | `feedback/warning` | <span style={{display:'inline-block',width:12,height:12,borderRadius:3,background:'#F2B030',marginRight:6}} />`#F2B030` |
 | Red background | `feedback/error` | <span style={{display:'inline-block',width:12,height:12,borderRadius:3,background:'#F42020',marginRight:6}} />`#F42020` |
 | Grey background | `action/disabled` | <span style={{display:'inline-block',width:12,height:12,borderRadius:3,background:'#D4D4D4',marginRight:6}} />`#D4D4D4` |
-| Text (all styles) | `text/inverse` | <span style={{display:'inline-block',width:12,height:12,borderRadius:3,background:'#FFFFFF',border:'1px solid #ccc',marginRight:6}} />`#FFFFFF` |
+| Neutral background (code only) | `bg/subtle` | <span style={{display:'inline-block',width:12,height:12,borderRadius:3,background:'#F5F5F5',border:'1px solid #ccc',marginRight:6}} />`#F5F5F5` |
+| Neutral text (code only) | `text/default` | <span style={{display:'inline-block',width:12,height:12,borderRadius:3,background:'#0A0A0A',marginRight:6}} />`#0A0A0A` |
+| Text (all other styles) | `text/inverse` | <span style={{display:'inline-block',width:12,height:12,borderRadius:3,background:'#FFFFFF',border:'1px solid #ccc',marginRight:6}} />`#FFFFFF` |
 
 ### Typography
 
 | Size | Token | Font | Weight | Size | Line height |
 |---|---|---|---|---|---|
-| Small | `textSmBold` | Quicksand | Bold (700) | 14px | 20px |
-| Big | `textSmBold` | Quicksand | Bold (700) | 14px | 20px |
+| Small | `body/sm` | Quicksand | Medium (500) | 14px | 20px |
+| Big | `body/sm-bold` | Quicksand | Bold (700) | 14px | 20px |
 
 ### Spacing & shape
 
@@ -91,20 +108,21 @@ The code has a `selected` prop that adds a border in the text color. It is not p
 |---|---|---|
 | Border radius | `radius.lg` | 20px |
 | Horizontal padding | `spacing.3` | 12px |
-| Vertical padding (small) | `spacing.1` | 4px |
-| Vertical padding (big) | none | 0px |
+| Vertical padding (small) | none | 0px |
+| Vertical padding (big) | `spacing.1` | 4px |
+| Height (small / big) | — | 20px / 28px |
 
 ## Accessibility
 
 - Never rely on color alone: every chip must have a text label that says the status in words.
-- Add an `aria-label` when the label is not clear out of context, for example `aria-label="Status: pending"` on a chip that only says "Pending".
+- Use the `ariaLabel` prop when the label is not clear out of context, for example `ariaLabel="Status: pending"` on a chip that only says "Pending".
 - A chip is not interactive: it is a `<span>`, not a button, and it does not receive keyboard focus.
 - Text must keep enough contrast with its background (WCAG AA: 4.5:1 for 14px text).
 
 > ⚠️ **Contrast check.** White text (`text/inverse`) on the current backgrounds does not reach 4.5:1: blue 2.2:1, green 2.8:1, orange 1.9:1, red 4.1:1, grey 1.5:1. Open the **Accessibility** tab of each story to see the details.
 
-```html
-<span class="chip chip--warning" aria-label="Status: pending">Pending</span>
+```jsx
+<Chip label="Pending" status="orange" ariaLabel="Status: pending" />
 ```
 
 ## Do
@@ -121,17 +139,6 @@ The code has a `selected` prop that adds a border in the text color. It is not p
 - ✗ Don't mix chip styles inconsistently within the same context.
 - ✗ Don't rely on chip color alone to convey status: always include a text label.
 
-## Implementation gaps
+## Known issue
 
-What the code does today compared with the Figma spec. Nothing has been changed in the component yet.
-
-| Topic | Figma spec | Code today |
-|---|---|---|
-| Prop name | `style` | `variant` |
-| Blue style | exists, it is the default | missing |
-| Grey style | `action/disabled` `#D4D4D4`, white text | replaced by `neutral`: `#F5F5F5` with dark text |
-| Size | small / big | missing |
-| `selected` | does not exist | exists (adds a border) |
-| Font weight | Bold 700 | 600 |
-| Border | none | 1px transparent (makes the chip 2px taller) |
-| Colors | tokens (`--color-feedback-success`…) | hard-coded hex values |
+The white text (`text/inverse`) does not reach the WCAG AA contrast ratio on most chip colors. The code follows Figma as it is today: the fix has to be decided in Figma first (darker backgrounds, or dark text on light colors), then mirrored here.

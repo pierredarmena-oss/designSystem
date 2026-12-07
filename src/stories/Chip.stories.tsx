@@ -5,29 +5,41 @@ const meta = {
   title: 'Example/Chip',
   component: Chip,
   argTypes: {
-    label: { description: 'Text shown inside the chip. Keep it to 1–2 words.' },
-    variant: { description: 'Semantic color of the chip.', control: 'inline-radio' },
-    selected: { description: 'Adds a border in the text color (not in the Figma spec yet).' },
+    status: { control: 'inline-radio' },
+    size: { control: 'inline-radio' },
   },
+  args: { label: 'Chip', status: 'blue', size: 'small' },
 } satisfies Meta<typeof Chip>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Neutral: Story = { args: { label: 'Brouillon' } };
-export const Success: Story = { args: { label: 'Validé', variant: 'success' } };
-export const Warning: Story = { args: { label: 'En attente', variant: 'warning' } };
-export const Error: Story = { args: { label: 'Refusé', variant: 'error' } };
-export const Selected: Story = { args: { label: 'Filtre', selected: true } };
+export const Playground: Story = {};
+
+export const Blue: Story = { args: { label: 'Catégorie', status: 'blue' } };
+export const Green: Story = { args: { label: 'Validé', status: 'green' } };
+export const Orange: Story = { args: { label: 'En attente', status: 'orange' } };
+export const Red: Story = { args: { label: 'Refusé', status: 'red' } };
+export const Grey: Story = { args: { label: 'Archivé', status: 'grey' } };
+
+export const Neutral: Story = { args: { label: 'Brouillon', status: 'neutral' } };
+export const Selected: Story = { args: { label: 'Filtre', status: 'neutral', selected: true } };
+
+export const Small: Story = { args: { label: 'Small', size: 'small' } };
+export const Big: Story = { args: { label: 'Big', size: 'big' } };
+
+const statuses = ['blue', 'green', 'orange', 'red', 'grey'] as const;
+
 export const AllVariants: Story = {
-  args: { label: 'Chip' },
   render: () => (
-    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-      <Chip label="Brouillon" />
-      <Chip label="Validé" variant="success" />
-      <Chip label="En attente" variant="warning" />
-      <Chip label="Refusé" variant="error" />
-      <Chip label="Filtre" selected />
+    <div style={{ display: 'grid', gap: 12 }}>
+      {(['small', 'big'] as const).map((size) => (
+        <div key={size} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          {statuses.map((status) => (
+            <Chip key={status} label="Chips" status={status} size={size} />
+          ))}
+        </div>
+      ))}
     </div>
   ),
 };
