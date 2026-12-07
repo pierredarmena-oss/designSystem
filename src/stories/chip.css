@@ -1,15 +1,26 @@
 .chip {
   display: inline-flex;
   align-items: center;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-family: 'Quicksand', sans-serif;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-family);
   font-size: 14px;
-  font-weight: 600;
-  border: 1px solid transparent;
+  line-height: 20px;
+  color: var(--color-text-inverse);
+  white-space: nowrap;
 }
-.chip--neutral { background: #F5F5F5; color: #0A0A0A; }
-.chip--success { background: #22AF74; color: #FFFFFF; }
-.chip--warning { background: #F2B030; color: #FFFFFF; } /* text/inverse */
-.chip--error   { background: #F42020; color: #FFFFFF; }
-.chip--selected { border-color: currentColor; }
+
+/* Sizes */
+.chip--small { padding-block: 0;              font-weight: var(--font-weight-medium); } /* body/sm */
+.chip--big   { padding-block: var(--space-1); font-weight: var(--font-weight-bold); }   /* body/sm-bold */
+
+/* Status colors */
+.chip--blue   { background: var(--color-action-default); }
+.chip--green  { background: var(--color-feedback-success); }
+.chip--orange { background: var(--color-feedback-warning); }
+.chip--red    { background: var(--color-feedback-error); }
+.chip--grey   { background: var(--color-action-disabled); }
+.chip--neutral { background: var(--color-bg-subtle); color: var(--color-text-default); } /* code only */
+
+/* Selected (code only): inset outline, so the chip keeps its Figma height */
+.chip--selected { box-shadow: inset 0 0 0 1px currentColor; }
