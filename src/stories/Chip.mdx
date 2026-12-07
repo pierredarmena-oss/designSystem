@@ -11,19 +11,28 @@ A compact label that shows a tag, a category or a status next to the content it 
 
 ## Properties
 
-<Canvas of={ChipStories.Playground} />
-<Controls of={ChipStories.Playground} />
+<Canvas of={ChipStories.Default} />
+<Controls of={ChipStories.Default} />
 
 ## Variants
 
 <Canvas of={ChipStories.AllVariants} />
 
-- **blue**: default, neutral information or category.
+### By status
+
+- **blue** (default): neutral information or category.
 - **green**: success.
 - **orange**: warning, needs attention.
 - **red**: error.
 - **grey**: disabled or inactive.
-- **small** (default) for lists, tables and cards. **big** for stronger emphasis.
+
+### By size
+
+<Canvas of={ChipStories.Small} />
+<Canvas of={ChipStories.Big} />
+
+- **small** (default): for lists, tables and cards. Medium text.
+- **big**: stronger emphasis. Bold text.
 
 ## Tokens
 

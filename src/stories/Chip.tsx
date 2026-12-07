@@ -4,9 +4,9 @@ import './chip.css';
 export interface ChipProps {
   /** Text shown inside the chip. Keep it to 1–2 words. */
   label: string;
-  /** Color of the chip, matching the Figma `Status` property. `neutral` is code only (not in Figma). */
+  /** Color of the chip, matching the Figma `Status` property. */
   status?: 'blue' | 'green' | 'orange' | 'red' | 'grey' | 'neutral';
-  /** `small` = Figma `Size=Md` (20px high), `big` = Figma `Size=Sm` (28px high). */
+  /** Size of the chip. `small` = Figma `Size=Md`, `big` = Figma `Size=Sm`. */
   size?: 'small' | 'big';
   /** Adds an outline in the text color. Code only (not in Figma). */
   selected?: boolean;
