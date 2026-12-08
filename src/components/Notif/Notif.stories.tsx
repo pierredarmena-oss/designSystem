@@ -3,6 +3,8 @@ import { Notif } from './Notif';
 
 const meta = {
   title: '03 Atoms/Notif',
+  // One-line description shown on the Catalog page.
+  parameters: { docs: { description: { component: 'A small round badge that shows a count of unread items, alerts or pending actions.' } } },
   component: Notif,
   argTypes: {
     // Same values as the Figma `Color` property

@@ -7,6 +7,8 @@ import { Check } from '../../icons/Check';
 
 const meta = {
   title: '03 Atoms/Button',
+  // One-line description shown on the Catalog page.
+  parameters: { docs: { description: { component: 'The main control to trigger an action, from the main call to action to a destructive one.' } } },
   component: Button,
   argTypes: {
     // Same values as the Figma properties

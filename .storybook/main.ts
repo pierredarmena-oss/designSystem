@@ -25,6 +25,7 @@ export default defineMain({
   storySorts: [
     {
       order: [
+        'Catalog',
         '01 Foundations', ['Colors', 'Typography', 'Spacing', 'Radius', 'Shadow', 'Accessibility'],
         '02 Assets',
         '03 Atoms',

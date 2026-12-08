@@ -12,6 +12,7 @@ Le code du design system : les composants React, leur documentation Storybook et
 | Tu cherches… | Va dans… |
 |---|---|
 | Un composant (son code, son style, ses stories, sa doc) | `src/components/<NomDuComposant>/` |
+| La page **Catalog** (tous les composants en cartes, avec une recherche) | `src/catalog/` (elle se remplit toute seule) |
 | Les pages Couleurs, Typographie, Espacements, Rayons, Ombres | `src/foundations/` (pages créées automatiquement depuis les tokens) |
 | Les icônes partagées entre composants | `src/icons/` |
 | Les tokens exportés de Figma | `tokens/` (voir `tokens/README.md`) |
@@ -62,7 +63,14 @@ src/components/Chip/
    | 05 Layout | `'05 Layout/…'` |
 
    Une section sans composant n'apparaît pas dans le menu : elle se montre toute seule dès qu'un composant y arrive.
-6. Le pas à pas complet est dans [`docs/figma-to-storybook.md`](docs/figma-to-storybook.md).
+6. **Une phrase pour le Catalog.** Dans `Nom.stories.tsx`, juste sous le `title`, écris la phrase qui s'affiche sous le nom du composant sur la page Catalog :
+
+   ```ts
+   parameters: { docs: { description: { component: 'Une phrase qui dit à quoi sert le composant.' } } },
+   ```
+
+   L'aperçu de la carte, c'est la story `Default`. Le composant apparaît dans le Catalog tout seul, rien d'autre à toucher.
+7. Le pas à pas complet est dans [`docs/figma-to-storybook.md`](docs/figma-to-storybook.md).
 
 ---
 

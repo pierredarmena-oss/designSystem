@@ -7,6 +7,8 @@ import noelseCard from './assets/noelse-card.png';
 
 const meta = {
   title: '03 Atoms/Chip',
+  // One-line description shown on the Catalog page.
+  parameters: { docs: { description: { component: 'A compact label that highlights a key piece of information, like a price or a benefit.' } } },
   component: Chip,
   argTypes: {
     // Same values as the Figma spec
