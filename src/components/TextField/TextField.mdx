@@ -1,0 +1,88 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TextFieldStories from './TextField.stories';
+
+<Meta of={TextFieldStories} />
+
+<Title />
+
+**Status:** on prod · **Type:** molecule · **Figma:** [Design System › TextField](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=421-371)
+
+The main field to type text: an email, a name, an IBAN, an amount. Its label sits inside the empty field like a placeholder, then floats on the border as soon as the user clicks in it or the field has a value.
+
+<Canvas of={TextFieldStories.Default} />
+
+## States
+
+<Canvas of={TextFieldStories.AllVariants} />
+
+In Figma, `State` is a property you pick. **In code, the field finds three of the four states by itself**:
+
+| Figma state | In code | What the user sees |
+|---|---|---|
+| **Empty** | automatic: no text | Grey border, the label in the field like a placeholder. |
+| **Focused** | automatic: the cursor is in the field | 2px blue border, the label floats on the border. |
+| **Filled** | automatic: there is text | Grey border, the text in black, the label stays on the border. |
+| **Error** | `error="message"` | Red border, label and text, the message under the field. |
+| **Disabled** | `disabled` | No border, nothing can be typed. |
+
+<Canvas of={TextFieldStories.Focused} />
+
+<Canvas of={TextFieldStories.Error} />
+
+## Sizes
+
+Default (48px, `body/md` text) and **big** (64px, `title/xl` text) for the key field of a screen, such as an amount.
+
+<Canvas of={TextFieldStories.Big} />
+
+## Options
+
+- **Icons** left and right (`iconLeft`, `iconRight`): context, e.g. a card icon on a card number.
+- **Currency** (`currency`): EU flag + EUR on the right, for amounts only.
+
+<Canvas of={TextFieldStories.WithIcons} />
+
+<Canvas of={TextFieldStories.WithCurrency} />
+
+## In context
+
+<Canvas of={TextFieldStories.InContext} />
+
+## Do / Don't
+
+- ✓ Always give a `label`: it stays visible once the user has typed.
+- ✓ Write an error message that says how to fix it ("Enter a valid email, e.g. name@domain.com").
+- ✓ Show the error when the user leaves the field, not at every key stroke.
+- ✓ Use `big` for the one key field of a screen.
+- ✗ Don't use the placeholder as a label: it disappears when the user types.
+- ✗ Don't show `currency` on a field that is not an amount.
+- ✗ Don't disable a field without saying why.
+
+## Accessibility
+
+- The `label` is linked to the field (`<label for>`): a click on it focuses the field, screen readers read it.
+- Without a visible label, give an `aria-label` (see the *Without label* story).
+- In error, the field gets `aria-invalid` and `aria-describedby` pointing to the message, which screen readers read with the field. The message is announced as soon as it appears (`role="alert"`).
+- Keyboard: `Tab` / `Shift+Tab` to enter and leave the field. The focus is the 2px blue border.
+- `required`, `type="email"`, `inputMode="decimal"`, `autoComplete`… are passed to the native field: use them, phones show the right keyboard.
+- ⚠️ The grey border (A3A3A3) is 2.5:1 on white, under the 3:1 minimum for the outline of a field.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Border | grey A3A3A3 (`text/disabled` for now: no border token) · focus `interactive/i400` · error `supporting/error` |
+| Background, label background | `bg/default` |
+| Text | `text/default` · error `supporting/error` |
+| Label, placeholder | `text/disabled` |
+| Typography | text `body/md` · big `title/xl` · label and error `body/xs` · currency `body/md-bold` |
+| Radius | `radius/sm` |
+| Padding | `spacing/4` horizontal · error message `spacing/1` `spacing/4` |
+| Gap | `spacing/2` |
+| Height | `spacing/12` (48px) · big `spacing/16` (64px) |
+
+## Properties
+
+Change the properties below: the field at the top of the page updates live.
+
+<Controls of={TextFieldStories.Default} />
