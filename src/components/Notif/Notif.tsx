@@ -1,5 +1,5 @@
-import '../tokens.css';
-import './notif.css';
+import '../../tokens.css';
+import './Notif.css';
 
 export interface NotifProps {
   /** Number shown in the badge (Figma `Number`). Keep it short: "3", "12", "9+". */

@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Fragment } from 'react';
 import { fn } from 'storybook/test';
 import { Button } from './Button';
-import { Star } from '../icons/Star';
-import { Check } from '../icons/Check';
+import { Star } from '../../icons/Star';
+import { Check } from '../../icons/Check';
 
 const meta = {
   title: 'Example/Button',

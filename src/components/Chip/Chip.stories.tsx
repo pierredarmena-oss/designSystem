@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Fragment } from 'react';
 import { Chip } from './Chip';
-import noelseIcon from './assets/chip-context/noelse-icon.png';
-import radioSelected from './assets/chip-context/radio-selected.png';
-import noelseCard from './assets/chip-context/noelse-card.png';
+import noelseIcon from './assets/noelse-icon.png';
+import radioSelected from './assets/radio-selected.png';
+import noelseCard from './assets/noelse-card.png';
 
 const meta = {
   title: 'Example/Chip',
