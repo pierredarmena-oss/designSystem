@@ -1,0 +1,65 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="06 Patterns/Screen template" />
+
+# Screen template
+
+The frame that every full screen of the mobile app uses: a header at the top, the content in the middle, the main action at the bottom.
+
+Marks: ✅ Validated · 🟡 To validate · ⛔ Not defined (see `06 Patterns/Overview`).
+
+## When to use
+
+- Every full screen of a flow (register, sign in, transfers…). 🟡 To validate
+- Not for modals, bottom sheets or toasts: they sit on top of a screen that already follows this template. 🟡 To validate
+
+## Structure
+
+From top to bottom:
+
+| # | Block | Content | Status |
+|---|---|---|---|
+| 1 | **Header** | Status bar, then the back arrow on the left. Height 104 in total. | 🟡 To validate |
+| 2 | **Title block** | A title (`title/xl`, Bold 24, `text/default`), with the key words in `text/brand`. Under it, an optional subtitle (`body/md`, Medium 16, `text/subtle`). | 🟡 To validate |
+| 3 | **Content** | The body of the screen: fields, lists, text. Scrolls if it is too long. | 🟡 To validate |
+| 4 | **Bottom action zone** | The main action: one `Button` `style="primary"` `fullWidth`. Optional help actions under it (`style="text"`). | 🟡 To validate |
+
+Reference frame: **390 × 844** (iPhone). Layouts stretch in width; they are not drawn for a fixed width. 🟡 To validate
+
+### Final screen (end of a flow)
+
+The last screen of a flow (for example "Account created") is different: a centered logo instead of the back arrow, a message, and **two buttons side by side** (secondary on the left, primary on the right). 🟡 To validate
+
+## Spacing
+
+| Where | Value | Token | Status |
+|---|---|---|---|
+| Left and right margin of the whole screen | 16 | `spacing/4` (`--space-4`) | ✅ Validated |
+| Top of the content, under the header | 16 | `spacing/4` (`--space-4`) | ✅ Validated (some screens use 32: inconsistency) |
+| Between the title and the subtitle | 8 | `spacing/2` (`--space-2`) | 🟡 To validate |
+| Padding of the title block | 0 top, 16 right, 16 bottom, 16 left | `spacing/4` | 🟡 To validate |
+| Padding of the bottom action zone | 16 | `spacing/4` | 🟡 To validate |
+| Between buttons in the bottom action zone | 16 | `spacing/4` | 🟡 To validate (10 seen on some screens) |
+
+Never use a value that is not a spacing token.
+
+## Behaviour
+
+- **Back arrow**: goes back to the previous screen and keeps what the user typed. 🟡 To validate
+- **Point of no return**: once a step is saved on the server (for example the email is validated), the back arrow **disappears** on the following screens. The user cannot go back to change it. ✅ Validated
+- **Bottom action zone**: stuck to the bottom, above the home bar. When the keyboard is open, it moves up and stays **just above the keyboard**. 🟡 To validate
+- **Success of the previous step**: shown as a green toast at the top of the next screen (for example "Numéro de téléphone validé"). The toast is not in the design system yet. 🟡 To validate
+- **Help**: a help action ("Code non reçu ?", "Email non reçu ?") is a `Button` `style="text"` under the main button. It opens a modal with a "J'ai compris" button and a "Ne plus afficher" option. The modal is not in the design system yet. 🟡 To validate
+
+## Errors
+
+- Error screens (server error, no network, session expired) ⛔ Not defined.
+
+## Example
+
+Register flow (Figma, Register): every screen from "Phone number" to "Secret code" follows this template. After the email step, the back arrow is gone.
+
+## Open questions
+
+- 32 vs 16 at the top of the content: 16 is the rule; the Figma screens with 32 must be fixed.
+- 10 vs 16 between two buttons in the bottom action zone.

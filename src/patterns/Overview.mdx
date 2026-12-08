@@ -1,0 +1,45 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="06 Patterns/Overview" />
+
+# Patterns
+
+Components say **what a piece looks like**. Patterns say **how pieces are put together** on a screen and across a flow. They are written for designers, developers **and AI agents**: an agent that reads these pages should be able to design a new flow (for example "forgot password") that looks like the rest of the app, without copying an existing screen.
+
+Patterns are text on purpose. They are rules, not screens.
+
+## How a pattern page is written
+
+Every pattern has the same sections, in this order:
+
+1. **When to use**: the situations where the pattern applies, and where it does not.
+2. **Structure**: the blocks of the screen, top to bottom.
+3. **Spacing**: every distance, with its token name from `01 Foundations/Spacing`.
+4. **Behaviour**: what happens when the user acts.
+5. **Errors**: what the user sees when something goes wrong.
+6. **Example**: a real flow from the app that follows the pattern.
+7. **Open questions**: what is not decided yet.
+
+## Rule status
+
+Each rule carries one of these marks:
+
+| Mark | Meaning | What an AI agent should do |
+|---|---|---|
+| ✅ **Validated** | Confirmed by the design system owner. | Follow it. |
+| 🟡 **To validate** | Seen in the Figma flows, not confirmed yet. | Follow it, and say in the output that it relies on an unvalidated rule. |
+| ⛔ **Not defined** | Never designed. | Do not invent it. Ask, or leave a visible placeholder. |
+
+## Where the rules come from
+
+Rules are extracted from the Figma flows (Register and Sign in, December 2026), then validated one by one. Margins and spacing are not fully tokenized in Figma yet, so a value that differs from these pages in an older Figma screen is an inconsistency, not an exception.
+
+A new pattern is written **when a new flow needs it**, not in advance.
+
+## The patterns
+
+| Pattern | Use it for |
+|---|---|
+| **Screen template** | Every full screen of the mobile app: header, content, bottom action. |
+| **Form** | A screen where the user types or picks information, then continues. |
+| **Code entry** | Typing a code: SMS code, secret code (PIN), its confirmation. |

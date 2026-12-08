@@ -31,6 +31,7 @@ export default defineMain({
         '03 Atoms',
         '04 Molecule',
         '05 Layout',
+        '06 Patterns', ['Overview', 'Screen template', 'Form', 'Code entry'],
         '*',
         'Exemples (modèle Storybook)',
       ],
