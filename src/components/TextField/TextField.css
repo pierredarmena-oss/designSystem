@@ -1,0 +1,120 @@
+/* Wrapper. Leaves room above the field for the floating label. */
+.textfield {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-family: var(--font-family);
+}
+.textfield--has-label { padding-top: var(--space-2); }
+
+/* The box with the border */
+.textfield__box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-height: var(--space-12); /* 48px */
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-text-disabled); /* grey A3A3A3: no border token for it yet, see docs */
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-default);
+  color: var(--color-text-default);
+}
+
+/* Focused: 2px blue border (the inset shadow adds the 2nd pixel without moving the content) */
+.textfield__box:focus-within {
+  border-color: var(--color-interactive-i400);
+  box-shadow: inset 0 0 0 1px var(--color-interactive-i400);
+}
+
+/* The text the user types: body/md */
+.textfield__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none; /* the box shows the focus instead */
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--font-weight-medium);
+  color: inherit;
+}
+.textfield__input::placeholder { color: var(--color-text-disabled); opacity: 1; }
+/* With a label, the label plays the placeholder: the hint only shows once the field is focused */
+.textfield--has-label .textfield__input:not(:focus)::placeholder { color: transparent; }
+
+/* Label: sits inside the empty field like a placeholder… */
+.textfield__label {
+  position: absolute;
+  top: 50%;
+  left: var(--space-4);
+  transform: translateY(-50%);
+  padding: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-disabled);
+  pointer-events: none; /* a click goes through to the input */
+  transition: top 150ms ease-out, left 150ms ease-out, font-size 150ms ease-out, line-height 150ms ease-out, padding 150ms ease-out;
+}
+.textfield--has-icon-left .textfield__label { left: calc(var(--space-4) + 24px + var(--space-2)); }
+
+/* …and floats on the top border when the field is focused or filled (body/xs, 12px) */
+.textfield__box:focus-within .textfield__label,
+.textfield__input:not(:placeholder-shown) ~ .textfield__label {
+  top: 0;
+  left: var(--space-3);
+  padding: 0 var(--space-1);
+  font-size: 12px;
+  line-height: 16px;
+  background: var(--color-bg-default); /* hides the border line behind the label */
+}
+
+.textfield__icon { display: inline-flex; flex-shrink: 0; }
+
+/* Currency (EU flag + EUR + chevron): body/md-bold */
+.textfield__currency {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--font-weight-bold);
+}
+
+/* Big: 64px high, title/xl text (24px bold) */
+.textfield--big .textfield__box { min-height: var(--space-16); }
+.textfield--big .textfield__input {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: var(--font-weight-bold);
+}
+
+/* Error: red border, label, text and message */
+.textfield--error .textfield__box,
+.textfield--error .textfield__box:focus-within { border-color: var(--color-supporting-error); }
+.textfield--error .textfield__box:focus-within { box-shadow: inset 0 0 0 1px var(--color-supporting-error); }
+.textfield--error .textfield__label,
+.textfield--error .textfield__input { color: var(--color-supporting-error); }
+
+/* Error message under the field: body/xs */
+.textfield__error {
+  margin: 0;
+  padding: var(--space-1) var(--space-4);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-supporting-error);
+}
+
+/* Disabled: no border, not clickable (as in Figma) */
+.textfield--disabled .textfield__box { border-color: transparent; cursor: not-allowed; }
+.textfield--disabled .textfield__input { cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .textfield__label { transition: none; }
+}
