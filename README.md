@@ -16,7 +16,7 @@ Le code du design system : les composants React, leur documentation Storybook et
 | Les icônes partagées entre composants | `src/icons/` |
 | Les tokens exportés de Figma | `tokens/` (voir `tokens/README.md`) |
 | Les guides écrits pour les humains | `docs/` |
-| Les exemples d'écrans du modèle Storybook (Header, Page) | `src/examples/` |
+| Les exemples d'écrans du modèle Storybook (Header, Page), rangés tout en bas du menu | `src/examples/` |
 
 Tout le reste, c'est la **machinerie**. Tu n'as pas besoin d'y aller :
 
@@ -51,7 +51,18 @@ src/components/Chip/
 2. **Un dossier par composant** dans `src/components/`, avec les 4 fichiers ci-dessus. Rien à toucher ailleurs : Storybook le trouve tout seul.
 3. **Uniquement des tokens** dans le CSS (`var(--color-…)`, `var(--space-…)`…). Jamais de couleur copiée à la main : c'est ce qui fait marcher le mode sombre.
 4. **On ne modifie jamais `tokens/` à la main.** Un token change dans Figma, puis arrive ici par une PR.
-5. Le pas à pas complet est dans [`docs/figma-to-storybook.md`](docs/figma-to-storybook.md).
+5. **Même rangement que dans Figma.** Le menu de Storybook reprend les pages du fichier Figma. Dans `Nom.stories.tsx`, le `title` commence par la page Figma où vit le composant :
+
+   | Page Figma | `title` dans la story |
+   |---|---|
+   | 01 Foundations | `'01 Foundations/…'` (pages créées automatiquement, rien à faire) |
+   | 02 Assets | `'02 Assets/Icons'`… |
+   | 03 Atoms | `'03 Atoms/Button'`, `'03 Atoms/Chip'`, `'03 Atoms/Notif'` |
+   | 04 Molecule | `'04 Molecule/TextField'`… |
+   | 05 Layout | `'05 Layout/…'` |
+
+   Une section sans composant n'apparaît pas dans le menu : elle se montre toute seule dès qu'un composant y arrive.
+6. Le pas à pas complet est dans [`docs/figma-to-storybook.md`](docs/figma-to-storybook.md).
 
 ---
 

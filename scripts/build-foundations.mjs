@@ -47,7 +47,7 @@ const header = (title, intro, imports) => `{/* Fichier généré par scripts/bui
 import { Meta } from '@storybook/addon-docs/blocks';
 import { ${imports} } from './blocks';
 
-<Meta title="Foundations/${title}" />
+<Meta title="01 Foundations/${title}" />
 
 # ${title}
 
