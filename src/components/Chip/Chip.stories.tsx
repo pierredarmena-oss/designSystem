@@ -6,7 +6,7 @@ import radioSelected from './assets/radio-selected.png';
 import noelseCard from './assets/noelse-card.png';
 
 const meta = {
-  title: 'Example/Chip',
+  title: '03 Atoms/Chip',
   component: Chip,
   argTypes: {
     // Same values as the Figma spec

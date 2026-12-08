@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Notif } from './Notif';
 
 const meta = {
-  title: 'Example/Notif',
+  title: '03 Atoms/Notif',
   component: Notif,
   argTypes: {
     // Same values as the Figma `Color` property

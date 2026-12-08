@@ -33,6 +33,7 @@ One message is enough: *"New component: [name]. Figma: [link]. In context: [link
 - Do not change existing props or remove options without asking Pierre.
 
 ### Stories
+- **Sidebar title = Figma page.** The `title` in `Name.stories.tsx` starts with the Figma DS page the component lives on, spelled exactly like the page: `'03 Atoms/Button'`, `'04 Molecule/TextField'`, `'05 Layout/…'` (`02 Assets` for icons, `01 Foundations` is generated). Check the page in Figma, don't guess from the size of the component. The sidebar order is set in `.storybook/main.ts` (`storySorts`).
 - `Default`: the Figma default variant. Its controls drive the docs page.
 - One story **per variant value** (each color, each size), so they show in the sidebar.
 - `AllVariants`: a labelled grid of every combination.
@@ -78,6 +79,8 @@ No history ("fixed on…"), no computed values, no notes about the past.
 | Quicksand not rendered | Loaded in `.storybook/preview-head.html` |
 | Removing stories hides variants from the sidebar | Keep one story per variant |
 | Code-only prop shows as a "boolean" control | Hide it with `table: { disable: true }` |
+| Component lands in the wrong sidebar section | Its `title` must start with the Figma page name (`03 Atoms/…`, `04 Molecule/…`) |
+| Renaming a `title` | Chromatic sees new stories and resets their baselines: accept them once on the PR |
 | Figma size names are inverted | Map them explicitly and say so in the prop JSDoc |
 | Detached copies in Figma screens | Flag to Pierre, build with the real component |
 | Figma assets can't be downloaded from Claude's cloud | Use Figma screenshots (PNG) for icons and illustrations |

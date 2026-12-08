@@ -20,8 +20,19 @@ export default defineMain({
     },
   ],
   "framework": "@storybook/react-vite",
-  // Ordre du menu : Foundations avant les composants.
+  // Ordre du menu = ordre des pages du fichier Figma du design system.
+  // Les exemples du modèle Storybook restent tout en bas.
   storySorts: [
-    { order: ['Foundations', ['Colors', 'Typography', 'Spacing', 'Radius', 'Shadow'], '*'] },
+    {
+      order: [
+        '01 Foundations', ['Colors', 'Typography', 'Spacing', 'Radius', 'Shadow'],
+        '02 Assets',
+        '03 Atoms',
+        '04 Molecule',
+        '05 Layout',
+        '*',
+        'Exemples (modèle Storybook)',
+      ],
+    },
   ],
 });

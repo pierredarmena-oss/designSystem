@@ -6,7 +6,7 @@ import { Star } from '../../icons/Star';
 import { Check } from '../../icons/Check';
 
 const meta = {
-  title: 'Example/Button',
+  title: '03 Atoms/Button',
   component: Button,
   argTypes: {
     // Same values as the Figma properties
