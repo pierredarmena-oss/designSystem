@@ -94,9 +94,7 @@ Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundation
 
 ### Focus
 
-A 2px ring in `text/interactive`, 2px outside the button, shown with the keyboard only (`:focus-visible`). Same ring on all six styles.
-
-⚠️ In light, the blue ring is **2.23:1** on white, under the 3:1 minimum. In dark it is 8.85:1 ✅.
+A 2px ring in `text/default` (black in light, white in dark), 2px outside the button, shown with the keyboard only (`:focus-visible`). Same ring on all six styles. Contrast 19.8:1 in both themes ✅.
 
 ### Contrast
 
@@ -106,7 +104,7 @@ A 2px ring in `text/interactive`, 2px outside the button, shown with the keyboar
 | secondary, text: blue text on background | 2.23 ❌ | 8.85 ✅ | 4.5 |
 | brand, hyperlink: `text/default` on background | 19.8 ✅ | 19.8 ✅ | 4.5 |
 | delete: red text on background | 4.13 ❌ | 4.78 ✅ | 4.5 |
-| Focus ring | 2.23 ❌ | 8.85 ✅ | 3 |
+| Focus ring (`text/default`) | 19.8 ✅ | 19.8 ✅ | 3 |
 | Disabled (all styles) | exempt | exempt | none |
 
 The blue and the red come from Figma: the fix starts there (see Foundations › Accessibility).

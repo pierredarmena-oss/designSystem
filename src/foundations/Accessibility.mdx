@@ -44,6 +44,8 @@ The order of `Tab` follows the reading order of the screen (top to bottom, left 
 
 The **focus** shows where the keyboard is. It must always be **visible** (contrast 3:1 with what is around) and appear **only with the keyboard** (`:focus-visible`), not on mouse click.
 
+Our focus ring: **2px in `text/default`** (black in light, white in dark), 2px away from the element. 19.8:1 in both themes.
+
 ### 4. Screen readers
 
 A screen reader (VoiceOver on iPhone and Mac, TalkBack on Android) reads the screen aloud. For each component it announces three things: its **name** ("Continue"), its **role** ("button") and its **state** ("dimmed", "invalid").
@@ -69,7 +71,7 @@ Measured on the Figma tokens, December 2026. ❌ = under the minimum.
 | `text/default` on `bg/default` | 19.8 ✅ | 19.8 ✅ | All text |
 | `text/subtle` on `bg/default` | 4.74 ✅ | 4.18 ❌ | Secondary text |
 | `text/disabled` on `bg/default` | 2.52 ❌ | 1.71 ❌ | TextField label, placeholder and border |
-| `text/interactive` on `bg/default` | 2.23 ❌ | 8.85 ✅ | Button secondary and text, focus ring |
+| `text/interactive` on `bg/default` | 2.23 ❌ | 8.85 ✅ | Button secondary and text, TextField focus border |
 | `text/inverse` on `action/default` (blue) | 2.23 ❌ | 2.23 ❌ | Button primary, Chip, Notif blue |
 | `text/inverse` on `feedback/success` (green) | 2.81 ❌ | 2.81 ❌ | Chip, Notif green |
 | `text/inverse` on `feedback/warning` (orange) | 1.9 ❌ | 1.9 ❌ | Chip, Notif orange |
