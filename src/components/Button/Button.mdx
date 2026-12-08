@@ -83,11 +83,45 @@ Icons go before or after the label, on primary and secondary buttons of default 
 
 ## Accessibility
 
-- Rendered as a real `<button>`: focusable, activated with Enter or Space.
-- Disabled uses `aria-disabled`: the button stays focusable, so screen readers can still find it.
-- Icons are decorative: the label carries the meaning.
-- While loading, the button is marked `aria-busy` and can't be clicked.
-- A visible focus ring appears with the keyboard.
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| `Tab` / `Shift + Tab` | Moves the focus to the button / away from it. Disabled and loading buttons stay in the path, so screen readers find them. |
+| `Enter` or `Space` | Triggers the action. Does nothing when disabled or loading. |
+
+### Focus
+
+A 2px ring in `text/interactive`, 2px outside the button, shown with the keyboard only (`:focus-visible`). Same ring on all six styles.
+
+⚠️ In light, the blue ring is **2.23:1** on white, under the 3:1 minimum. In dark it is 8.85:1 ✅.
+
+### Contrast
+
+| Element | Light | Dark | Minimum |
+|---|---|---|---|
+| primary: white text on blue | 2.23 ❌ | 2.23 ❌ | 4.5 |
+| secondary, text: blue text on background | 2.23 ❌ | 8.85 ✅ | 4.5 |
+| brand, hyperlink: `text/default` on background | 19.8 ✅ | 19.8 ✅ | 4.5 |
+| delete: red text on background | 4.13 ❌ | 4.78 ✅ | 4.5 |
+| Focus ring | 2.23 ❌ | 8.85 ✅ | 3 |
+| Disabled (all styles) | exempt | exempt | none |
+
+The blue and the red come from Figma: the fix starts there (see Foundations › Accessibility).
+
+### Screen readers
+
+- A real `<button>`: announced as "Label, button".
+- **Disabled** uses `aria-disabled` instead of `disabled`: the button stays focusable and is announced "dimmed". Say why nearby.
+- **Loading** adds `aria-busy`: announced "busy". The label stays in the code (only hidden), so the name doesn't change.
+- Icons are decorative (`aria-hidden` is not needed: they carry no text). The label always gives the name.
+- **hyperlink** is rendered as a `<button>`. If it navigates to another page, developers must use a real link `<a href>`.
+
+### Touch target
+
+Default and full width buttons are 44px high ✅. Small, text, delete and hyperlink are 24 to 28px high: keep at least 24px around them with nothing else clickable (WCAG 2.5.8).
 
 ## Tokens
 

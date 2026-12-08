@@ -60,12 +60,44 @@ Default (48px, `body/md` text) and **big** (64px, `title/xl` text) for the key f
 
 ## Accessibility
 
-- The `label` is linked to the field (`<label for>`): a click on it focuses the field, screen readers read it.
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| `Tab` / `Shift + Tab` | Enters / leaves the field. A disabled field is skipped. |
+| Typing, arrows, `Home` / `End` | The usual text editing of the browser. |
+| `Enter` | Submits the form, if the field is in a `<form>`. |
+
+A click on the label also puts the cursor in the field.
+
+### Focus
+
+The focus **is** the Focused state: a 2px blue border (`interactive/i400`), and the label floats on it. It shows with the mouse and with the keyboard, which is expected for a text field.
+
+⚠️ In light, the blue border is **2.23:1** on white, under the 3:1 minimum. In dark it is 8.85:1 ✅.
+
+### Contrast
+
+| Element | Light | Dark | Minimum |
+|---|---|---|---|
+| Typed text (`text/default`) | 19.8 ✅ | 19.8 ✅ | 4.5 |
+| Label and placeholder (`text/disabled`) | 2.52 ❌ | 1.71 ❌ | 4.5 |
+| Border, empty or filled | 2.52 ❌ | 1.71 ❌ | 3 |
+| Focus border (blue) | 2.23 ❌ | 8.85 ✅ | 3 |
+| Error text, label and message (red) | 4.13 ❌ | 4.78 ✅ | 4.5 |
+| Disabled | exempt | exempt | none |
+
+⚠️ In **dark**, the label and the border are almost invisible (1.71:1): `text/disabled` becomes `#393939` on a `#0A0A0A` background. A dedicated `border/input` token and `text/subtle` for the label (4.74:1 in light) would fix most of it. To decide in Figma.
+
+### Screen readers
+
+- The `label` is linked to the field (`<label for>`): announced "Email, text field".
 - Without a visible label, give an `aria-label` (see the *Without label* story).
-- In error, the field gets `aria-invalid` and `aria-describedby` pointing to the message, which screen readers read with the field. The message is announced as soon as it appears (`role="alert"`).
-- Keyboard: `Tab` / `Shift+Tab` to enter and leave the field. The focus is the 2px blue border.
-- `required`, `type="email"`, `inputMode="decimal"`, `autoComplete`… are passed to the native field: use them, phones show the right keyboard.
-- ⚠️ The grey border (A3A3A3) is 2.5:1 on white, under the 3:1 minimum for the outline of a field.
+- In error, the field gets `aria-invalid` ("invalid data") and `aria-describedby` pointing to the message, read right after the label. The message has `role="alert"`: announced as soon as it appears.
+- The currency (flag + EUR) is decorative text: if it matters, say it in the label ("Amount in euros").
+- Pass `type="email"`, `inputMode="decimal"`, `autoComplete="email"`, `required`… to the native field: phones show the right keyboard and can autofill.
 
 ## Tokens
 
