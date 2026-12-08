@@ -98,8 +98,8 @@ export function Catalog() {
         <ul className="ct-grid">
           {visible.map((e) => (
             <li key={e.docsId} className="ct-card">
-              {/* L'aperçu est inerte : on regarde, on ne clique pas dedans. */}
-              <div className="ct-preview" inert>
+              {/* L'aperçu est le vrai composant : on peut le survoler, cliquer, taper dedans. */}
+              <div className="ct-preview">
                 {e.preview}
               </div>
               <a className="ct-name" href={`./?path=/docs/${e.docsId}`} target="_top">
