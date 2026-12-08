@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import '../tokens.css';
-import './button.css';
+import '../../tokens.css';
+import './Button.css';
 
 export interface ButtonProps {
   /** Text of the button (Figma `Text`). Always visible, even with icons. */

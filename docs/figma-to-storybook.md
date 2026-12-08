@@ -26,7 +26,7 @@ One message is enough: *"New component: [name]. Figma: [link]. In context: [link
 - In the context screens, check each use is a real **instance**. Flag detached copies or one-off styles, don't silently copy them.
 
 ### Build the component
-- Files in `src/stories/`: `Name.tsx`, `name.css`, `Name.stories.tsx`, `Name.mdx`.
+- One folder per component, named exactly like in Figma: `src/components/Name/` with `Name.tsx`, `Name.css`, `Name.stories.tsx`, `Name.mdx` (and `assets/` for context images). Shared icons go in `src/icons/`.
 - **Prop names and values match Figma properties** (`status: blue | green…`, not `variant`). Use readable size names (`small | big`).
 - Styles use **tokens only** from `src/tokens.css` (`var(--color-…)`, `var(--space-…)`, `var(--radius-…)`). No hex or px copied by hand, except font size/line height where no token exists.
 - Add a short JSDoc comment on each prop: it becomes the description in Storybook.

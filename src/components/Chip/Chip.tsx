@@ -1,5 +1,5 @@
-import '../tokens.css';
-import './chip.css';
+import '../../tokens.css';
+import './Chip.css';
 
 export interface ChipProps {
   /** Text shown inside the chip. Keep it to 1–2 words. */
