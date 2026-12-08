@@ -1,0 +1,73 @@
+/* Page Catalog : uniquement des tokens, pour suivre le mode sombre. */
+.ct {
+  font-family: var(--font-family);
+  color: var(--color-text-default);
+  background: var(--color-bg-default);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+}
+
+.ct-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  color: var(--color-text-subtle);
+  margin-bottom: var(--space-8);
+}
+.ct-search:focus-within { border-color: var(--color-border-brand); }
+.ct-search input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: var(--color-text-default);
+}
+.ct-search input::placeholder { color: var(--color-text-subtle); }
+
+.ct-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-8) var(--space-6);
+}
+
+.ct-card { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; }
+
+.ct-preview {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  margin-bottom: var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-subtle);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.ct-preview > * { max-width: 100%; }
+
+.ct-name {
+  font-size: 18px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-interactive);
+  text-decoration: none;
+  align-self: flex-start;
+}
+.ct-name:hover { text-decoration: underline; }
+.ct-name:focus-visible { outline: 2px solid var(--color-text-default); outline-offset: 2px; border-radius: var(--radius-sm); }
+
+.ct-section { font-size: 12px; color: var(--color-text-subtle); }
+
+.ct-description { margin: var(--space-1) 0 0; font-size: 14px; line-height: 1.45; color: var(--color-text-default); }
+
+.ct-empty { margin: 0; color: var(--color-text-subtle); }

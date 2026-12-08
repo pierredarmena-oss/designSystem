@@ -34,7 +34,8 @@ One message is enough: *"New component: [name]. Figma: [link]. In context: [link
 
 ### Stories
 - **Sidebar title = Figma page.** The `title` in `Name.stories.tsx` starts with the Figma DS page the component lives on, spelled exactly like the page: `'03 Atoms/Button'`, `'04 Molecule/TextField'`, `'05 Layout/…'` (`02 Assets` for icons, `01 Foundations` is generated). Check the page in Figma, don't guess from the size of the component. The sidebar order is set in `.storybook/main.ts` (`storySorts`).
-- `Default`: the Figma default variant. Its controls drive the docs page.
+- `Default`: the Figma default variant. Its controls drive the docs page, and it is the preview shown on the **Catalog** page.
+- **Catalog description**: in the `meta`, add `parameters: { docs: { description: { component: 'One sentence.' } } }`. It is the line shown under the component's name on the Catalog page. Nothing else to do: the Catalog lists every `src/components/*/*.stories.tsx` by itself.
 - One story **per variant value** (each color, each size), so they show in the sidebar.
 - `AllVariants`: a labelled grid of every combination.
 - `In context: …`: one per Figma screen, rebuilt with the real component and tokens.

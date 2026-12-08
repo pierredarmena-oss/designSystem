@@ -7,6 +7,8 @@ import { Card } from '../../icons/Card';
 
 const meta = {
   title: '04 Molecule/TextField',
+  // One-line description shown on the Catalog page.
+  parameters: { docs: { description: { component: 'The main field to type text: an email, a name, an IBAN, an amount.' } } },
   component: TextField,
   // Figma draws the field 352px wide. In code it takes the width of its container.
   decorators: [(Story) => <div style={{ width: 352 }}><Story /></div>],
