@@ -29,7 +29,8 @@ Same as the Screen template: margins 16 (`spacing/4`), top of content 16 (`spaci
 
 ## Behaviour
 
-- **How the code is submitted** ⛔ Not defined. Today the Figma flows do it two ways: the SMS code needs a tap on "Valider", the secret code moves on by itself when the last digit is typed. This is an **inconsistency**, one rule must be chosen.
+- **The code is submitted automatically when the last digit is typed.** No "Valider" button, for every code (SMS, email, secret code). ✅ Validated (the SMS screen with a "Valider" button in Figma is an old inconsistency to fix)
+- On iPhone, the SMS code can be filled by the keyboard suggestion (autofill); it then submits right away. 🟡 To validate
 - Secret code: the second screen asks for the same code again. 🟡 To validate
 - **Resend the code** ("Resend the SMS", "Resend the email") ⛔ Not defined.
 
@@ -41,8 +42,8 @@ Same as the Screen template: margins 16 (`spacing/4`), top of content 16 (`spaci
 
 ## Example
 
-Register flow: "SMS code" (with a "Valider" button) and "Secret code" + "Confirm secret code" (moves on alone).
+Register flow: "Secret code" + "Confirm secret code" move on alone when the last digit is typed. The "SMS code" screen still shows a "Valider" button in Figma: to update.
 
 ## Open questions
 
-- One submit rule for all codes: "Valider" button, or auto-advance on the last digit?
+- What the user sees between the last digit and the next screen (loader on the boxes?).
