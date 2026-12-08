@@ -16,7 +16,8 @@
   white-space: nowrap;
   cursor: pointer;
 }
-.btn:focus-visible { outline: 2px solid var(--color-action-default); outline-offset: 2px; }
+/* Focus ring: text/default (black in light, white in dark) = 19.8:1 in both themes */
+.btn:focus-visible { outline: 2px solid var(--color-text-default); outline-offset: 2px; }
 .btn__icon { display: inline-flex; }
 
 /* Small size (primary, secondary, brand) */

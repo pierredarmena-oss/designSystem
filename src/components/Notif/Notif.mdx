@@ -46,8 +46,35 @@ The badge is a circle for one digit and grows for longer numbers.
 
 ## Accessibility
 
-- Give the parent element a meaningful label, e.g. "3 unread notifications", or use `ariaLabel`.
-- The number alone is not enough for screen readers out of context.
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+### Keyboard
+
+None. The badge is not focusable. The element it sits on (an icon button, a tab, a menu item) gets the focus.
+
+### Focus
+
+None. The focus ring belongs to the parent element.
+
+### Contrast
+
+White text on the badge color, 14px bold: minimum **4.5:1**.
+
+| Color | Light | Dark |
+|---|---|---|
+| blue | 2.23 ❌ | 2.23 ❌ |
+| green | 2.81 ❌ | 2.81 ❌ |
+| orange | 1.9 ❌ | 1.9 ❌ |
+| red | 4.13 ❌ | 4.13 ❌ |
+| grey | 1.48 ❌ | 11.55 ✅ |
+
+⚠️ Same colors as the Chip: the fix starts in Figma (see Foundations › Accessibility).
+
+### Screen readers
+
+- "3" alone means nothing. Give a full sentence with `ariaLabel`: "3 unread notifications". The badge then gets `role="status"`: when the number changes, the screen reader announces it without moving the focus.
+- Or put the sentence on the parent element (e.g. the icon button "Messages, 3 unread") and leave `ariaLabel` empty.
+- The color is not read: never use it as the only signal (red = urgent must also be said in words).
 
 ## Tokens
 

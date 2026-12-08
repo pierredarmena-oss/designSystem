@@ -1,0 +1,86 @@
+{/* Page écrite à la main (pas générée par scripts/build-foundations.mjs). */}
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="01 Foundations/Accessibility" />
+
+# Accessibility
+
+Every component must be usable **with a keyboard**, **with a screen reader** and **by people who see colors less well**. We follow [WCAG 2.2](https://www.w3.org/TR/WCAG22/), level **AA**, like most design systems (see how [Vibe by monday.com](https://github.com/mondaycom/vibe) does it).
+
+Each component page has an **Accessibility** section with the same four parts: **Keyboard**, **Focus**, **Contrast** and **Screen readers**.
+
+## The rules
+
+### 1. Contrast
+
+The contrast ratio compares the lightness of two colors, from 1:1 (same color) to 21:1 (black on white).
+
+| What | Minimum (AA) |
+|---|---|
+| Text under 24px (or under 18.5px bold) | **4.5:1** |
+| Large text: 24px and more, or 18.5px bold and more | **3:1** |
+| Shapes needed to understand the UI: field border, focus ring, icon without text | **3:1** |
+| Disabled elements, decorations, logos | no minimum |
+
+All our body styles (12, 14, 16px) are "small text": they need **4.5:1**, even in bold.
+
+We measure **in light and in dark**: a pair that passes in one theme can fail in the other.
+
+### 2. Keyboard
+
+Everything you can do with a mouse, you can do with the keyboard.
+
+| Key | Action |
+|---|---|
+| `Tab` / `Shift + Tab` | Go to the next / previous interactive element |
+| `Enter` | Activate a button or a link |
+| `Space` | Activate a button, tick a checkbox or a switch |
+| `Arrows` | Move inside a group (radio buttons, tabs, menus) |
+| `Esc` | Close a popup, a menu or a modal |
+
+The order of `Tab` follows the reading order of the screen (top to bottom, left to right).
+
+### 3. Focus
+
+The **focus** shows where the keyboard is. It must always be **visible** (contrast 3:1 with what is around) and appear **only with the keyboard** (`:focus-visible`), not on mouse click.
+
+Our focus ring: **2px in `text/default`** (black in light, white in dark), 2px away from the element. 19.8:1 in both themes.
+
+### 4. Screen readers
+
+A screen reader (VoiceOver on iPhone and Mac, TalkBack on Android) reads the screen aloud. For each component it announces three things: its **name** ("Continue"), its **role** ("button") and its **state** ("dimmed", "invalid").
+
+- Use the real HTML element: `<button>`, `<input>`, `<a>`. They come with the role and the keyboard for free.
+- Never rely on **color alone**: add a text, an icon or a shape.
+- An icon alone needs a name (`aria-label`). A decorative icon is hidden (`aria-hidden`).
+
+## How to check a component
+
+1. Open a story, then the **Accessibility** tab at the bottom (next to Controls). It lists the problems found automatically by [axe](https://github.com/dequelabs/axe-core): red = violation, yellow = to review, green = passed. Choose **Côte à côte** in the Thème toolbar to scan light and dark at once.
+2. Press `Tab` in the story: can you see the focus? Does `Enter` or `Space` work?
+3. Turn on VoiceOver (`Cmd + F5` on Mac) and listen.
+
+The automatic scan finds about a third of the problems. Steps 2 and 3 find the rest.
+
+## Status of the palette
+
+Measured on the Figma tokens, December 2026. ❌ = under the minimum.
+
+| Pair | Light | Dark | Used by |
+|---|---|---|---|
+| `text/default` on `bg/default` | 19.8 ✅ | 19.8 ✅ | All text |
+| `text/subtle` on `bg/default` | 4.74 ✅ | 4.18 ❌ | Secondary text |
+| `text/disabled` on `bg/default` | 2.52 ❌ | 1.71 ❌ | TextField label, placeholder and border |
+| `text/interactive` on `bg/default` | 2.23 ❌ | 8.85 ✅ | Button secondary and text, TextField focus border |
+| `text/inverse` on `action/default` (blue) | 2.23 ❌ | 2.23 ❌ | Button primary, Chip, Notif blue |
+| `text/inverse` on `feedback/success` (green) | 2.81 ❌ | 2.81 ❌ | Chip, Notif green |
+| `text/inverse` on `feedback/warning` (orange) | 1.9 ❌ | 1.9 ❌ | Chip, Notif orange |
+| `text/inverse` on `feedback/error` (red) | 4.13 ❌ | 4.13 ❌ | Chip, Notif red |
+| `feedback/error` on `bg/default` | 4.13 ❌ | 4.78 ✅ | Button delete, TextField error |
+| `text/inverse` on `action/disabled` (grey) | 1.48 ❌ | 11.55 ✅ | Chip, Notif grey |
+
+⚠️ **The fix starts in Figma**, then follows the usual token process (Figma → TokensBruecke → PR). Ideas to explore, not decided yet:
+
+- Darker blue, green and red for backgrounds that carry white text (e.g. a blue around `#3366E0` = 5.1:1).
+- Or dark text (`text/default`) on the light colors: 8.85 on blue, 7.03 on green, 10.4 on orange.
+- `text/subtle` (4.74:1) instead of `text/disabled` for the label and the border of the TextField.

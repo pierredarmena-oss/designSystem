@@ -70,9 +70,35 @@ Rebuilt from the Figma frames, with the real Chip component.
 
 ## Accessibility
 
-- Always show a text label: never rely on color alone.
-- Use `ariaLabel` when the label is not clear out of context.
-- Text must keep sufficient contrast with the background.
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+### Keyboard
+
+None. A chip is read, not clicked: it is **not focusable** and `Tab` skips it. If one day a chip becomes clickable, it must become a `<button>` with a focus ring.
+
+### Focus
+
+None (not interactive).
+
+### Contrast
+
+White text (`text/inverse`) on the status color. Chips use 14px text: the minimum is **4.5:1**, even in bold.
+
+| Status | Light | Dark |
+|---|---|---|
+| blue | 2.23 ❌ | 2.23 ❌ |
+| green | 2.81 ❌ | 2.81 ❌ |
+| orange | 1.9 ❌ | 1.9 ❌ |
+| red | 4.13 ❌ | 4.13 ❌ |
+| grey | 1.48 ❌ | 11.55 ✅ |
+
+⚠️ **Every color fails in light.** It's a known issue, to fix **in Figma first** (darker backgrounds or dark text, see Foundations › Accessibility). Grey only passes in dark.
+
+### Screen readers
+
+- A `<span>`: the label is read as normal text, with the text around it.
+- The color is **not** read: "-20 %" in red and in green sound the same. The label must carry the meaning on its own.
+- Use `ariaLabel` when the label is not clear out of context, e.g. `label="12 €"` + `ariaLabel="12 € available"`.
 
 ## Tokens
 
