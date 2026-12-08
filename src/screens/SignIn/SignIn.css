@@ -1,0 +1,254 @@
+/* Parcours SignIn (Figma "👍 (1) SignIn", section 16917:1676).
+   Toutes les mesures viennent du fichier Figma. Les commentaires donnent la valeur Figma
+   quand elle n'est pas un token du design system. */
+
+/* ---------- Cadre du téléphone : 390 × 844, coins 32 ---------- */
+.si-phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 390px;
+  height: 844px;
+  overflow: hidden;
+  border-radius: 32px; /* Figma : 32, pas de token */
+  background: var(--color-bg-default);
+  color: var(--color-text-default);
+  font-family: var(--font-family);
+}
+.si-phone *, .si-phone *::before, .si-phone *::after { box-sizing: border-box; }
+
+/* ---------- Barre d'état iPhone (40) et barre d'accueil (32) ---------- */
+.si-statusbar { flex-shrink: 0; height: 40px; overflow: hidden; }
+.si-statusbar svg { display: block; }
+.si-homebar { position: relative; flex-shrink: 0; height: 32px; }
+.si-homebar::after {
+  content: '';
+  position: absolute;
+  top: 21px;
+  left: 50%;
+  width: 139px;
+  height: 5px;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  background: var(--color-neutral-n950);
+}
+
+/* ---------- Écran 1 : Onboarding ---------- */
+.si-onb-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);          /* 32 entre le logo et les onglets */
+  padding: var(--space-6) 0;    /* 24 en haut et en bas */
+  flex-shrink: 0;
+}
+.si-onb-top svg { display: block; }
+
+.si-onb-image {
+  flex: 1 0 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.si-onb-image img { display: block; width: 360px; height: 360px; flex-shrink: 0; }
+
+.si-onb-message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);          /* 16 entre le titre et la phrase */
+  width: 100%;
+  padding: 0 var(--space-4);    /* marges latérales 16 */
+  text-align: center;
+}
+.si-onb-message h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;            /* title/xl */
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-default);
+}
+.si-onb-message p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;            /* body/md */
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-subtle); /* Figma : #767676, token : #737373 */
+}
+.si-onb-message b { font-weight: var(--font-weight-bold); }
+.si-onb-message a { color: inherit; }
+.si-brand { color: var(--color-text-brand); }
+
+/* Points de pagination : 8 × 8, espacés de 10, marge 10 */
+.si-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+  flex-shrink: 0;
+}
+.si-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-neutral-n200);
+}
+.si-dots span[aria-current='true'] { background: var(--color-interactive-i400); }
+
+.si-onb-bottom { flex-shrink: 0; }
+.si-onb-buttons {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);          /* 16 entre les deux boutons */
+  padding: var(--space-4) var(--space-8); /* 16 en haut/bas, 32 sur les côtés */
+}
+.si-onb-buttons > * { flex: 1 0 0; min-width: 0; display: flex; }
+
+/* Onglets Particulier / Professionnel (Figma : TabBlue) : 2 × 130, hauteur 30 */
+.si-tabs { display: flex; height: 30px; }
+.si-tab {
+  width: 130px;
+  height: 100%;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-default);
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-interactive);
+  cursor: pointer;
+}
+.si-tab:first-child { margin-right: -1px; border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.si-tab:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.si-tab[aria-pressed='true'] {
+  background: var(--color-action-default);
+  border-color: var(--color-action-default);
+  color: var(--color-text-inverse);
+}
+.si-tab:focus-visible { outline: 2px solid var(--color-text-default); outline-offset: 2px; position: relative; }
+
+/* ---------- Écrans 2 et 3 : saisie du téléphone ---------- */
+.si-header { flex-shrink: 0; }
+.si-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--space-16);      /* 64 */
+  padding: var(--space-4);      /* 16 */
+}
+.si-icon-btn {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-default);
+  cursor: pointer;
+}
+.si-icon-btn--interactive { color: var(--color-text-interactive); }
+.si-icon-btn:focus-visible { outline: 2px solid var(--color-text-default); outline-offset: 2px; border-radius: 4px; }
+.si-title {
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-4); /* 16 sur les côtés et sous le titre */
+  font-size: 24px;
+  line-height: 32px;            /* title/xl */
+  font-weight: var(--font-weight-bold);
+}
+
+/* Frise des étapes : présente dans Figma mais invisible (opacité 0). On garde sa place : 16 px. */
+.si-timeline { flex-shrink: 0; height: 16px; }
+
+.si-content {
+  flex: 1 0 0;
+  min-height: 0;
+  padding: 0 var(--space-4);    /* 16 */
+}
+
+/* Champ téléphone (Figma : PhoneField) = bouton pays + TextField du design system */
+.si-phonefield {
+  display: flex;
+  gap: var(--space-2);          /* 8 entre le pays et le champ */
+  padding-top: 15px;            /* Figma : marge de 15 pour le label flottant */
+}
+.si-country {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 43px;                 /* Figma : 43 (le TextField du DS fait 48) */
+  padding: 0 15px;              /* Figma : 16, mais le bord y est dessiné à l'intérieur : 15 + 1 = 16 */
+  border: 1px solid var(--color-text-disabled); /* gris A3A3A3, même bord que le TextField */
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-default);
+  cursor: pointer;
+}
+.si-country:focus-visible { outline: 2px solid var(--color-text-default); outline-offset: 2px; }
+.si-phonefield .textfield { padding-top: 0; }
+.si-phonefield .textfield__box { min-height: 43px; }
+
+.si-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);          /* 16 */
+  padding: var(--space-4);      /* 16 */
+  flex-shrink: 0;
+}
+.si-actions-links { display: flex; gap: var(--space-4); }
+.si-actions-links > * { flex: 1 0 0; display: flex; justify-content: center; }
+
+/* ---------- Clavier numérique iOS (maquette, 340 de haut) ---------- */
+.si-keyboard {
+  flex-shrink: 0;
+  background: rgba(197, 201, 208, 0.9);
+  backdrop-filter: blur(27px);
+  font-family: Helvetica, Arial, sans-serif;
+  color: #000;
+}
+.si-suggestion {
+  display: block;
+  width: 100%;
+  height: 48px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+  cursor: pointer;
+}
+.si-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 6px;
+  row-gap: 8px;
+  padding: 4px 6px;
+}
+.si-key {
+  position: relative;
+  height: 47px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+  font: inherit;
+  color: inherit;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.si-key:active { background: #d0d3d9; }
+.si-key-number { position: absolute; left: 0; right: 0; top: 16px; transform: translateY(-50%); font-size: 24px; line-height: normal; }
+.si-key-letters { position: absolute; left: 0; right: 0; bottom: 10px; transform: translateY(50%); font-size: 10px; line-height: normal; }
+.si-key--zero .si-key-number { top: 22px; }
+.si-key--plain { background: none; box-shadow: none; display: flex; align-items: center; justify-content: center; }
+.si-key--plain:active { background: rgba(0, 0, 0, 0.08); }
+.si-keyboard-home { position: relative; height: 72px; }
+.si-keyboard-home::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 31.6%;
+  right: 31.6%;
+  height: 5px;
+  border-radius: 5px;
+  background: #000;
+}
