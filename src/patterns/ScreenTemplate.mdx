@@ -4,62 +4,127 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Screen template
 
-The frame that every full screen of the mobile app uses: a header at the top, the content in the middle, the main action at the bottom.
+The frame of every full screen of the app: **header** on top, **content** in the middle, **main action** at the bottom.
 
-Marks: ✅ Validated · 🟡 To validate · ⛔ Not defined (see `06 Patterns/Overview`).
+✅ Validated · 🟡 To validate · ⛔ Not defined
 
-## When to use
+## The frame
 
-- Every full screen of a flow (register, sign in, transfers…). 🟡 To validate
-- Not for modals, bottom sheets or toasts: they sit on top of a screen that already follows this template. 🟡 To validate
+Reference: **390 × 844** (iPhone), portrait only. Values in px, tokens in brackets. Under 380 wide, margins and components shrink automatically (how much ⛔); over 430, components stretch.
 
-## Structure
+```
+  ◄16►                              ◄16►     side margins  [spacing/4] ✅
+ ┌──────────────────────────────────────┐ ┐
+ │ 9:41                        ▂▄▆ ■    │ │
+ │                                      │ │  HEADER  104             🟡
+ │ ←                                    │ │  status bar + back arrow
+ ├──────────────────────────────────────┤ ┘
+ │                 ↓ 16                 │    content top  [spacing/4] ✅
+ │  Title, key words in gold            │    title/xl · text/brand  🟡
+ │                 ↓ 8                  │    [spacing/2]              🟡
+ │  Subtitle                            │    body/md · text/subtle   🟡
+ │                 ↓ 16                 │    [spacing/4]              🟡
+ │ ┌──────────────────────────────────┐ │
+ │ │                                  │ │
+ │ │            CONTENT               │ │    fields, lists, text
+ │ │                                  │ │
+ │ └──────────────────────────────────┘ │
+ │                                      │
+ │          (stretchable space)         │
+ │                                      │
+ ├──────────────────────────────────────┤ ┐
+ │ ┌──────────────────────────────────┐ │ │
+ │ │         Primary button           │ │ │  CTA ZONE  padding 16    🟡
+ │ └──────────────────────────────────┘ │ │  Button primary fullWidth
+ │                 ↓ 16                 │ │  [spacing/4] (10 seen)    🟡
+ │           Text button (help)         │ │  Button text, optional
+ │                 ↓ ≥ 16               │ │  above home bar           ✅
+ │               ▬▬▬▬▬▬▬                │ │  home indicator (safe area)
+ └──────────────────────────────────────┘ ┘
+```
 
-From top to bottom:
+## Three page types
 
-| # | Block | Content | Status |
-|---|---|---|---|
-| 1 | **Header** | Status bar, then the back arrow on the left. Height 104 in total. | 🟡 To validate |
-| 2 | **Title block** | A title (`title/xl`, Bold 24, `text/default`), with the key words in `text/brand`. Under it, an optional subtitle (`body/md`, Medium 16, `text/subtle`). | 🟡 To validate |
-| 3 | **Content** | The body of the screen: fields, lists, text. Scrolls if it is too long. | 🟡 To validate |
-| 4 | **Bottom action zone** | The main action: one `Button` `style="primary"` `fullWidth`. Optional help actions under it (`style="text"`). | 🟡 To validate |
+Pick one per screen.
 
-Reference frame: **390 × 844** (iPhone). Layouts stretch in width; they are not drawn for a fixed width. 🟡 To validate
+```
+ 01 SCROLLABLE          02 SHORT               03 CONTENT + CTA
+ e.g. Main account      e.g. Authentication    e.g. Sign up contact
 
-### Final screen (end of a flow)
+ ┌──────────────┐       ┌──────────────┐       ┌──────────────┐
+ │    HEADER    │       │    HEADER    │       │    HEADER    │
+ ├──────────────┤       ├──────────────┤       ├──────────────┤
+ │   CONTENT    │       │   CONTENT    │       │   CONTENT    │
+ ├──────────────┤       │              │       ├──────────────┤
+ │   CONTENT    │       │ top aligned, │       │  stretchable │
+ │              │       │ no stretch   │       │    space     │
+ │ scrolls  ↓   │       │              │       ├──────────────┤
+ └──────────────┘       └──────────────┘       │  CTA  ▬▬▬▬▬  │ ← glued to bottom
+                                               └──────────────┘
+```
 
-The last screen of a flow (for example "Account created") is different: a centered logo instead of the back arrow, a message, and **two buttons side by side** (secondary on the left, primary on the right). 🟡 To validate
+## Mobile vs desktop (web)
 
-## Spacing
+```
+ < 1000 px : mobile view           ≥ 1000 px : desktop view
+ same layout, full width           same layout, max 480, centered
 
-| Where | Value | Token | Status |
-|---|---|---|---|
-| Left and right margin of the whole screen | 16 | `spacing/4` (`--space-4`) | ✅ Validated |
-| Top of the content, under the header | 16 | `spacing/4` (`--space-4`) | ✅ Validated (some screens use 32: inconsistency) |
-| Between the title and the subtitle | 8 | `spacing/2` (`--space-2`) | 🟡 To validate |
-| Padding of the title block | 0 top, 16 right, 16 bottom, 16 left | `spacing/4` | 🟡 To validate |
-| Padding of the bottom action zone | 16 | `spacing/4` | 🟡 To validate |
-| Between buttons in the bottom action zone | 16 | `spacing/4` | 🟡 To validate (10 seen on some screens) |
+ ┌──────────────┐                  ┌──────────────────────────────────┐
+ │    HEADER    │                  │          ┌──────────────┐        │
+ ├──────────────┤                  │          │    HEADER    │        │
+ │   CONTENT    │                  │          ├──────────────┤        │
+ │              │                  │  margin  │   CONTENT    │ margin │
+ │  stretchable │                  │  grows   ├──────────────┤ grows  │
+ ├──────────────┤                  │          │  CTA  ▬▬▬▬▬  │ ← raised, not glued
+ │  CTA  ▬▬▬▬▬  │                  │          └──────────────┘        │
+ └──────────────┘                  │            ◄── 480 ──►           │
+                                   └──────────────────────────────────┘
+```
 
-Never use a value that is not a spacing token.
+## Keyboard
 
-## Behaviour
+```
+ Screen opens ──[ form screen ]──► first field focused, keyboard opens    🟡
+       │
+       └──[ no field ]──► CTA zone glued to bottom, above home bar         ✅
 
-- **Back arrow**: goes back to the previous screen and keeps what the user typed. 🟡 To validate
-- **Point of no return**: once a step is saved on the server (for example the email is validated), the back arrow **disappears** on the following screens. The user cannot go back to change it. ✅ Validated
-- **Bottom action zone**: stuck to the bottom, above the home bar. When the keyboard is open, it moves up and stays **just above the keyboard**. 🟡 To validate
-- **Success of the previous step**: shown as a green toast at the top of the next screen (for example "Numéro de téléphone validé"). The toast is not in the design system yet. 🟡 To validate
-- **Help**: a help action ("Code non reçu ?", "Email non reçu ?") is a `Button` `style="text"` under the main button. It opens a modal with a "J'ai compris" button and a "Ne plus afficher" option. The modal is not in the design system yet. 🟡 To validate
+ Keyboard opens ──► CTA zone moves up, stays just above the keyboard       🟡
+ Keyboard closes ──► CTA zone goes back to the bottom                      🟡
+```
 
-## Errors
+## Back arrow
 
-- Error screens (server error, no network, session expired) ⛔ Not defined.
+```
+ Tap ← ──[ step not saved yet ]──► previous screen, typed values kept     🟡
+       └──[ step saved on server ]──► no ← on the following screens       ✅
+                                      (point of no return, e.g. after the email is validated)
+```
 
-## Example
+## Rules
 
-Register flow (Figma, Register): every screen from "Phone number" to "Secret code" follows this template. After the email step, the back arrow is gone.
+1. **16 everywhere**: side margins, content top, CTA zone padding. Only spacing tokens, never a raw value. ✅
+2. **One primary button**, full width, in the CTA zone. Help actions go under it as text buttons. 🟡
+3. **Never compress vertically**: spacing and heights stay the same; the content scrolls instead. ✅
+4. **Desktop is the mobile layout, centered** at 480 max. Nothing is stretched or redesigned. ✅
+5. **Touch targets** at least 44 (iOS) / 48 (Android). ✅
 
-## Open questions
+## Do / Don't
 
-- 32 vs 16 at the top of the content: 16 is the rule; the Figma screens with 32 must be fixed.
-- 10 vs 16 between two buttons in the bottom action zone.
+| ✅ Do | ❌ Don't |
+|---|---|
+| 16 at the top of the content | 32 at the top (old screens, to fix) |
+| One primary button at the bottom | Two primary buttons on the same screen |
+| Help as a text button under the primary | Help as a second filled button |
+| CTA just above the keyboard | CTA hidden behind the keyboard |
+| Desktop: 480 column, centered | Desktop: buttons stretched to the window |
+| Remove ← after a point of no return | Let the user go back to a saved step |
+
+## Final screen (end of a flow)
+
+Centered logo instead of ←, a message, **two buttons side by side** (secondary left, primary right). 🟡
+
+## Not defined yet ⛔
+
+- Error screens: server error, no network, session expired.
+- Space between content and CTA on desktop.
+- Toast (success of the previous step) and help modal: not in the design system yet.
