@@ -1,0 +1,202 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import scrollable from './assets/scrollable-main-account.png';
+import short from './assets/short-passcode.png';
+import ctaMobile from './assets/content-cta-signup-mobile.png';
+import ctaDesktop from './assets/content-cta-signup-desktop.png';
+
+export const Example = ({ src, alt, width = 220, children }) => (
+  <div style={{ display: 'flex', gap: 32, alignItems: 'flex-start', flexWrap: 'wrap', margin: '16px 0 32px' }}>
+    <div style={{ flex: '1 1 320px', minWidth: 0 }}>{children}</div>
+    <figure style={{ margin: 0, width }}>
+      <img src={src} alt={alt} style={{ width: '100%', borderRadius: 12, border: '1px solid #E5E5E5' }} />
+      <figcaption style={{ fontSize: 12, color: '#737373', marginTop: 8 }}>{alt}</figcaption>
+    </figure>
+  </div>
+);
+
+<Meta title="06 Patterns/Screen template" />
+
+# Screen template
+
+The frame of every full screen of the app: **header** on top, **content** in the middle, **main action** at the bottom.
+
+✅ Validated · 🟡 To validate · ⛔ Not defined
+
+## The frame
+
+Reference: **390 × 844** (iPhone), portrait only. Values in px, tokens in brackets. Under 380 wide, everything shrinks proportionally (see Small screens); over 430, components stretch.
+
+```
+  ◄16►                              ◄16►     side margins  [spacing/4] ✅
+ ┌──────────────────────────────────────┐ ┐
+ │ 9:41                        ▂▄▆ ■    │ │
+ │                                      │ │  HEADER  104             🟡
+ │ ←                                    │ │  status bar + back arrow
+ ├──────────────────────────────────────┤ ┘
+ │                 ↓ 16                 │    content top  [spacing/4] ✅
+ │  Title, key words in gold            │    title/xl · text/brand  🟡
+ │                 ↓ 8                  │    [spacing/2]              🟡
+ │  Subtitle                            │    body/md · text/subtle   🟡
+ │                 ↓ 16                 │    [spacing/4]              🟡
+ │ ┌──────────────────────────────────┐ │
+ │ │                                  │ │
+ │ │            CONTENT               │ │    fields, lists, text
+ │ │                                  │ │
+ │ └──────────────────────────────────┘ │
+ │                                      │
+ │          (stretchable space)         │
+ │                                      │
+ ├──────────────────────────────────────┤ ┐
+ │ ┌──────────────────────────────────┐ │ │
+ │ │         Primary button           │ │ │  CTA ZONE  padding 16    🟡
+ │ └──────────────────────────────────┘ │ │  Button primary fullWidth
+ │                 ↓ 16                 │ │  [spacing/4] (10 seen)    🟡
+ │           Text button (help)         │ │  Button text, optional
+ │                 ↓ ≥ 16               │ │  above home bar           ✅
+ │               ▬▬▬▬▬▬▬                │ │  home indicator (safe area)
+ └──────────────────────────────────────┘ ┘
+```
+
+## Three page types
+
+Pick one per screen. Examples come from the Figma file "Responsive behavior".
+
+### 01 Scrollable
+
+<Example src={scrollable} alt="Example: Main account (Synthèse). The list scrolls under a fixed header and tab bar.">
+
+```
+ ┌──────────────┐
+ │    HEADER    │
+ ├──────────────┤
+ │   CONTENT    │
+ ├──────────────┤
+ │   CONTENT    │
+ │              │
+ │ scrolls  ↓   │
+ └──────────────┘
+```
+
+For long or growing content: lists, dashboards. Content blocks follow each other, 16 apart; the page scrolls. ✅
+
+</Example>
+
+### 02 Short (top aligned)
+
+<Example src={short} alt="Example: Passcode check. Short content, top aligned; the keypad sits at the bottom.">
+
+```
+ ┌──────────────┐
+ │    HEADER    │
+ ├──────────────┤
+ │   CONTENT    │
+ │              │
+ │ top aligned, │
+ │ no stretch   │
+ └──────────────┘
+```
+
+For content that always fits on one screen. Content stays at the top; it is never stretched to fill the height. ✅
+
+</Example>
+
+### 03 Content + CTA
+
+<Example src={ctaMobile} alt="Example: Sign up contact (mobile). Fields at the top, Confirmer button glued to the bottom.">
+
+```
+ ┌──────────────┐
+ │    HEADER    │
+ ├──────────────┤
+ │   CONTENT    │
+ ├──────────────┤
+ │  stretchable │
+ │    space     │
+ ├──────────────┤
+ │  CTA  ▬▬▬▬▬  │ ← glued to bottom
+ └──────────────┘
+```
+
+For a step that ends with an action: forms, confirmations. The empty space between content and CTA stretches so the CTA stays at the bottom. ✅
+
+In the example: header 104, title block padding 0/16/16/16, fields 16 apart, CTA zone padding 16 and 16 between the button and the legal text.
+
+</Example>
+
+## Mobile vs desktop (web)
+
+<Example src={ctaDesktop} width={480} alt="Example: the same Sign up contact on desktop (1440). A 480 column, centered; the CTA follows the content.">
+
+```
+ < 1000 px : mobile view
+ same layout, full width
+
+ ≥ 1000 px : desktop view
+ same layout, 480 column, centered
+
+ ┌────────────────────────────┐
+ │       ┌──────────┐         │
+ │       │  HEADER  │         │
+ │ margin├──────────┤ margin  │
+ │ grows │ CONTENT  │ grows   │
+ │       ├──────────┤         │
+ │       │ CTA ▬▬▬▬ │ ← raised│
+ │       └──────────┘         │
+ │        ◄─ 480 ─►           │
+ └────────────────────────────┘
+```
+
+On desktop the CTA is **not** glued to the bottom: it comes right after the content (in the example, 16 of content padding + 16 of CTA padding). 🟡
+
+The desktop header has no status bar (64 instead of 104), with the logo centered above. 🟡
+
+Exception: the logged-in dashboard (Main account) adds a sidebar with the accounts next to the 480 column. Only screens explicitly designed for desktop do this. 🟡
+
+</Example>
+
+### Small screens
+
+Under 380 wide (iPhone SE, 320), the Figma examples scale **everything proportionally** (320 / 390 ≈ 0.82: margin 16 becomes about 15). 🟡
+
+## Keyboard
+
+When a screen has a text field, the keyboard follows its own pattern: see **06 Patterns / Keyboard**.
+
+## Back arrow
+
+```
+ Tap ← ──[ step not saved yet ]──► previous screen, typed values kept     🟡
+       └──[ step saved on server ]──► no ← on the following screens       ✅
+                                      (point of no return, e.g. after the email is validated)
+```
+
+## Rules
+
+1. **16 everywhere**: side margins, content top, CTA zone padding. Only spacing tokens, never a raw value. ✅
+2. **One primary button**, full width, in the CTA zone. Help actions go under it as text buttons. 🟡
+3. **Never compress vertically**: spacing and heights stay the same; the content scrolls instead. ✅
+4. **Desktop is the mobile layout, centered** at 480 max. Nothing is stretched or redesigned. ✅
+5. **Touch targets** at least 44 (iOS) / 48 (Android). ✅
+
+## Do / Don't
+
+| ✅ Do | ❌ Don't |
+|---|---|
+| 16 at the top of the content | 32 at the top (old screens, to fix) |
+| One primary button at the bottom | Two primary buttons on the same screen |
+| Help as a text button under the primary | Help as a second filled button |
+| Desktop: 480 column, centered | Desktop: buttons stretched to the window |
+| Remove ← after a point of no return | Let the user go back to a saved step |
+
+## Final screen (end of a flow)
+
+Centered logo instead of ←, a message, **two buttons side by side** (secondary left, primary right). 🟡
+
+## To check in Figma
+
+- **Button height**: the Sign up example has a 40 high button; the touch target rule asks for 44 minimum (iOS).
+
+## Not defined yet ⛔
+
+- Error screens: server error, no network, session expired.
+- Toast (success of the previous step) and help modal: not in the design system yet.

@@ -16,6 +16,7 @@ Le code du design system : les composants React, leur documentation Storybook et
 | Les pages Couleurs, Typographie, Espacements, Rayons, Ombres | `src/foundations/` (pages créées automatiquement depuis les tokens) |
 | Les icônes partagées entre composants | `src/icons/` |
 | Les tokens exportés de Figma | `tokens/` (voir `tokens/README.md`) |
+| Les **patterns** (règles d'écran et de parcours, lisibles par une IA) | `src/patterns/` |
 | Les guides écrits pour les humains | `docs/` |
 | Les exemples d'écrans du modèle Storybook (Header, Page), rangés tout en bas du menu | `src/examples/` |
 
