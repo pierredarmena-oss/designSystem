@@ -31,7 +31,11 @@ function renderDefault(file: StoriesFile): ReactNode {
   const story = (file.Default ?? {}) as StoryLike;
   const args = { ...meta.args, ...story.args };
   const render = story.render ?? meta.render;
-  if (render) return render(args, { args });
+  if (render) {
+    // Une story « contrôlée » utilise useArgs, qui ne marche que dans Storybook :
+    // dans ce cas on affiche simplement le composant avec ses args.
+    try { return render(args, { args }); } catch { /* repli ci-dessous */ }
+  }
   const Component = meta.component;
   return Component ? <Component {...args} /> : null;
 }
