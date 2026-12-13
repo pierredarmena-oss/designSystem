@@ -1,0 +1,115 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as NoelseCardStories from './NoelseCard.stories';
+
+<Meta of={NoelseCardStories} />
+
+<Title />
+
+**Status:** on prod · **Figma:** [Design System › Noelse Card](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=1731-6698)
+
+The visual of the user's **Noelse payment card**. It's used wherever the user sees their card: wallet, card management, card order. The front (recto) is the default; the back (verso) shows the sensitive details and only appears when the user asks.
+
+<Canvas of={NoelseCardStories.Default} />
+
+## States & Variants
+
+### Recto
+
+Noelse logo and card type top right, cardholder name and the **last 4 digits** bottom right, Mastercard logo, and the gold "Ø" mark on the left edge.
+
+### Verso
+
+Logo and type top left, the **full card number** with a copy button, then the expiry date and the CVV. Show it only after the user explicitly opens the card details.
+
+<Canvas of={NoelseCardStories.Verso} />
+
+### Small
+
+A 112px thumbnail of the recto, for lists and summary rows. The name and the number are hidden. There is no small verso.
+
+<Canvas of={NoelseCardStories.Small} />
+
+### 100 € advance
+
+Classic only: a blue ribbon across the corner announces the 100 € advance.
+
+<Canvas of={NoelseCardStories.WithAdvance} />
+
+## Usage
+
+### When to use
+
+- The card management screen (md, recto by default).
+- A summary row or a list of cards (small).
+
+### When not to use
+
+- For a third-party card (Visa, another bank): use **CardSelectVisa** / **ItemVisa**.
+
+## In context
+
+<Canvas of={NoelseCardStories.InContextRow} />
+
+## Do / Don't
+
+- ✓ Keep the ratio when resizing: never stretch or crop the card.
+- ✓ Show the verso only on request.
+- ✗ Don't show the name on the small card.
+- ✗ Don't stack several cards without a swipe or a pagination (see **DotIndicator**).
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+### Keyboard
+
+Recto: not focusable. Verso: `Tab` reaches the copy button.
+
+### Focus
+
+Copy button: 2px `text/default` ring.
+
+### Contrast
+
+| Element | Light | Dark |
+|---|---|---|
+| Name, number (`text/default`) | 19.8 ✅ | 19.8 ✅ |
+| Card type (`brand/b400`) | 1.49 ❌ | 13.3 ✅ |
+| "Expire fin", "CVV" (gold) | 2.38 ❌ | 8.3 ✅ |
+| Copy icon (blue) | 2.24 ❌ | 8.85 ✅ |
+
+⚠️ In light, gold text on white is unreadable for many users. The type is also in the accessible label, so screen readers get it.
+
+### Screen readers
+
+- The recto is one image: "Noelse Classic card ending in 4345".
+- The verso is a group with the same label; the number, date and CVV are read as text.
+- Copy button: "Copy card number".
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Background | `bg/default` |
+| Border | `elevation/pro` (transparent in light, gold in dark) |
+| Logo, type, Ø mark | `brand/b400` (primitive) |
+| Name, numbers | `text/default` · `title/xl` · `body/md-bold` · `title/lg` |
+| Labels | `text/brand` |
+| Copy icon | `action/default` |
+| Padding | `spacing/4` |
+| Radius | `radius/md` |
+| Shadow | `shadow/md` |
+
+### Token audit (Figma)
+
+- **Spec vs Figma**: the spec says the background was moved to `bg/cardPro` (always black). In Figma the card is still on `bg/default` (white in light). Code follows Figma.
+- Shadow **hard-coded** (0 2.65 7.96 1.33, 12%) instead of the `shadow/md` style.
+- Gap 21.24 between rows: hard-coded, not a Spacing value.
+- Small size: every value (padding 5, radius 5, text 10 / 7.5 / 5px) is the md card scaled down, **not tokens**. Code scales the md card instead.
+- "Expire fin" / "CVV" labels: no text style (14 Bold), color is the `brand/b500` primitive.
+- Logo "Ø" mark: shape fill `#E1D2A8` hard-coded inside, `brand/b400` on the group. Mastercard colors are third-party brand colors (normal).
+- The "100 €" ribbon is hidden in every variant and can't be exported: rebuilt in code.
+
+## Properties
+
+<Controls of={NoelseCardStories.Default} />
