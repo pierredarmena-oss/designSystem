@@ -1,0 +1,102 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ToastStories from './Toast.stories';
+
+<Meta of={ToastStories} />
+
+<Title />
+
+**Status:** on prod · **Figma:** [Design System › Toast](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=2008-3281)
+
+A transient message that tells the user **the result of an action they just did**: success or failure. It appears at the bottom of the screen without blocking anything, then disappears. It needs no answer.
+
+<Canvas of={ToastStories.Default} />
+
+## States & Variants
+
+### Success
+
+Green background (`feedback/success`), check icon, white bold message. Confirms that a save, a send or a deletion worked. Disappears on its own after **3 seconds**.
+
+<Canvas of={ToastStories.Success} />
+
+### Failed
+
+Red background (`feedback/error`), cross icon, white bold message, and a light shadow. Says that the action did not work. It should **stay** until the user closes it or retries: a failure can't vanish before being read.
+
+<Canvas of={ToastStories.Failed} />
+
+### Behavior
+
+- Enter: slides up 16px and fades in, 300ms. Turned off with reduced motion.
+- Position, timing and closing belong to the **page**, not to the Toast: the component only draws the message.
+
+## Usage
+
+### When to use
+
+- Short feedback right after a user action: "Transfer sent", "Changes saved", "Upload failed".
+
+### When not to use
+
+- The user must decide something: use a **Modal**.
+- Lasting status (account blocked, maintenance): use an inline message or a banner.
+- Form errors: show them under the field (see TextField).
+
+## In context
+
+Click the buttons: the toast appears at the bottom of the screen.
+
+<Canvas of={ToastStories.InContextScreen} />
+
+## Do / Don't
+
+- ✓ One short line, action + result ("Card frozen").
+- ✓ Success for confirmations, failed for errors.
+- ✓ Stack several toasts vertically, no more than 3.
+- ✗ Don't truncate: shorten the message instead.
+- ✗ Don't auto-dismiss a failed toast without a way to retry.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+### Keyboard / Focus
+
+Not focusable: a toast must never steal the focus.
+
+### Contrast
+
+White bold 16px text is "normal" text (under 18.66px bold): minimum **4.5:1**.
+
+| State | Light | Dark |
+|---|---|---|
+| Success (green) | 2.82 ❌ | 2.82 ❌ |
+| Failed (red) | 4.14 ❌ | 4.14 ❌ |
+
+⚠️ Same issue as the Chip: to fix in Figma (darker greens and reds).
+
+### Screen readers
+
+- Success has `role="status"`: read politely, after the current sentence.
+- Failed has `role="alert"`: read immediately.
+- The icon is hidden: the message must say "failed" or "sent" on its own.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Background | `feedback/success` · `feedback/error` |
+| Text and icon | `text/inverse`, `body/md-bold` |
+| Padding and gap | `spacing/4` |
+| Radius | `radius/lg` |
+| Shadow (failed) | `shadow/md` |
+
+### Token audit (Figma)
+
+- Colors, padding, gap and radius are bound ✅.
+- Shadow: only the **Failed** variant has one, and it's **hard-coded** (`#141414` 12%) instead of the `shadow/md` style (`#000000` 12%). Code uses `shadow/md`. To decide: shadow on both, or none?
+- Variant is spelled `Falied` in Figma.
+
+## Properties
+
+<Controls of={ToastStories.Default} />

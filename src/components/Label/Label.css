@@ -1,0 +1,15 @@
+/* Label/xs: 12px / 16px, medium, uppercase */
+.label {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  color: var(--color-text-default);
+}
+
+/* Paddings are hard-coded in Figma: mapped here to the matching Spacing tokens. */
+.label--p8  { padding: var(--space-2) 0 0; }
+.label--p16 { padding: var(--space-4) 0 0; }
+.label--p32 { padding: var(--space-6) 0 var(--space-2); }

@@ -1,0 +1,90 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as LabelStories from './Label.stories';
+
+<Meta of={LabelStories} />
+
+<Title />
+
+**Status:** in Figma, no spec · **Figma:** [Design System › label](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=1680-5761)
+
+A small capitalized title that names a group of content: a section of a list, a block of settings. It **includes its own space above**, so a screen keeps the same rhythm between sections without extra margins.
+
+<Canvas of={LabelStories.Default} />
+
+## States & Variants
+
+The label has no state: it is read, not clicked. Only the space around it changes.
+
+### Padding 8
+
+8px above. Right under a header or at the top of a card, when space is tight.
+
+<Canvas of={LabelStories.Padding8} />
+
+### Padding 16
+
+16px above. The default between two blocks of the same screen.
+
+<Canvas of={LabelStories.Padding16} />
+
+### Padding 32
+
+24px above **and 8px below** (40px high in total). To start a new, clearly separate section.
+
+<Canvas of={LabelStories.Padding32} />
+
+## Usage
+
+### When to use
+
+- To title a group of rows (transactions by day, settings by theme).
+
+### When not to use
+
+- For a screen title: use the `title/*` text styles.
+- For a form field label: the TextField has its own label.
+- For a status: use a **Chip**.
+
+## In context
+
+<Canvas of={LabelStories.InContextList} />
+
+## Do / Don't
+
+- ✓ Keep it short: 1 to 3 words.
+- ✓ Write it normally ("Recent transactions"): the capitals come from the style.
+- ✗ Don't add margins around it: pick the padding variant instead.
+- ✗ Don't type it in capitals: screen readers may spell it letter by letter.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+### Keyboard / Focus
+
+None: not interactive.
+
+### Contrast
+
+`text/default` on the background: 19.8:1 ✅ in light and dark.
+
+### Screen readers
+
+When the label titles a section, render it as a heading (`as="h2"` or `"h3"`): screen reader users jump from heading to heading.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Text | `text/default`, `Label/xs` |
+| Space above | `spacing/2` · `spacing/4` · `spacing/6` (+ `spacing/2` below) |
+
+### Token audit (Figma)
+
+- All paddings (8, 16, 24, 8) are **hard-coded** in Figma. They match Spacing tokens exactly, so the code uses `spacing/2`, `spacing/4`, `spacing/6`.
+- The `Padding=32` variant is actually 24 + 8: the name is misleading.
+- Component name is lowercase (`label`) and has no spec.
+
+## Properties
+
+<Controls of={LabelStories.Default} />

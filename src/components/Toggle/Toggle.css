@@ -1,0 +1,54 @@
+.toggle {
+  /* md = Figma size md: track 50x31, knob 27, 2px margin */
+  --toggle-w: 50px;
+  --toggle-h: 31px;
+  --toggle-knob: 27px;
+  --toggle-frame: 0px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--font-weight-medium); /* body/md */
+  color: var(--color-text-default);
+  cursor: pointer;
+}
+/* sm = Figma size sm: 36x24 frame, track 32x20 with 2px around, knob 18 */
+.toggle--sm { --toggle-w: 32px; --toggle-h: 20px; --toggle-knob: 18px; --toggle-frame: 2px; }
+
+/* Disabled: 40% opacity in Figma (not tokenized). */
+.toggle--disabled { opacity: 0.4; cursor: not-allowed; }
+
+.toggle__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+
+.toggle__track {
+  position: relative;
+  flex: none;
+  width: var(--toggle-w);
+  height: var(--toggle-h);
+  margin: var(--toggle-frame);
+  border-radius: var(--radius-full);
+  background: var(--color-action-disabled);
+  transition: background-color 150ms ease;
+}
+.toggle__track::after {
+  content: '';
+  position: absolute;
+  top: calc((var(--toggle-h) - var(--toggle-knob)) / 2);
+  left: calc((var(--toggle-h) - var(--toggle-knob)) / 2);
+  width: var(--toggle-knob);
+  height: var(--toggle-knob);
+  border-radius: var(--radius-full);
+  background: var(--color-action-inverse);
+  transition: transform 150ms ease;
+}
+
+.toggle__input:checked + .toggle__track { background: var(--color-action-default); }
+.toggle__input:checked + .toggle__track::after { transform: translateX(calc(var(--toggle-w) - var(--toggle-h))); }
+
+.toggle__input:focus-visible + .toggle__track { outline: 2px solid var(--color-text-default); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle__track, .toggle__track::after { transition: none; }
+}

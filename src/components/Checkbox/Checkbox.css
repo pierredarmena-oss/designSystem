@@ -1,0 +1,65 @@
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--font-weight-medium); /* body/md */
+  color: var(--color-text-default);
+  cursor: pointer;
+}
+
+/* The real checkbox stays in the page (keyboard, screen readers, forms) but is invisible. */
+.checkbox__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.checkbox__box {
+  position: relative;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--color-action-default);
+}
+
+/* Empty box: 20x20, 2px border inside. Radius 3px is not tokenized in Figma. */
+.checkbox__empty,
+.checkbox__dash {
+  position: absolute;
+}
+.checkbox__empty {
+  inset: 2px;
+  border: 2px solid var(--color-action-default);
+  border-radius: 3px;
+}
+.checkbox__checked { position: absolute; inset: 0; display: none; }
+.checkbox__dash {
+  display: none;
+  left: 6px;
+  top: 11px;
+  width: 12px;
+  height: 2px;
+  border-radius: 2px; /* not tokenized in Figma */
+  background: var(--color-action-disabled);
+}
+
+/* Checked */
+.checkbox__input:checked + .checkbox__box .checkbox__empty { display: none; }
+.checkbox__input:checked + .checkbox__box .checkbox__checked { display: block; }
+
+/* Indeterminate (Figma draws it grey, with action/disabled) */
+.checkbox--indeterminate .checkbox__empty { display: block !important; border-color: var(--color-action-disabled); }
+.checkbox--indeterminate .checkbox__checked { display: none !important; }
+.checkbox--indeterminate .checkbox__dash { display: block; }
+
+/* Keyboard focus */
+.checkbox__input:focus-visible + .checkbox__box {
+  outline: 2px solid var(--color-text-default);
+  outline-offset: 2px;
+  border-radius: var(--space-1);
+}
