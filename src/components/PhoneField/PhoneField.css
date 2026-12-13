@@ -1,0 +1,30 @@
+.phonefield {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+  padding-top: var(--space-2); /* room for the floating label, like TextField */
+}
+.phonefield--margin { padding-top: var(--space-6); }
+.phonefield .textfield { flex: 1; min-width: 0; padding-top: 0; }
+
+/* Country box: same border and radius as the TextField box */
+.phonefield__country {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 54px;
+  height: var(--space-12);
+  padding: 0;
+  border: 1px solid var(--color-text-disabled); /* grey A3A3A3 hard-coded in Figma, same gap as TextField */
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-default);
+  cursor: pointer;
+}
+.phonefield__country:focus-visible { outline: 2px solid var(--color-text-default); outline-offset: 2px; }
+.phonefield--error .phonefield__country { border-color: var(--color-feedback-error); }
+/* Disabled: Figma removes every border */
+.phonefield--disabled .phonefield__country { border-color: transparent; cursor: not-allowed; }
+.phonefield--disabled .textfield__box { border-color: transparent; }

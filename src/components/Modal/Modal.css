@@ -1,0 +1,31 @@
+.modal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 358px;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-default); /* Figma: #FFFFFF hard-coded */
+  box-shadow: var(--shadow-md);
+  color: var(--color-text-default); /* Figma: #262626 hard-coded, not a DS color */
+  font-family: var(--font-family);
+  text-align: center;
+}
+.modal__text { display: flex; flex-direction: column; gap: var(--space-2); }
+.modal__title { margin: 0; font-size: 24px; line-height: 32px; font-weight: var(--font-weight-bold); } /* title/xl */
+.modal__body { margin: 0; font-size: 16px; line-height: 24px; font-weight: var(--font-weight-medium); } /* body/md */
+.modal__buttons { display: flex; gap: var(--space-4); }
+.modal__buttons > * { flex: 1; min-width: 0; }
+
+/* Overlay: no token for a scrim; 50% black is the usual value */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: rgb(10 10 10 / 0.5);
+}

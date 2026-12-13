@@ -1,0 +1,97 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as S from './SearchBar.stories';
+
+<Meta of={S} />
+
+<Title />
+
+**Status:** in progress · **Figma:** [Design System › SearchBar](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=399-547)
+
+A field to **search a list** (banks, beneficiaries, transactions). A magnifier on the left says what it does. While the user types, up to a few suggestions appear under it; one tap or `Enter` picks one.
+
+<Canvas of={S.Default} />
+
+## States & Variants
+
+### Empty
+
+Light grey border, the hint "Rechercher". The default when the screen opens. No suggestions are shown before the user types.
+
+### Focused
+
+2px blue border, cursor in the field.
+
+### Filling
+
+The user is typing: the border stays blue and a menu opens 8px below with the matching **Items**. The first one is highlighted; arrow keys move the highlight.
+
+<Canvas of={S.Filling} />
+
+### Filled
+
+A value is chosen: grey border, value in black.
+
+<Canvas of={S.Filled} />
+
+## Usage
+
+- ✓ At the top of a long list the user needs to filter.
+- ✗ For a short list (under ~7 items): show the list directly.
+- ✗ To type a new value (an IBAN, a name): use a **TextField**.
+
+## Do / Don't
+
+- ✓ Always keep the search icon.
+- ✓ Support arrow keys, Enter and Escape.
+- ✓ Say "No results" when nothing matches (to add in the page).
+- ✗ Don't show suggestions before the user types.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| Typing | Filters and opens the suggestions. |
+| `↓` / `↑` | Moves the highlight. |
+| `Enter` | Picks the highlighted suggestion. |
+| `Escape` | Closes the suggestions. |
+
+### Focus
+
+The blue border is the focus.
+
+### Contrast
+
+| Element | Light | Dark |
+|---|---|---|
+| Border, empty (`border/subtle`) | 1.48 ❌ | 1.71 ❌ |
+| Focus border (blue) | 2.24 ❌ | 8.85 ✅ |
+| Hint (`text/disabled`) | 2.52 ❌ | 1.71 ❌ |
+
+### Screen readers
+
+It's a `combobox` linked to a `listbox`: "Search a bank, combo box, 2 suggestions". The highlighted option is read as the user moves.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Border | `border/subtle` · `border/default` (focus) |
+| Background | `bg/default` |
+| Text | `text/default` · hint `text/disabled` · `body/md` |
+| Radius | `radius/md` (bar) · `radius/sm` (menu) |
+| Menu shadow | `shadow/md` |
+| Padding / gap | `spacing/3` · `spacing/4` |
+
+### Token audit (Figma)
+
+- Backgrounds `#FFFFFF`, borders `#E5E5E5` (empty) and `#D4D4D4` (filled), hint `#A3A3A3`, text `#0A0A0A`: all **hard-coded**. Two different greys for the same border: code uses `border/subtle` for both.
+- Paddings, gaps (16 and 12!) and radii (16 bar, 12 menu): hard-coded.
+- Only the focus blue and the Items are bound.
+
+## Properties
+
+<Controls of={S.Default} />

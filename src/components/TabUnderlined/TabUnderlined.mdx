@@ -1,0 +1,71 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as S from './TabUnderlined.stories';
+
+<Meta of={S} />
+
+<Title />
+
+**Status:** on prod (spec: Tab, Underline variant) · **Figma:** [Design System › TabUnderlined](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=2657-13616)
+
+Text tabs in a row, with a **thick underline under the selected one**. They split a page into sections (all / in / out / cards). Unselected tabs are at half opacity.
+
+<Canvas of={S.Default} />
+
+## States & Variants
+
+### On
+
+Full opacity, 4px underline in the text color.
+
+### Off
+
+50% opacity, no underline.
+
+<Canvas of={S.SecondSelected} />
+
+## Usage
+
+- ✓ Top-level sections of a page.
+- ✗ To switch between 2 views of the same content: use **TabBubble**.
+
+## Do / Don't
+
+- ✓ One word per tab.
+- ✓ Keep the order stable.
+- ✗ Don't let tabs wrap on two lines: scroll horizontally instead.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+### Keyboard
+
+`Tab` reaches the selected tab; `←` / `→` move and select.
+
+### Contrast
+
+| Element | Light | Dark |
+|---|---|---|
+| Selected (`text/default`) | 19.8 ✅ | 19.8 ✅ |
+| Others (50% opacity) | 3.69 ❌ | 5.37 ✅ |
+
+### Screen readers
+
+`tablist` / `tab`: "Entrées, tab, 2 of 4".
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Text and underline | `text/default` · `body/md-bold` |
+| Gap | `spacing/4` |
+
+### Token audit (Figma)
+
+- Text `#000000` (on) and `#0A0A0A` (off) and underline `#000000`: **hard-coded**, and two different blacks.
+- Underline 4px and off opacity 50%: hard-coded.
+- Gap 16: hard-coded (= `spacing/4`).
+
+## Properties
+
+<Controls of={S.Default} />

@@ -1,0 +1,85 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as S from './Modal.stories';
+
+<Meta of={S} />
+
+<Title />
+
+**Status:** on prod · **Figma:** [Design System › Modal](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=669-5659)
+
+A box above the screen that asks the user to **confirm or cancel an important action**: delete a beneficiary, cancel a transfer, log out. The rest of the screen is dimmed and can't be used until the user answers.
+
+<Canvas of={S.Default} />
+
+## States & Variants
+
+### With text
+
+Title (the question) + one or two sentences on the consequence + two buttons: **secondary on the left** (the way out), **primary on the right** (the action).
+
+### Title only
+
+When the question says it all ("Log out?").
+
+<Canvas of={S.TitleOnly} />
+
+### Open
+
+In an app, the modal is centered over a dark backdrop (`overlay`). Escape or a tap on the backdrop cancels.
+
+<Canvas of={S.InContext} />
+
+## Usage
+
+- ✓ Before a destructive or irreversible action.
+- ✗ For a simple confirmation that something worked: use a **Toast**.
+- ✗ For a long form: use a full screen.
+
+## Do / Don't
+
+- ✓ Write the title as a question, the button as the action ("Delete", not "OK").
+- ✓ Keep Escape and backdrop tap to cancel.
+- ✗ Don't open a modal from a modal.
+- ✗ Don't use it for marketing.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+### Keyboard
+
+The focus moves into the modal when it opens. `Tab` goes between the two buttons, `Escape` cancels.
+
+### Focus
+
+The buttons' own focus ring.
+
+### Contrast
+
+Title and text `text/default`: 19.8 ✅. Primary button: see **Button** (white on blue 2.24 ❌).
+
+### Screen readers
+
+`role="dialog"` + `aria-modal`: announced as "dialog", with its title and text. The page behind is ignored.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Background | `bg/default` |
+| Text | `text/default` · `title/xl` · `body/md` |
+| Padding, gaps | `spacing/4` · `spacing/2` |
+| Radius | `radius/md` |
+| Shadow | `shadow/md` |
+| Buttons | **Button** secondary + primary |
+
+### Token audit (Figma)
+
+- Background `#FFFFFF` and text `#262626` **hard-coded**. `#262626` is not even in the palette: code uses `text/default`.
+- Paddings, gaps (16 / 8) and radius 16: hard-coded.
+- No token for the backdrop color (code: `#0A0A0A` at 50%).
+- Spec mentions a close icon: not in Figma.
+
+## Properties
+
+<Controls of={S.Default} />

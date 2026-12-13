@@ -1,0 +1,105 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as S from './PhoneField.stories';
+
+<Meta of={S} />
+
+<Title />
+
+**Status:** on prod · **Figma:** [Design System › PhoneField](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=2713-3966)
+
+The field to type a **phone number**. A square box on the left shows the country (flag) and can open a country picker; the number itself is typed in a regular **TextField**, so it behaves exactly the same: floating label, focus, error.
+
+<Canvas of={S.Default} />
+
+## States & Variants
+
+### Empty
+
+Grey borders, the hint "Numéro de téléphone" in the field. The starting state.
+
+### Focus
+
+The number box gets the 2px blue border and the label "Téléphone" floats on it. The country box stays grey: only the box being typed in is highlighted.
+
+<Canvas of={S.Focus} />
+
+### Filled
+
+The number stays in black, the label stays on the border, both borders back to grey.
+
+<Canvas of={S.Filled} />
+
+### Error
+
+**Both** boxes turn red, and a message under the field says what to fix ("Enter a 10-digit number"). Set it with `error`.
+
+<Canvas of={S.Error} />
+
+### Disabled
+
+All borders disappear: the number is shown as plain text, it can't be edited (e.g. a number already verified).
+
+<Canvas of={S.Disabled} />
+
+## Usage
+
+### When to use
+
+- Any time the user types a phone number: sign up, sign in, beneficiary.
+
+### When not to use
+
+- For a one-time code received by SMS: use an OTP code field.
+
+## Do / Don't
+
+- ✓ Show the number in a consistent format (06 13 80 01 00).
+- ✓ Accept both 06… and +33 6… formats.
+- ✓ Validate on blur or submit, and always say what is wrong.
+- ✗ Don't use the hint as the only label.
+- ✗ Don't show an error without a message.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+### Keyboard
+
+`Tab` goes to the country button, then to the number. `Enter` / `Space` on the country opens the picker (if you give `onCountryClick`).
+
+### Focus
+
+Number: the Focus state (blue border). Country: 2px `text/default` ring.
+
+### Contrast
+
+Same as **TextField**: grey borders and label 2.52:1 ❌ in light; blue focus 2.24 ❌ in light; red error 4.14 ❌ in light, 4.78 ✅ in dark.
+
+### Screen readers
+
+- The field is `type="tel"` with `autoComplete="tel-national"`: phones show the number pad and can autofill.
+- Country button: "Country code: France (+33), button".
+- Error: announced right away, and linked to the field.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Borders | `text/disabled` (grey) · `interactive/i400` (focus) · `feedback/error` |
+| Text | `text/default` · `body/md` |
+| Radius | `radius/sm` |
+| Gap country ↔ number | `spacing/2` |
+| Height | `spacing/12` (48) |
+
+### Token audit (Figma)
+
+- Grey border and label `#A3A3A3`: **hard-coded** (same gap as TextField: no `border/input` token).
+- Typed text `#0A0A0A` and label background `#FFFFFF`: hard-coded (`text/default`, `bg/default` exist).
+- Floating label: no text style (12px).
+- Paddings (12/16) and radius 12: hard-coded, they match `spacing/3`, `spacing/4`, `radius/sm`.
+- Error uses the **primitive** `supporting/error` instead of `feedback/error`.
+- Field is 314 wide here, 352 for TextField: the two are drawn separately instead of PhoneField using TextField.
+
+## Properties
+
+<Controls of={S.Default} />

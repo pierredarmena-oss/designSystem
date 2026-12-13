@@ -1,0 +1,58 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as S from './InfoPanel.stories';
+
+<Meta of={S} />
+
+<Title />
+
+**Status:** on prod (spec: PanelInfo) · **Figma:** [Design System › InfoPanel](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=4791-2189)
+
+A soft grey box with **a short piece of information**: a reassurance ("your card numbers are secure"), a benefit, a hint. It's not an alert: there is nothing to do, only something to know.
+
+<Canvas of={S.Default} />
+
+## States & Variants
+
+No variant. The text can run on several lines and may start with an emoji.
+
+<Canvas of={S.LongText} />
+
+## Usage
+
+- ✓ Reassure at a sensitive step (payment, ID).
+- ✓ Give a short tip near the field it's about.
+- ✗ For an error: put it under the field (TextField `error`) or use a **Toast**.
+- ✗ For a long text: link to a help page.
+
+## Do / Don't
+
+- ✓ One or two sentences.
+- ✗ Don't stack several InfoPanels.
+- ✗ Don't put buttons inside.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+- Plain text, read in the page order. Not focusable.
+- An emoji is read aloud ("lock"): keep it meaningful or remove it.
+- Contrast: `text/default` on `bg/subtle`: 18.16 ✅ light, 11.55 ✅ dark.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Background | `bg/subtle` |
+| Text | `text/default` · `body/md` |
+| Padding | `spacing/2` · `spacing/4` |
+| Radius | `radius/sm` |
+
+### Token audit (Figma)
+
+- Background `#FAFAFA` **hard-coded** (= `neutral/n50`, no semantic token). Code uses `bg/subtle` (`#F5F5F5`), slightly darker.
+- Text color, paddings, gap and radius 12: hard-coded.
+- Named **InfoPanel** in Figma and **PanelInfo** in the spec.
+
+## Properties
+
+<Controls of={S.Default} />

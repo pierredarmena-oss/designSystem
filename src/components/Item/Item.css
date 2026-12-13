@@ -1,0 +1,17 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  color: var(--color-text-default);
+  font-family: var(--font-family);
+  cursor: pointer;
+}
+.item--focused { background: var(--color-action-default); color: var(--color-text-inverse); }
+.item__icon { display: inline-flex; flex: none; }
+.item__text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+/* body/md-bold */
+.item__label, .item__amount { font-size: 16px; line-height: 24px; font-weight: var(--font-weight-bold); }
+/* body/sm */
+.item__detail { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-medium); color: var(--color-text-subtle); }
+.item--focused .item__detail { color: inherit; }

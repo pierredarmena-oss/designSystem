@@ -1,0 +1,82 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as S from './TabBubble.stories';
+
+<Meta of={S} />
+
+<Title />
+
+**Status:** on prod (spec: Tab, Bubble variant) · **Figma:** [Design System › TabBubble](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=2186-4303)
+
+A pill-shaped switch between **2 or 3 views of the same content**, like "Particulier / Professionnel". The selected part is filled in blue; the others are outlined.
+
+<Canvas of={S.Default} />
+
+## States & Variants
+
+### Selection Tab1 / Tab2
+
+Two tabs, one filled.
+
+<Canvas of={S.Tab2} />
+
+### 3 tabs
+
+Three equal parts.
+
+<Canvas of={S.ThreeTabs} />
+
+## Usage
+
+- ✓ To filter or switch a view inside a page or a modal.
+- ✗ For top-level navigation between sections: use **TabUnderlined**.
+- ✗ More than 3 options: use a list or a picker.
+
+## Do / Don't
+
+- ✓ Short labels, one or two words.
+- ✓ Exactly one tab selected.
+- ✗ Don't mix TabBubble and TabUnderlined at the same level of a page.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+### Keyboard
+
+`Tab` reaches the selected tab; `←` / `→` move and select.
+
+### Focus
+
+2px `text/default` ring.
+
+### Contrast
+
+| Element | Light | Dark |
+|---|---|---|
+| White text on blue (selected) | 2.24 ❌ | 2.24 ❌ |
+| Blue text and border (others) | 2.24 ❌ | 8.85 ✅ |
+
+### Screen readers
+
+`tablist` / `tab`: "Particulier, tab, selected, 1 of 2".
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Selected background | `action/default` |
+| Selected text | `text/inverse` |
+| Other text, borders | `text/interactive` · `border/default` |
+| Radius | `radius/full` (outer corners) |
+| Padding | `spacing/4` |
+
+### Token audit (Figma)
+
+- Selected background bound to `text/interactive` (a **text** token used as a fill). Code uses `action/default` (same blue).
+- Vertical padding bound to `Space/3` from the Figma-only **Text string** collection, not `Spacing`. Gap bound to `Spacing/5`.
+- Text style **Body/Small** doesn't exist in the code tokens: `body/sm` used.
+- Radius: mixed values, hard-coded.
+
+## Properties
+
+<Controls of={S.Default} />
