@@ -1,0 +1,28 @@
+.panel-account {
+  display: flex; flex-direction: column; gap: var(--space-4);
+  padding: var(--space-3) var(--space-3) var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-default);
+  color: var(--color-text-default);
+  font-family: var(--font-family);
+}
+.panel-account--all { background: transparent; }
+.panel-account--pro { background: var(--color-bg-card-pro); color: var(--color-brand-b400); box-shadow: 0 0 0 1px var(--color-elevation-pro); }
+.panel-account__top { display: flex; align-items: center; justify-content: space-between; }
+.panel-account__more { display: inline-flex; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.panel-account__info { display: flex; flex-direction: column; align-items: flex-start; }
+/* heading/lg */
+.panel-account__amount { font-size: 24px; line-height: 32px; font-weight: var(--font-weight-bold); }
+.panel-account__name { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-bold); }
+.panel-account__mention { font-size: 12px; line-height: 16px; font-weight: var(--font-weight-medium); }
+.panel-account__actions { display: flex; gap: var(--space-8); }
+.panel-account__action {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-1);
+  min-width: 60px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.panel-account__action:focus-visible, .panel-account__more:focus-visible { outline: 2px solid var(--color-border-default); outline-offset: 2px; border-radius: var(--radius-sm); }
+.panel-account__action-icon { display: inline-flex; padding: var(--space-3); border-radius: var(--radius-full); background: var(--color-bg-subtle); color: var(--color-text-default); }
+.panel-account__action-label { font-size: 12px; line-height: 16px; font-weight: var(--font-weight-medium); }
+.panel-account__action--locked { cursor: default; color: var(--color-text-subtle); }
+.panel-account__action--locked .panel-account__action-icon { color: var(--color-text-subtle); }
+.panel-account--pro .panel-account__action--locked { color: inherit; }

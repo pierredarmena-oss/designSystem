@@ -1,0 +1,88 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as S from './AccountCard.stories';
+
+<Meta of={S} />
+
+<Title />
+
+**Status:** on prod (spec: cardaccount) · **Figma:** [Design System › AccountCard](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=5375-9993)
+
+An **account in the accounts list**: round logo, name, offer and balance. Each account type has its own logo; professional accounts get the Pro badge. The main account can unfold its sub-accounts (projects, TPE, other banks).
+
+<Canvas of={S.Default} />
+
+## States & Variants
+
+### Main, Pro, Découverte
+Noelse logo. `pro` adds the gold Pro badge and the pro text color; `mainRegistered` is the Découverte offer.
+
+<Canvas of={S.Pro} />
+<Canvas of={S.Registered} />
+
+### Project
+A savings pot: pig (particulier) or money bag (pro).
+
+<Canvas of={S.Project} />
+<Canvas of={S.ProjectPro} />
+
+### Limited
+Blocked account: an orange Chip replaces the balance.
+
+<Canvas of={S.Limited} />
+
+### POS, POS virtual, Online, Aggregated
+Pro cash-in accounts (TPE, TPE virtuel, paiement en ligne) and accounts from another bank.
+
+<Canvas of={S.Pos} />
+<Canvas of={S.PosVirtual} />
+<Canvas of={S.Online} />
+<Canvas of={S.Agreg} />
+
+### Disabled
+Faded (40%): closed or not available.
+
+<Canvas of={S.Disabled} />
+
+### List open
+The chevron unfolds the sub-accounts under a separator.
+
+<Canvas of={S.ListOpen} />
+
+## Usage
+
+- ✓ Accounts list, account picker.
+- ✗ The current account on home: **PanelAccount**.
+
+## Do / Don't
+
+- ✓ Name = account type, detail = offer / project / bank.
+- ✗ Don't mix pro and particulier accounts in one unfolded list.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+- Tappable row = `<button>`; the chevron is a separate button with `aria-expanded` and a label.
+- Contrast: name 19.8 ✅; detail `text/subtle` 4.74 ✅ light / 4.18 ❌ dark; Pro badge white on `brand/b500` 2.23 ❌.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Background | `bg/default` |
+| Ring | `elevation/particular` · `elevation/pro` |
+| Logo circle | `bg/subtle` |
+| Pro name | `text/pro account` |
+| Pro badge | `brand/b500` (primitive) |
+| Padding | `spacing/4` · gap `spacing/3` |
+| Radius | `radius/sm` · `radius/full` |
+
+### Token audit (Figma)
+
+- ✅ Bound: `elevation/*`, `text/pro account`, `feedback/error`.
+- ❌ Hard-coded: fill `#0A0A0A` (pro), gaps 12 / 16, radii 12 / 200.
+- Logos simplified in code: POS virtual uses the TPE icon, Online the card icon, the Caisse d'Épargne logo is replaced by a generic bank icon (brand logos should come as images).
+
+## Properties
+
+<Controls of={S.Default} />

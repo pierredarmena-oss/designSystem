@@ -1,0 +1,29 @@
+.card-select-visa {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-default);
+  color: var(--color-text-default);
+  font-family: var(--font-family);
+  overflow: hidden;
+}
+.card-select-visa--open { box-shadow: var(--shadow-md); }
+.card-select-visa__trigger {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 var(--space-4) 0 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.card-select-visa__trigger .item-visa { flex: 1; color: var(--color-text-default); }
+.card-select-visa__trigger:focus-visible { outline: 2px solid var(--color-border-default); outline-offset: -2px; border-radius: var(--radius-sm); }
+.card-select-visa--disabled .card-select-visa__trigger { cursor: default; }
+.card-select-visa--disabled .item-visa { color: var(--color-text-disabled); }
+.card-select-visa__chevron { display: inline-flex; transition: transform .2s; }
+.card-select-visa--open .card-select-visa__chevron { transform: rotate(180deg); }
+.card-select-visa__list { border-top: 1px solid var(--color-border-subtle); }
+.card-select-visa__add { padding: var(--space-2) var(--space-4) var(--space-4); }

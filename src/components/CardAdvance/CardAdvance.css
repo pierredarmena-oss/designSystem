@@ -1,0 +1,31 @@
+.card-advance {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-default);
+  color: var(--color-text-default);
+  font-family: var(--font-family);
+}
+.card-advance__head { display: flex; align-items: center; gap: var(--space-2); }
+.card-advance__logo { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px; border-radius: var(--radius-full); background: var(--color-bg-subtle); }
+.card-advance__info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.card-advance__title { font-size: 16px; line-height: 24px; font-weight: var(--font-weight-bold); }
+.card-advance__detail { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-medium); }
+.card-advance__gauge { display: flex; align-items: stretch; gap: var(--space-1); }
+.card-advance__used, .card-advance__left {
+  display: flex; flex-direction: column; align-items: flex-end;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: 12px; line-height: 16px; font-weight: var(--font-weight-medium);
+}
+.card-advance__used strong, .card-advance__left strong { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-bold); }
+.card-advance__used { color: var(--color-text-subtle); background: var(--color-bg-subtle); }
+.card-advance__left { color: var(--color-text-inverse); background: var(--color-action-default); }
+.card-advance__left--off { background: var(--color-action-disabled); }
+.card-advance__msg { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-2); padding: var(--space-4); border-radius: var(--radius-sm); background: var(--color-bg-subtle); }
+.card-advance__msg p { margin: 0; }
+.card-advance__msg-title { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-bold); }
+.card-advance__msg-text { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-medium); }
+.card-advance__msg .btn--text { align-self: flex-start; }

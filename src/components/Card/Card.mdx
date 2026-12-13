@@ -1,0 +1,84 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as S from './Card.stories';
+
+<Meta of={S} />
+
+<Title />
+
+**Status:** on prod (spec: Card) · **Figma:** [Design System › Card](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=1908-6537)
+
+A white row with an icon and a label. It is the **basic building block of settings and menus**: one tap opens a screen, a switch turns an option on, a person row shows a contact. Several Cards stacked make a menu.
+
+<Canvas of={S.Default} />
+
+## States & Variants
+
+### Default
+Icon on the left, bold label, optional detail line. The whole row is tappable when `onClick` is given (it becomes a `<button>`).
+
+<Canvas of={S.WithDetail} />
+
+### Switch
+A Toggle on the right. Tapping anywhere on the row flips the switch: the label is the switch's name.
+
+<Canvas of={S.Switch} />
+
+### User
+An Avatar replaces the icon and the row is taller (72px). Used for a beneficiary, a co-holder, a contact.
+
+<Canvas of={S.User} />
+
+### Disabled and Locked
+`disabled` greys the label: the option exists but can't be used now. `locked` shows a lock instead of the icon: the option is reserved (offer to upgrade, step not done). Neither is tappable.
+
+<Canvas of={S.Disabled} />
+<Canvas of={S.Locked} />
+
+### Inactive
+`inactive` removes the white background and shadow, for a Card placed inside another white surface (Address, a Modal).
+
+<Canvas of={S.Inactive} />
+<Canvas of={S.List} />
+
+## Usage
+
+- ✓ Menus and settings lists, one Card per entry.
+- ✓ An on/off setting: `switch`.
+- ✗ To show money movements: use **CardTransaction**.
+- ✗ To pick one choice in a list: use **CardSelect** or **Radio**.
+
+## Do / Don't
+
+- ✓ Short labels (1–3 words), detail for the current value.
+- ✓ Same icon style on every row of a list.
+- ✗ Don't put two actions on one Card (tap + switch).
+- ✗ Don't use `locked` without telling the user how to unlock it.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+- Tappable Card = `<button>`; Switch Card = `<label>` around a `role="switch"`, so the label is read with the state.
+- Focus ring `border/default` 2px around the row.
+- Contrast: label `text/default` on `bg/default`: 19.8 ✅ light and dark. Detail `text/subtle`: 4.74 ✅ light, 4.18 ❌ dark. Disabled `text/disabled`: 2.52 (allowed for disabled content).
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Background | `bg/default` (none when `inactive`) |
+| Shadow | `shadow/md` |
+| Label | `text/default` · `body/md-bold` |
+| Detail | `text/subtle` · `body/sm` |
+| Disabled label | `text/disabled` |
+| Padding / gap | `spacing/4` |
+| Radius | `radius/sm` |
+
+### Token audit (Figma)
+
+- ✅ Bound: `bg/default`, `shadow/md`, `text/default`, `text/disabled`, `bg/subtle`.
+- ❌ Hard-coded: padding 16, gaps 16 / 8, radius 12 (values match `spacing/4`, `spacing/2`, `radius/sm`).
+
+## Properties
+
+<Controls of={S.Default} />

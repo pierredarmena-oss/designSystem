@@ -1,0 +1,27 @@
+.account-card {
+  display: flex; flex-direction: column; gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-default);
+  /* elevation/particular | elevation/pro = transparent in light, coloured ring in dark */
+  box-shadow: 0 0 0 1px var(--color-elevation-particular);
+  color: var(--color-text-default);
+  font-family: var(--font-family);
+}
+.account-card--pro { box-shadow: 0 0 0 1px var(--color-elevation-pro); }
+.account-card--disabled { opacity: .4; }
+.account-card__main { display: flex; align-items: center; gap: var(--space-3); }
+.account-card__row {
+  display: flex; align-items: center; gap: var(--space-3); flex: 1; min-width: 0;
+  padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left;
+}
+button.account-card__row { cursor: pointer; }
+button.account-card__row:focus-visible, .account-card__toggle:focus-visible { outline: 2px solid var(--color-border-default); outline-offset: 2px; border-radius: var(--radius-sm); }
+.account-card__info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.account-card__name { font-size: 16px; line-height: 24px; font-weight: var(--font-weight-bold); }
+.account-card--pro .account-card__name { color: var(--color-text-pro-account); }
+.account-card__detail { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-medium); color: var(--color-text-subtle); }
+.account-card__amount { flex: none; font-size: 16px; line-height: 24px; font-weight: var(--font-weight-bold); white-space: nowrap; }
+.account-card__toggle { display: inline-flex; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; transition: transform .2s; }
+.account-card__toggle--open { transform: rotate(180deg); }
+.account-card__subs { display: flex; flex-direction: column; gap: var(--space-4); margin: 0; padding: var(--space-4) 0 0; list-style: none; border-top: 1px solid var(--color-border-subtle); }

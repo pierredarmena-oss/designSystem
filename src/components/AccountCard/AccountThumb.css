@@ -1,0 +1,16 @@
+.account-thumb {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 42px; height: 42px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-default);
+}
+.account-thumb__pro {
+  position: absolute; right: -4px; bottom: 0;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-brand-b500);
+  color: var(--color-neutral-white);
+  font-size: 10px; line-height: 14px; font-weight: var(--font-weight-bold);
+}

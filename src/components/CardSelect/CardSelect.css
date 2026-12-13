@@ -1,0 +1,30 @@
+.card-select {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-default);
+  color: var(--color-text-default);
+  font-family: var(--font-family);
+  overflow: hidden;
+}
+.card-select--open { box-shadow: var(--shadow-md); }
+.card-select__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-4);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  /* body/md-bold */
+  font-size: 16px; line-height: 24px; font-weight: var(--font-weight-bold);
+  text-align: left;
+  cursor: pointer;
+}
+.card-select__trigger:focus-visible { outline: 2px solid var(--color-border-default); outline-offset: -2px; border-radius: var(--radius-sm); }
+.card-select--disabled .card-select__trigger { cursor: default; }
+.card-select__value { flex: 1; min-width: 0; }
+.card-select__value--empty { color: var(--color-text-subtle); }
+.card-select__chevron { display: inline-flex; transition: transform .2s; }
+.card-select--open .card-select__chevron { transform: rotate(180deg); }

@@ -1,0 +1,79 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as S from './CardTransaction.stories';
+
+<Meta of={S} />
+
+<Title />
+
+**Status:** on prod (spec: CardTransaction) · **Figma:** [Design System › CardTransaction](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=2186-3631)
+
+One line of the **account history**: icon or logo, who, when, and the amount with its direction. Stacked, they make the transactions list.
+
+<Canvas of={S.Default} />
+
+## States & Variants
+
+### Outcome
+Money out: amount in default text with "-".
+
+### Income
+Money in: amount in blue with "+". The color is a bonus: the sign carries the meaning.
+
+<Canvas of={S.Income} />
+
+### Scheduled
+Planned, not debited yet: amount greyed. Say "Programmé le …" in the detail.
+
+<Canvas of={S.Scheduled} />
+
+### Failed
+Refused or cancelled: amount greyed and struck through (code-only addition, so it's not only color). Say why in the detail.
+
+<Canvas of={S.Failed} />
+
+### Advance
+A Noelse advance: amount in a blue pill.
+
+<Canvas of={S.Advance} />
+<Canvas of={S.History} />
+
+## Usage
+
+- ✓ History, last operations on home.
+- ✗ A balance: **AccountCard** / **PanelAccount**.
+
+## Do / Don't
+
+- ✓ Title = merchant or person, detail = date · category.
+- ✓ Always keep the sign.
+- ✗ Don't rely on color alone (failed = strike + detail).
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+- Hidden text adds the direction for screen readers ("4,20 € (débité)"); the visual sign is hidden.
+- Tappable line = `<button>`.
+- Contrast: income `text/interactive` on white 2.24 ❌ light / 8.85 ✅ dark. Scheduled/failed `text/disabled` 2.52 ❌ (it's real information, not disabled content: needs a darker grey in Figma). Advance white on `action/default` 2.24 ❌.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Background | `bg/default` |
+| Title | `text/default` · `body/md-bold` |
+| Detail | `text/subtle` · `body/sm` |
+| Income | `text/interactive` |
+| Scheduled / failed | `text/disabled` |
+| Advance pill | `action/default` + `text/inverse` |
+| Padding / gap | `spacing/4` |
+| Radius | `radius/sm` |
+
+### Token audit (Figma)
+
+- ❌ Hard-coded: fill `#FFFFFF`, text `#0A0A0A`, paddings 16; some texts without text style.
+- Uses the primitive `supporting/success` in one variant instead of `feedback/success`.
+
+## Properties
+
+<Controls of={S.Default} />

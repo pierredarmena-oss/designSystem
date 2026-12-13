@@ -1,0 +1,82 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as S from './PanelAccount.stories';
+
+<Meta of={S} />
+
+<Title />
+
+**Status:** on prod (spec: PanelAccount) · **Figma:** [Design System › PanelAccount](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=5375-10786)
+
+The **big account card on top of the home screen**: logo, balance, name and the 2–3 main actions of this account. The actions depend on the account type; pro accounts are black with gold text.
+
+<Canvas of={S.Default} />
+
+## States & Variants
+
+### Main and Pro
+Alimenter, Virements, IBAN FR.
+
+<Canvas of={S.Pro} />
+
+### Découverte and Limited
+Locked actions show a lock and a grey label.
+
+<Canvas of={S.Registered} />
+<Canvas of={S.Limited} />
+
+### Project
+Épargner (pro: Alimenter) and Récupérer.
+
+<Canvas of={S.Project} />
+<Canvas of={S.ProjectPro} />
+
+### POS, POS virtual, Online
+Encaisser and/or Récupérer.
+
+<Canvas of={S.PosVirtual} />
+<Canvas of={S.Pos} />
+
+### Aggregated and All accounts
+Envoyer + IBAN for another bank; `all` shows the total of all accounts, no actions.
+
+<Canvas of={S.Agreg} />
+<Canvas of={S.All} />
+
+## Usage
+
+- ✓ One per screen, on top of the home or account screen (often in a carousel with DotIndicator).
+- ✗ In a list: **AccountCard**.
+
+## Do / Don't
+
+- ✓ 2 or 3 actions max, short verbs.
+- ✗ Don't hide a locked action: show it locked so the user knows it exists.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+- `<section>` named by the account; actions are buttons with a visible label; locked = `disabled`.
+- Contrast: gold `brand/b400` on `bg/card pro` 13.28 ✅; balance 19.8 ✅.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Background | `bg/default` · pro `bg/card pro` |
+| Pro text | `brand/b400` (primitive) |
+| Action circle | `bg/subtle` |
+| Locked | `text/subtle` (`text/disabled` is invisible on `bg/subtle` in dark) |
+| Balance | `heading/lg` 24px |
+| Padding | `spacing/3` / `spacing/2` · actions gap `spacing/8` |
+| Radius | `radius/md` · `radius/full` |
+
+### Token audit (Figma)
+
+- ✅ Bound: `bg/card pro`, `brand/b400` (primitive), neutral primitives.
+- ❌ Hard-coded: `#0A0A0A`, `#393939`, `#F5F5F5`; gaps -16 / 244 / 35; radii 16 / 100 / 200.
+- No semantic token for "text on pro card": code uses the primitive `brand/b400`.
+
+## Properties
+
+<Controls of={S.Default} />
