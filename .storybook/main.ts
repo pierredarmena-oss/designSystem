@@ -20,6 +20,8 @@ export default defineMain({
     },
   ],
   "framework": "@storybook/react-vite",
+  // Logo Noelse et favicon de l'interface Storybook (voir .storybook/manager.ts).
+  staticDirs: ['./brand'],
   // Ordre du menu = ordre des pages du fichier Figma du design system.
   // Les exemples du modèle Storybook restent tout en bas.
   storySorts: [
