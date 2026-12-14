@@ -1,0 +1,132 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import defaultImg from './assets/keyboard-default-credit.png';
+import stickyImg from './assets/keyboard-sticky-secret-question.png';
+
+<Meta title="06 Patterns/Keyboard" />
+
+export const Example = ({ src, alt, width = 220, children }) => (
+  <div style={{ display: 'flex', gap: 32, alignItems: 'flex-start', flexWrap: 'wrap', margin: '16px 0 32px' }}>
+    <div style={{ flex: '1 1 320px', minWidth: 0 }}>{children}</div>
+    <figure style={{ margin: 0, width }}>
+      <img src={src} alt={alt} style={{ width: '100%', borderRadius: 12, border: '1px solid #E5E5E5' }} />
+      <figcaption style={{ fontSize: 12, color: '#737373', marginTop: 8 }}>{alt}</figcaption>
+    </figure>
+  </div>
+);
+
+# Keyboard
+
+What happens when the keyboard opens on a screen with a text field. Same behaviour on iOS and Android.
+
+✅ Validated · 🟡 To validate · ⛔ Not defined
+
+Source: Figma "Responsive behavior", section Keyboard.
+
+## Two behaviours
+
+Every screen with a text field follows **one** of these two. **Default** unless the screen is in the exception list below. ✅
+
+### 01 Default: the keyboard covers the content
+
+<Example src={defaultImg} alt="Example: Alimenter mon compte. The keyboard covers the bottom of the screen and the Continuer button. The user taps OK to see it.">
+
+```
+ ┌──────────────┐
+ │    HEADER    │  fixed
+ ├──────────────┤
+ │   CONTENT    │  visible
+ │ [ input  |  ]│  focused, visible
+ │   ........   │  hidden by keyboard
+ │╔════════════╗│
+ │║  KEYBOARD  ║│  OK
+ │║            ║│  CTA hidden behind it
+ └╚════════════╝┘
+
+   tap OK ──► keyboard closes ──► CTA visible
+```
+
+**2 user actions** to submit: OK, then the button. Accepted. ✅
+
+</Example>
+
+### 02 Exception: sticky submit
+
+<Example src={stickyImg} alt="Example: Choisissez une question secrète. The Valider button sits right above the keyboard.">
+
+```
+ ┌──────────────┐
+ │    HEADER    │  fixed
+ ├──────────────┤
+ │   CONTENT    │  visible
+ │ [ input  |  ]│  focused, visible
+ │  stretchable │  compressed
+ │ [  SUBMIT  ] │  sticky, follows
+ │╔════════════╗│  the keyboard
+ │║  KEYBOARD  ║│
+ └╚════════════╝┘
+```
+
+The button stays just above the keyboard, always visible. **1 user action** to submit. ✅
+
+Only for these screens: ✅
+
+- SignIn
+- SignUpPhoneVerify
+- SignUpSecretQuestion
+- TransferRequest
+- Label
+
+</Example>
+
+## If the button is still hidden
+
+```
+ CTA hidden ──[ tap OK ]──────────► keyboard closes, CTA visible       ✅
+            └─[ scroll the page ]──► CTA visible, keyboard stays open   ✅
+```
+
+All pages scroll. Only the header (with ←) stays fixed, outside the scroll. This also covers the exception on small phones, when the sticky button cannot fit. ✅
+
+## Forms
+
+```
+ Land on a form whose first item is a text field ──► keyboard opens        ✅
+ Tap a text field ─────────────────────────────────► keyboard opens        ✅
+ Next field, same keyboard type ───────────────────► keyboard stays open   ✅
+ Typing, then tap a dropdown ──────────────────────► keyboard closes,
+                                                     dropdown opens         ✅
+ Tap a text field picker ──────────────────────────► new page, picker on
+                                                     top, keyboard open;
+                                                     pick ► page closes,
+                                                     field filled           ✅
+```
+
+Dropdowns open above the other elements. With many or complex options, open a new page instead (how many is "many" ⛔).
+
+## Rules
+
+1. **Default is the rule**: the keyboard covers the content, OK closes it. ✅
+2. **Sticky submit only for the listed screens.** A new screen joins the list only by decision. ✅
+3. **Every page scrolls**, only the header is fixed. ✅
+4. **Never trap the user**: the button is always reachable, by OK or by scroll. ✅
+
+## Do / Don't
+
+| ✅ Do | ❌ Don't |
+|---|---|
+| Let the keyboard cover the button (Default) | Push the whole screen up on every form |
+| Sticky submit only on a screen from the list | Sticky submit on any other screen |
+| Keep the header and ← fixed | Scroll the ← away |
+| Close the keyboard when a dropdown opens | Show the keyboard and a dropdown together |
+
+## For developers
+
+| Case | Implementation |
+|---|---|
+| Default | No wrapper. Android `adjustResize` handles it. |
+| Exception | Wrap the submit in `<KeyboardStickyView>` |
+| Multi-field forms | `KeyboardAwareScrollView` + `KeyboardToolbar` (Prev / Next / Done) |
+| Bottom tab bar | `tabBarHideOnKeyboard: true` |
+| All screens | `ScrollView`; header and ← outside it |
+
+Library: `react-native-keyboard-controller` (≥ 1.21), `<KeyboardProvider>` at the root. No native `KeyboardAvoidingView`.
