@@ -1,0 +1,51 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="06 Patterns/Code entry" />
+
+# Code entry
+
+A screen where the user types a short code: the code received by SMS, the code received by email, or the secret code (PIN) they choose and confirm. It sits inside the **Screen template**.
+
+Marks: ✅ Validated · 🟡 To validate · ⛔ Not defined (see `06 Patterns/Overview`).
+
+## When to use
+
+- Checking a phone number or an email with a one-time code. 🟡 To validate
+- Choosing a secret code, then typing it again to confirm it (two screens). 🟡 To validate
+- Not for passwords or other free text: use **Form**.
+
+## Structure
+
+| # | Block | Content | Status |
+|---|---|---|---|
+| 1 | Title block | What to type and where it was sent ("Enter the code sent to 06 12 34 56 78"). | 🟡 To validate |
+| 2 | Code boxes | One box per digit. | 🟡 To validate |
+| 3 | Keypad | Numeric keypad. | 🟡 To validate |
+| 4 | Help action | "Code non reçu ?" (`Button` `style="text"`), opens the help modal. | 🟡 To validate |
+
+## Spacing
+
+Same as the Screen template: margins 16 (`spacing/4`), top of content 16 (`spacing/4`). ✅ Validated
+
+## Behaviour
+
+- **The code is submitted automatically when the last digit is typed.** No "Valider" button, for every code (SMS, email, secret code). ✅ Validated (the SMS screen with a "Valider" button in Figma is an old inconsistency to fix)
+- On iPhone, the SMS code can be filled by the keyboard suggestion (autofill); it then submits right away. 🟡 To validate
+- Secret code: the second screen asks for the same code again. 🟡 To validate
+- **Resend the code** ("Resend the SMS", "Resend the email") ⛔ Not defined.
+
+- Keyboard: the SMS code screen (SignUpPhoneVerify) is in the sticky-submit list of **06 Patterns / Keyboard**. ✅
+
+## Errors
+
+- Wrong code ⛔ Not defined.
+- The two secret codes do not match ⛔ Not defined.
+- Code expired, too many attempts ⛔ Not defined.
+
+## Example
+
+Register flow: "Secret code" + "Confirm secret code" move on alone when the last digit is typed. The "SMS code" screen still shows a "Valider" button in Figma: to update.
+
+## Open questions
+
+- What the user sees between the last digit and the next screen (loader on the boxes?).

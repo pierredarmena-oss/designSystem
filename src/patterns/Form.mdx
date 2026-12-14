@@ -1,0 +1,54 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="06 Patterns/Form" />
+
+# Form
+
+A screen where the user types or picks information (phone number, email, name…), then continues to the next step. It always sits inside the **Screen template**.
+
+Marks: ✅ Validated · 🟡 To validate · ⛔ Not defined (see `06 Patterns/Overview`).
+
+## When to use
+
+- The user gives information the app needs to continue a flow. 🟡 To validate
+- One topic per screen: phone on one screen, email on the next. Do not mix unrelated fields. 🟡 To validate
+- To type a code (SMS, secret code), use **Code entry** instead.
+
+## Structure
+
+| # | Block | Content | Status |
+|---|---|---|---|
+| 1 | Title block | From the Screen template: what we ask, and why. | 🟡 To validate |
+| 2 | Fields | One `TextField` per piece of information, with a `label`. | 🟡 To validate |
+| 3 | Main action | `Button` `style="primary"` `fullWidth` in the bottom action zone ("Continue", "Validate"). | 🟡 To validate |
+| 4 | Help action (optional) | `Button` `style="text"` under the main action. | 🟡 To validate |
+
+## Spacing
+
+| Where | Value | Token | Status |
+|---|---|---|---|
+| Padding of the form content | 16 | `spacing/4` (`--space-4`) | 🟡 To validate |
+| Between two fields | 16 | `spacing/4` (`--space-4`) | 🟡 To validate |
+| Left and right margin | 16 | `spacing/4` | ✅ Validated (from Screen template) |
+
+## Behaviour
+
+- **The main button is disabled until the step is valid** (`Button` `disabled`). It turns active as soon as all required fields are correct. 🟡 To validate
+- Keyboard: when it opens, what it hides and how the user reaches the button follow **06 Patterns / Keyboard**.
+- The keyboard type matches the field: numbers for a phone number, email keyboard for an email. 🟡 To validate
+- On tap on the main button, the button shows `loading` while the server answers, then the next screen opens. 🟡 To validate
+- What the user typed is kept when they come back with the back arrow (unless the step is past the point of no return). 🟡 To validate
+
+## Errors
+
+- A field with a wrong value shows its message with `TextField` `error` (red border and text under the field). When it appears (while typing, on leaving the field, or on tap on the button) ⛔ Not defined.
+- Error texts ("Invalid email", "Phone number already used") ⛔ Not defined.
+- Server error after tap on the main button ⛔ Not defined.
+
+## Example
+
+Register flow: the "Phone number" and "Email" screens. "Continue" stays grey until the number has 10 digits, then turns active.
+
+## Open questions
+
+- When does a field error appear? Recommended: when the user leaves the field or taps the main button, never while they are still typing.
