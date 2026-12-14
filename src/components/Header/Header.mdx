@@ -1,0 +1,107 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as HeaderStories from './Header.stories';
+
+<Meta of={HeaderStories} />
+
+<Title />
+
+**Status:** on prod · **Figma:** [Design System › header](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=608-32367)
+
+The top of every mobile screen. It stacks the **iPhone status bar**, a **navigation row** (back button, optional icon on the right) and the **text** of the screen. It has two intents: name the page (`title`) or tell the user what to do on this step (`instruction`).
+
+<Canvas of={HeaderStories.Default} />
+
+## States & Variants
+
+### Title
+
+One line, centered between the back button and the right icon, in `title/xl`. It names **where the user is** ("My cards", "Choose a bank"). If it is too long it ends with "…": keep it short.
+
+<Canvas of={HeaderStories.Title} />
+
+### Instruction
+
+The navigation row stays empty in the middle; the text goes below, full width, on several lines. The headline asks for **an action** ("Enter your phone number"). A part of it can be highlighted in brand gold (`text/brand`) to stress the key words. An optional description adds one sentence of help.
+
+<Canvas of={HeaderStories.Instruction} />
+
+### Status bar
+
+On for mobile screens, off on web or when the header sits under a system bar.
+
+<Canvas of={HeaderStories.WithoutStatusBar} />
+
+### Icons
+
+- **Left**: back arrow. Present on every screen except the home of a tab.
+- **Right** (optional): help (headset, Figma default) or close (in a flow that can be cancelled).
+
+<Canvas of={HeaderStories.WithClose} />
+
+## Usage
+
+### When to use
+
+- `title` on navigation screens (lists, settings, details).
+- `instruction` on each step of a flow (transfer, onboarding, card order).
+
+### When not to use
+
+- As a section title inside a page: use the `title/*` styles or a **Label**.
+
+## Do / Don't
+
+- ✓ Keep a `title` to a few words.
+- ✓ Write an `instruction` as an action, with a verb.
+- ✓ Hide the status bar on web.
+- ✗ Don't use `instruction` as a simple subtitle.
+- ✗ Don't use the same text for the title and the instruction of the same screen.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+### Keyboard
+
+`Tab` reaches the back button, then the right icon. `Enter` / `Space` activates them. Each icon has a 44×44 touch area.
+
+### Focus
+
+2px `text/default` ring around the icon.
+
+### Contrast
+
+| Element | Light | Dark |
+|---|---|---|
+| Title, icons (`text/default`) | 19.8 ✅ | 19.8 ✅ |
+| Highlight (`text/brand`) | 2.23 ❌ | 13.28 ✅ |
+
+⚠️ In light, the gold highlight is too pale for text. It's big bold text (24px), so the minimum is 3:1: still under it.
+
+### Screen readers
+
+- The title / headline is the page's `h1`: screen readers announce it first.
+- The highlight is part of the same sentence: read in one go.
+- Back button: "Back, button". Right icon: its `label` ("Help", "Close").
+- The status bar is decorative and hidden.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Background | `bg/default` |
+| Text and icons | `text/default` · `title/xl` · `body/md` |
+| Highlight | `text/brand` |
+| Padding | `spacing/4` |
+| Gap headline ↔ description | `spacing/2` |
+
+### Token audit (Figma)
+
+- Colors, paddings and text styles are bound ✅. One of the cleanest components.
+- The `instruction` title frame: right padding 16 and gap 8 are not bound to Spacing.
+- Property names have typos: `Descripton` (boolean) next to `Description` (text).
+- Spec says title text is centered; in Figma it's left-aligned in a 334px box. Code follows the spec (centered).
+
+## Properties
+
+<Controls of={HeaderStories.Default} />

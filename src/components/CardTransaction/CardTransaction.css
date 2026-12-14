@@ -1,0 +1,27 @@
+.card-transaction {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-default);
+  color: var(--color-text-default);
+  font-family: var(--font-family);
+  text-align: left;
+}
+button.card-transaction { cursor: pointer; }
+button.card-transaction:focus-visible { outline: 2px solid var(--color-border-default); outline-offset: 2px; }
+.card-transaction__icon { display: inline-flex; flex: none; }
+.card-transaction__info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.card-transaction__title { font-size: 16px; line-height: 24px; font-weight: var(--font-weight-bold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-transaction__detail { font-size: 14px; line-height: 20px; font-weight: var(--font-weight-medium); color: var(--color-text-subtle); }
+.card-transaction__amount { flex: none; font-size: 16px; line-height: 24px; font-weight: var(--font-weight-bold); white-space: nowrap; }
+.card-transaction--income .card-transaction__amount { color: var(--color-text-interactive); }
+.card-transaction--scheduled .card-transaction__amount,
+.card-transaction--failed .card-transaction__amount { color: var(--color-text-disabled); }
+.card-transaction--failed .card-transaction__amount { text-decoration: line-through; }
+.card-transaction--advance .card-transaction__amount { padding: 0 var(--space-2); border-radius: var(--radius-full); background: var(--color-action-default); color: var(--color-text-inverse); }
+.card-transaction__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

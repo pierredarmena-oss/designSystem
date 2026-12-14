@@ -1,0 +1,115 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as CheckboxStories from './Checkbox.stories';
+
+<Meta of={CheckboxStories} />
+
+<Title />
+
+**Status:** on prod · **Figma:** [Design System › Checkbox](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=5840-1884)
+
+A form control that lets the user tick **one or several independent options**. Each checkbox works on its own: ticking one does not untick the others. It is also used for a single consent ("I accept the terms").
+
+<Canvas of={CheckboxStories.Default} />
+
+## States & Variants
+
+<Canvas of={CheckboxStories.AllStates} />
+
+### Unchecked
+
+An empty 20px square with a 2px blue border (`action/default`). This is the starting state of almost every checkbox: the user has not chosen yet. Clicking the box **or its label** ticks it.
+
+### Checked
+
+The same blue square with a check mark inside. The option is chosen. Clicking again unticks it.
+
+### Indeterminate
+
+A grey square (`action/disabled`) with a short dash. It only exists on a **parent** checkbox ("Select all") when **some, but not all**, of its children are ticked. The user never sets it directly: a click on it ticks everything. See the *select all* example below.
+
+| State | `checked` | `indeterminate` | Look |
+|---|---|---|---|
+| Unchecked | false | false | Blue empty box |
+| Checked | true | false | Blue box + check |
+| Indeterminate | false | true | Grey box + dash |
+
+There is **no disabled state** in Figma. Pierre's spec mentions one: it is not built yet (see the token audit below).
+
+## Usage
+
+### When to use
+
+- Several options can be chosen at the same time (categories, notifications, documents to export).
+- A single yes/no consent that the user must give explicitly (terms, newsletter).
+
+### When not to use
+
+- Only one option can be chosen: use a **Radio**.
+- A setting that applies immediately (on/off): use a **Toggle**.
+
+## In context
+
+**Select all.** The parent is indeterminate while only some categories are ticked.
+
+<Canvas of={CheckboxStories.InContextGroup} />
+
+## Do / Don't
+
+- ✓ Always pair each checkbox with a visible text label.
+- ✓ Group related checkboxes in a `fieldset` with a `legend`.
+- ✓ Use the indeterminate state for a partial "Select all".
+- ✗ Don't use a checkbox when only one option is expected: use a Radio.
+- ✗ Don't pre-tick a checkbox without a clear reason, and never a consent.
+- ✗ Don't use a checkbox to trigger an action immediately: use a Toggle or a Button.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| `Tab` / `Shift + Tab` | Moves to / away from the checkbox. |
+| `Space` | Ticks or unticks. |
+
+### Focus
+
+A 2px ring in `text/default` around the box, only with the keyboard (`:focus-visible`).
+
+### Contrast
+
+The border is a graphic: minimum **3:1** against the background.
+
+| Element | Light | Dark |
+|---|---|---|
+| Blue box (`action/default`) | 2.24 ❌ | 8.85 ✅ |
+| Grey box, indeterminate (`action/disabled`) | 1.48 ❌ | 1.71 ❌ |
+
+⚠️ Same known issue as the other blue elements: to fix in Figma first.
+
+### Screen readers
+
+- It's a real `<input type="checkbox">`: announced "I accept the terms, checkbox, not checked".
+- Indeterminate is announced as "mixed".
+- Without a visible label, pass `ariaLabel`.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Border and check | `action/default` |
+| Indeterminate border and dash | `action/disabled` |
+| Label | `text/default`, `body/md` |
+| Gap box ↔ label | `spacing/2` |
+
+### Token audit (Figma)
+
+- Radius 3px (box) and 2px (dash): **hard-coded**, no radius token that small.
+- Border width 2px: hard-coded (no border-width tokens in the DS).
+- Spec vs Figma: the spec says checked = blue fill + white icon and lists a **disabled** state; Figma draws an outline box and has no disabled variant. Code follows Figma.
+- Figma property is spelled `inderterminated`.
+
+## Properties
+
+<Controls of={CheckboxStories.Default} />

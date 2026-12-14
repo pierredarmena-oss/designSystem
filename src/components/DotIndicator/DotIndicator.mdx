@@ -1,0 +1,107 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as DotIndicatorStories from './DotIndicator.stories';
+
+<Meta of={DotIndicatorStories} />
+
+<Title />
+
+**Status:** ready to dev · **Figma:** [Design System › DotIndicator](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=5448-3524)
+
+A pagination indicator for carousels and onboarding. One dot per slide; the dot of the current slide stretches into a **pill**. It tells the user where they are and how many slides are left.
+
+<Canvas of={DotIndicatorStories.Default} />
+
+## States & Variants
+
+### Dot states
+
+- **Inactive**: an 8×8 circle, in a muted color.
+- **Active**: an 8×32 pill, in a strong color. It animates its width when the slide changes.
+
+### Bg default
+
+On white or dark screens: inactive in `action/disabled`, active in `action/default`.
+
+<Canvas of={DotIndicatorStories.OnDefault} />
+
+### Bg brand
+
+On a cream surface (`bg/brand`): inactive in `brand/b300`, active in white.
+
+<Canvas of={DotIndicatorStories.OnBrand} />
+
+### Clickable (code only)
+
+With `onChange`, each dot becomes a button that jumps to its slide. Without it, the component is a plain indicator.
+
+<Canvas of={DotIndicatorStories.Clickable} />
+
+## Usage
+
+### When to use
+
+- Carousels and onboarding flows with **2 to 8** slides.
+- Centered below the carousel content.
+
+### When not to use
+
+- More than 8 slides: show a counter instead ("3 / 12").
+- As the main navigation: pair it with swipe and/or "Next" buttons.
+
+## In context
+
+<Canvas of={DotIndicatorStories.InContextOnboarding} />
+
+## Do / Don't
+
+- ✓ Use `bg="brand"` on a `bg/brand` surface.
+- ✓ Keep `active` in sync with the slide on screen.
+- ✗ Don't use `bg="default"` on a cream surface, or `brand` on white: the white pill disappears.
+- ✗ Don't resize the dots to create hierarchy.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+### Keyboard
+
+Indicator only: nothing (not focusable). Clickable: `Tab` goes through each dot, `Enter` / `Space` jumps to the slide.
+
+### Focus
+
+Clickable dots get a 2px `text/default` ring, keyboard only. Each dot has a 28×24px invisible touch area around it.
+
+### Contrast
+
+| Element | Background | Ratio | Minimum |
+|---|---|---|---|
+| Active, default (blue) | white | 2.24 ❌ | 3 |
+| Inactive, default (grey) | white | 1.48 ❌ | 3 |
+| Active, brand (white) | `bg/brand` | 1.49 ❌ | 3 |
+
+⚠️ All fail, but the **position is also said in text** to screen readers, so the information is not lost. Visually, the pill shape carries the state.
+
+### Screen readers
+
+- Indicator only: one group read as "Slides: 2 of 4"; the dots are hidden.
+- Clickable: each dot reads "Slide 2 of 4", and the current one is marked "current".
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Default: inactive / active | `action/disabled` / `action/default` |
+| Brand: inactive / active | `brand/b300` / `neutral/white` (primitives) |
+| Gap between dots | `spacing/3` |
+| Vertical padding | `spacing/2` |
+| Radius | `radius/full` |
+
+### Token audit (Figma)
+
+- Brand variant uses **primitive** colors (`brand/b300`, `neutral/white`) instead of semantic tokens: it won't adapt to dark mode. Candidates: a semantic `indicator/brand-inactive` / `-active`, to create in Figma.
+- Dot radius 20: **hard-coded** (code uses `radius/full`).
+- Gap and padding are correctly bound to Spacing ✅.
+
+## Properties
+
+<Controls of={DotIndicatorStories.Default} />

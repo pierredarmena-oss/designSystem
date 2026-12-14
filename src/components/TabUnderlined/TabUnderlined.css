@@ -1,0 +1,18 @@
+.tabunderlined { display: flex; gap: var(--space-4); font-family: var(--font-family); }
+
+.tabunderlined__tab {
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-bottom: 4px solid transparent; /* 4px: hard-coded in Figma */
+  background: none;
+  color: var(--color-text-default); /* Figma: #000000 / #0A0A0A hard-coded */
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--font-weight-bold); /* body/md-bold */
+  opacity: 0.5; /* Figma: off = 50% opacity */
+  cursor: pointer;
+}
+.tabunderlined__tab--on { opacity: 1; border-bottom-color: currentColor; }
+.tabunderlined__tab:focus-visible { outline: 2px solid var(--color-text-default); outline-offset: 2px; }

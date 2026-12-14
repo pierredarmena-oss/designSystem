@@ -1,0 +1,62 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as S from './Item.stories';
+
+<Meta of={S} />
+
+<Title />
+
+**Status:** on prod · **Figma:** [Design System › Item](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=630-9974)
+
+One row of a list or of a menu: a bold label, and optionally an icon on the left, a detail line and an amount on the right. It's the building block of the **SearchBar** suggestions and of simple lists.
+
+<Canvas of={S.Default} />
+
+## States & Variants
+
+### Default
+
+Transparent background, label in `text/default`.
+
+### Focused
+
+Blue background (`action/default`) and white text: the row under the keyboard (arrow keys) or the finger. Only one focused row at a time.
+
+<Canvas of={S.Focused} />
+
+### With icon, detail and amount
+
+<Canvas of={S.Full} />
+
+## Usage
+
+- ✓ In menus, suggestion lists, simple lists.
+- ✗ For a transaction with logo and status, use **CardTransaction**.
+
+## Do / Don't
+
+- ✓ Keep the label on one line.
+- ✗ Don't highlight several rows at once.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+- Inside SearchBar, each Item is an `option` of a `listbox`; the focused one is `aria-selected`.
+- Contrast: label 19.8 ✅; white on blue (focused) **2.24 ❌** in light and dark.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Focused background | `action/default` |
+| Text | `text/default` / `text/inverse` (focused) · `body/md-bold` |
+| Padding | `spacing/4` |
+| Gap | `spacing/2` |
+
+### Token audit (Figma)
+
+All bound ✅ (paddings, gap, colors, text style).
+
+## Properties
+
+<Controls of={S.Default} />

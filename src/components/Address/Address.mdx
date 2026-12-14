@@ -1,0 +1,60 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as S from './Address.stories';
+
+<Meta of={S} />
+
+<Title />
+
+**Status:** on prod (spec: —) · **Figma:** [Design System › Address](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=5688-8527)
+
+A titled address field: a **Card title** (inactive, no background) followed by a **TextField**. Used when the user gives a delivery or home address (card order, KYC).
+
+<Canvas of={S.Default} />
+
+## States & Variants
+
+### Empty
+Field empty, label in place.
+
+### Filled
+The address is typed. The field follows TextField states (focus, filled).
+
+<Canvas of={S.Filled} />
+
+### Error
+Use the TextField `error` message under the field.
+
+<Canvas of={S.WithError} />
+
+## Usage
+
+- ✓ One address per block.
+- ✗ For a full postal form (street, zip, city split): stack several TextFields instead.
+
+## Do / Don't
+
+- ✓ Title tells which address (livraison, domicile).
+- ✗ Don't hide the label once filled.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+- The field has `autoComplete="street-address"`, so the browser can fill it.
+- Label and error follow TextField (see its page).
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Title | Card (inactive) |
+| Field | TextField |
+
+### Token audit (Figma)
+
+- ❌ Hard-coded: padding 16 and gap 16 of the wrapper.
+- No spec file for Address.
+
+## Properties
+
+<Controls of={S.Default} />

@@ -1,0 +1,35 @@
+.dot-indicator {
+  --dot-off: var(--color-action-disabled);
+  --dot-on: var(--color-action-default);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+}
+/* Brand: Figma uses PRIMITIVE colors here (brand/b300, neutral/white), not semantic ones. */
+.dot-indicator--brand {
+  --dot-off: var(--color-brand-b300);
+  --dot-on: var(--color-neutral-white);
+}
+
+/* _Dot: 8x8 circle, active = 32x8 pill. Radius 20 is hard-coded in Figma: radius/full gives the same pill. */
+.dot {
+  display: block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--dot-off);
+  transition: width 200ms ease, background-color 200ms ease;
+}
+.dot--active { width: 32px; background: var(--dot-on); }
+
+/* Clickable dots: a bigger invisible touch area, same look */
+.dot--button { position: relative; cursor: pointer; }
+.dot--button::before { content: ''; position: absolute; inset: -8px -6px; }
+.dot--button:focus-visible { outline: 2px solid var(--color-text-default); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) { .dot { transition: none; } }

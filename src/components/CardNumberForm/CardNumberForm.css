@@ -1,0 +1,7 @@
+.cardform { display: flex; flex-direction: column; gap: var(--space-4); width: 100%; max-width: 358px; }
+.cardform__head { display: flex; justify-content: space-between; align-items: flex-end; }
+.cardform__logos { display: flex; align-items: center; gap: var(--space-4); }
+/* Expiry + CVC side by side. Gap 32 is hard-coded in Figma: spacing/8. */
+.cardform__row { display: flex; gap: var(--space-8); }
+.cardform__col { flex: 1; min-width: 0; }
+.cardform .label { display: block; }

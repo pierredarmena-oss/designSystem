@@ -1,0 +1,105 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as AvatarStories from './Avatar.stories';
+
+<Meta of={AvatarStories} />
+
+<Title />
+
+**Status:** on prod · **Figma:** [Design System › Avatar](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=1684-6270)
+
+A round picture that represents **a person or a company**: a beneficiary, a contact, the user's own profile. It shows the initials by default, a photo when there is one, and becomes a camera button on edit screens.
+
+<Canvas of={AvatarStories.Default} />
+
+## States & Variants
+
+<Canvas of={AvatarStories.AllVariants} />
+
+### Text (initials)
+
+The default and the fallback. A grey disc (`bg/subtle`) with 1 or 2 bold initials, taken from the name: "Marie Martin" gives **MM**, a single word like "Noelse" gives **N**. The code computes them: never type them by hand.
+
+### Image
+
+A cropped photo fills the disc. The photo can come from the user or from a contact import. As soon as a photo exists, use `kind="image"`.
+
+<Canvas of={AvatarStories.Image} />
+
+### Button
+
+Only on the **edit beneficiary / edit profile** screens. A camera icon invites the user to add a photo; a tap opens the photo picker. With a photo, the camera sits on a small disc over it, to invite a replacement.
+
+<Canvas of={AvatarStories.ButtonWithPhoto} />
+
+### By size
+
+- **md** (40px): lists, headers, compact rows.
+- **lg** (80px): profile and detail screens.
+
+## Usage
+
+### When to use
+
+- Next to a name in a list of people or companies.
+- At the top of a profile or beneficiary screen (lg).
+
+### When not to use
+
+- For a bank or a brand logo: show the logo itself.
+- For a generic "user" silhouette: initials are the fallback.
+
+## In context
+
+<Canvas of={AvatarStories.InContextList} />
+
+## Do / Don't
+
+- ✓ Use `kind="text"` when there is no photo and the screen is read-only.
+- ✓ Use `kind="button"` on edit screens only.
+- ✗ Don't show more than 2 initials.
+- ✗ Don't change the background color: keep `bg/subtle` so dark mode works.
+- ✗ Don't use a square or rounded-square shape.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+### Keyboard
+
+Text and image: not focusable. Button: `Tab` to reach it, `Enter` / `Space` to open the picker.
+
+### Focus
+
+Button only: 2px `text/default` ring.
+
+### Contrast
+
+| Element | Light | Dark |
+|---|---|---|
+| Initials (`text/default` on `bg/subtle`) | 18.16 ✅ | 11.55 ✅ |
+| Camera icon | 18.16 ✅ | 11.55 ✅ |
+
+### Screen readers
+
+- Text: read as the **full name** ("Marie Martin"), not "M M".
+- Image: `alt` = the full name.
+- Button: "Change the photo of Marie Martin, button".
+- Next to a visible name in a list, the avatar repeats it: acceptable, but you can hide it with `aria-hidden` on the wrapper.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Background | `bg/subtle` |
+| Initials and icon | `text/default` · `body/sm-bold` (md) · `title/xl` (lg) |
+| Radius | `radius/full` |
+
+### Token audit (Figma)
+
+- **Image** variants: background `#F5F5F5` and hidden text `#000000` are **hard-coded**; radius 195.9 hard-coded.
+- **Button** variant: radius 391.8 hard-coded, hidden "MM" text hard-coded `#000000` without text style. The button exists in **lg only** (named `size=md` but 80px).
+- Text md radius is bound to a variable named `16` (Spacing 16 = 64px) instead of `radius/full`: works, but the wrong collection.
+
+## Properties
+
+<Controls of={AvatarStories.Default} />

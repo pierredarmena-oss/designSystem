@@ -1,0 +1,62 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as S from './CardSelectVisa.stories';
+
+<Meta of={S} />
+
+<Title />
+
+**Status:** on prod (spec: CardSelectVisa) · **Figma:** [Design System › CardSelectVisa](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=1891-8123)
+
+Lets the user **choose which saved bank card pays** (top up, subscription), or add a new one. Closed, it shows the selected card; open, it lists all cards and an "Ajouter une carte" text button.
+
+<Canvas of={S.Default} />
+
+## States & Variants
+
+### Closed
+The selected card (ItemVisa) in default text, chevron down.
+
+### Open
+Shadow, chevron up, all saved cards below a thin separator; the selected one is highlighted. The add button sits at the bottom.
+
+<Canvas of={S.Open} />
+
+### Disabled
+Greyed, no chevron: the payment card can't be changed here.
+
+<Canvas of={S.Disabled} />
+
+## Usage
+
+- ✓ Paying with an external card (top up).
+- ✗ Choosing an account: **CardSelect** / **AccountCard**.
+
+## Do / Don't
+
+- ✓ Keep "Ajouter une carte" always available in the open list.
+- ✗ Don't list expired cards as selectable.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+- The trigger is a button with `aria-expanded`; the list is a `listbox` named "Cartes enregistrées".
+- Contrast: see ItemVisa.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Background | `bg/default` |
+| Shadow (open) | `shadow/md` |
+| Separator | `border/subtle` |
+| Add button | Button `text` |
+| Radius | `radius/sm` |
+
+### Token audit (Figma)
+
+- ❌ Hard-coded: fill `#FFFFFF`, text `#0A0A0A`, paddings 16, gap 9, radius 12; card text without text style.
+
+## Properties
+
+<Controls of={S.Default} />

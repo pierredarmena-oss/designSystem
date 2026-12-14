@@ -1,0 +1,56 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as S from './ItemVisa.stories';
+
+<Meta of={S} />
+
+<Title />
+
+**Status:** on prod (spec: CardSelectVisa) · **Figma:** [Design System › ItemVisa](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=2277-1923)
+
+One **saved bank card** in a list: network logo, masked number, holder and expiry on three lines. Used inside **CardSelectVisa**.
+
+<Canvas of={S.Default} />
+
+## States & Variants
+
+### Default
+Text in `text/subtle`: an option among others.
+
+### Focused
+Blue background, white text: the selected card.
+
+<Canvas of={S.Focused} />
+
+## Usage
+
+- ✓ Only inside a list of cards (CardSelectVisa).
+- ✗ To show the Noelse card itself: **NoelseCard**.
+
+## Do / Don't
+
+- ✓ Always mask the number (4 last digits).
+- ✗ Never show the CVV.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+- The logo is decorative (`alt=""`): the network name is written in the text.
+- Contrast: `text/subtle` 4.74 ✅ light / 4.18 ❌ dark; focused white on `action/default` 2.24 ❌.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Text | `text/subtle` · `body/sm` |
+| Focused | `action/default` + `text/inverse` |
+| Padding / gap | `spacing/4` |
+
+### Token audit (Figma)
+
+- ❌ Hard-coded: text `#8E8E8E` (no token, close to `text/subtle` #737373) and `#FFFFFF`, gap 9 (not on the 4px grid), text without text style.
+- ✅ Focused background bound to `interactive/i400` (primitive, code uses `action/default`).
+
+## Properties
+
+<Controls of={S.Default} />

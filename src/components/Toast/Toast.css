@@ -1,0 +1,29 @@
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 358px; /* Figma width */
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-inverse);
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--font-weight-bold); /* body/md-bold */
+  animation: toast-in 300ms ease;
+}
+.toast--success { background: var(--color-feedback-success); }
+/* Figma: only the Failed toast has a shadow, hard-coded (not the shadow/md style). shadow/md is the closest token. */
+.toast--failed { background: var(--color-feedback-error); box-shadow: var(--shadow-md); }
+
+.toast__icon { display: inline-flex; flex: none; }
+.toast__message { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Enter: slides up 16px and fades in (spec) */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(var(--space-4)); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }

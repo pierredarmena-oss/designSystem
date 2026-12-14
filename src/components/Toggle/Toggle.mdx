@@ -1,0 +1,105 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ToggleStories from './Toggle.stories';
+
+<Meta of={ToggleStories} />
+
+<Title />
+
+**Status:** on prod · **Figma:** [Design System › Toggle](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=316-774) · **Spec name:** Switch
+
+A switch that turns a setting **on or off, with an immediate effect**: no "Save" button is needed. Typical uses are card settings (contactless, online payments) and notification preferences.
+
+<Canvas of={ToggleStories.Default} />
+
+## States & Variants
+
+<Canvas of={ToggleStories.AllVariants} />
+
+### Off
+
+Grey track (`action/disabled`), white knob on the left. The setting is inactive.
+
+### On
+
+Blue track (`action/default`), knob slides to the right. The change applies at once.
+
+### Disabled
+
+The whole toggle at **40% opacity**, on or off. The user can see the current value but can't change it (e.g. a setting locked by the bank). Explain why next to it.
+
+### By size
+
+- **md** (default, 50×31): the standard mobile size, the most used.
+- **sm** (36×24 with a 2px margin): in dense lists or on desktop.
+
+## Usage
+
+### When to use
+
+- A binary setting whose effect is **immediate**.
+
+### When not to use
+
+- The change needs a confirmation step: use a Checkbox + Button, or a Modal.
+- Several choices: use Checkboxes or Radios.
+- To submit a form: use a **Button**.
+
+## In context
+
+<Canvas of={ToggleStories.InContextSettings} />
+
+## Do / Don't
+
+- ✓ Always pair with a visible label that names the setting, not the action ("Contactless payments", not "Enable").
+- ✓ Apply the change right away, and show a Toast if it fails.
+- ✗ Don't use a toggle in a form that needs "Save".
+- ✗ Don't disable without explaining why.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| `Tab` | Moves to / away from the toggle. |
+| `Space` | Turns it on or off. |
+
+### Focus
+
+A 2px ring in `text/default` around the track, keyboard only.
+
+### Contrast
+
+| Element | Light | Dark | Minimum |
+|---|---|---|---|
+| Track on (blue) | 2.24 ❌ | 8.85 ✅ | 3 |
+| Track off (grey) | 1.48 ❌ | 1.71 ❌ | 3 |
+
+⚠️ The off track is very light in both themes. The knob position (left/right) also tells the state, which helps.
+
+### Screen readers
+
+- `<input type="checkbox" role="switch">`: announced "Contactless payments, switch, on".
+- The animation is turned off when the user asks for reduced motion.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Track off | `action/disabled` |
+| Track on | `action/default` |
+| Knob | `action/inverse` |
+| Radius | `radius/full` |
+| Gap label ↔ toggle | `spacing/3` |
+
+### Token audit (Figma)
+
+- Radius 100 / 150: **hard-coded** (code uses `radius/full`).
+- Disabled = 40% opacity, hard-coded.
+- Spec vs Figma: the spec calls it **Switch** with sizes `default / lg` and a knob shadow (`shadow/md`). Figma calls it **Toggle**, sizes `sm / md`, **no shadow**. Code follows Figma.
+
+## Properties
+
+<Controls of={ToggleStories.Default} />

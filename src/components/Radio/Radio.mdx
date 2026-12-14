@@ -1,0 +1,113 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as RadioStories from './Radio.stories';
+
+<Meta of={RadioStories} />
+
+<Title />
+
+**Status:** on prod · **Figma:** [Design System › Radio](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=370-559)
+
+A single-choice control. Radios always come **in a group** of mutually exclusive options: choosing one unchooses the others. Use it when the user must pick exactly one answer and should see every option at once.
+
+<Canvas of={RadioStories.Default} />
+
+## States & Variants
+
+<Canvas of={RadioStories.AllVariants} />
+
+### Unselected
+
+An empty 24px circle with a thin border (1.5px). The option is available but not chosen.
+
+### Selected
+
+A 15px dot fills the middle of the circle, in the same color as the border. Only one radio of a group can be in this state.
+
+### Disabled
+
+The black style at **40% opacity**. The option is visible but can't be chosen (e.g. a delivery option unavailable in the user's country). Explain why next to it.
+
+### By style
+
+- **blue** (default): on white or light surfaces.
+- **black**: on brand (cream) surfaces or when the screen is in black & white. Becomes white in dark mode (`action/secondary`).
+
+## Usage
+
+### When to use
+
+- 2 to 5 options, only one can be chosen (delivery mode, card type, account).
+- Pre-select the safest or most common option.
+
+### When not to use
+
+- On/off setting: use a **Toggle**.
+- Several answers allowed: use **Checkboxes**.
+- More than 5 options: use a list or a picker.
+
+## In context
+
+**Delivery choice.** Each option is a row; the label carries the title, a subtitle sits below.
+
+<Canvas of={RadioStories.InContextGroup} />
+
+## Do / Don't
+
+- ✓ Use within a group: one radio is always chosen.
+- ✓ Always pair with a visible label, and group with a `fieldset` + `legend`.
+- ✓ Pre-select the most common or safest default.
+- ✗ Don't use a single radio on its own.
+- ✗ Don't use for binary on/off settings.
+- ✗ Don't disable an option without saying why.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| `Tab` | Enters the group (on the chosen radio) and leaves it. |
+| Arrows | Move and choose inside the group. |
+| `Space` | Chooses the focused radio. |
+
+The group behaves this way only if all radios share the same `name`.
+
+### Focus
+
+A 2px ring in `text/default` around the circle, with the keyboard only.
+
+### Contrast
+
+| Element | Light | Dark | Minimum |
+|---|---|---|---|
+| Blue circle | 2.24 ❌ | 8.85 ✅ | 3 |
+| Black circle (white in dark) | 19.8 ✅ | 19.8 ✅ | 3 |
+| Disabled | exempt | exempt | none |
+
+### Screen readers
+
+- Real `<input type="radio">`: announced "Standard delivery, radio button, 1 of 2, selected".
+- The `legend` of the fieldset is read when entering the group.
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Blue style | `action/default` |
+| Black style and disabled | `action/secondary` |
+| Radius | `radius/full` |
+| Label | `text/default`, `body/md` |
+
+### Token audit (Figma)
+
+- Radius 150 / 15: **hard-coded** (code uses `radius/full`).
+- Border 1.5px and disabled opacity 40%: hard-coded.
+- One variant is named `Style=blac` (typo), and the 2 disabled variants are named `Style=blue` but drawn in black.
+- Selected dot is off-center by 0.5px in the blue variant.
+- Spec lists a **creme** style (`brand/b400`) that doesn't exist in Figma: not built.
+
+## Properties
+
+<Controls of={RadioStories.Default} />

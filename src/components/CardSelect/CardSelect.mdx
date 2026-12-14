@@ -1,0 +1,68 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as S from './CardSelect.stories';
+
+<Meta of={S} />
+
+<Title />
+
+**Status:** on prod (spec: CardSelect) · **Figma:** [Design System › CardSelect](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=630-10086)
+
+A white card that **opens a short list of Items to pick one choice** (an account, a reason, a period). Lighter than a full select screen; for more than ~7 choices use a SearchBar.
+
+<Canvas of={S.Default} />
+
+## States & Variants
+
+### Closed
+Shows the current choice in bold and a chevron down. Placeholder in `text/subtle` when nothing is chosen.
+
+<Canvas of={S.Empty} />
+
+### Open
+The card grows, gets the shadow, the chevron turns up and the list of Items appears. The current choice is highlighted (focused Item, blue). Choosing closes the list.
+
+<Canvas of={S.Open} />
+
+### Inactive
+No chevron, can't open: the choice is fixed in this context.
+
+<Canvas of={S.Disabled} />
+
+## Usage
+
+- ✓ 2 to 7 short choices.
+- ✗ Many choices or search needed: **SearchBar**.
+- ✗ 2–3 choices always visible: **Radio** or **TabBubble**.
+
+## Do / Don't
+
+- ✓ Pre-select the most likely choice.
+- ✗ Don't put long sentences in the options.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+- Button with `aria-haspopup="listbox"` + `aria-expanded`; the list is a `listbox` of `option`s (`aria-activedescendant`).
+- Keyboard: ↓/↑ open and move, Enter/Space choose, Escape closes. Blur closes.
+- Contrast: value 19.8 ✅. Highlighted option white on `action/default`: 2.24 ❌ (same issue as Button, fix starts in Figma).
+
+## Tokens
+
+| Element | Token |
+|---|---|
+| Background | `bg/default` |
+| Shadow (open) | `shadow/md` |
+| Text | `text/default` · `body/md-bold` |
+| Highlight | Item focused (`action/default`) |
+| Padding | `spacing/4` · gap `spacing/2` |
+| Radius | `radius/sm` |
+
+### Token audit (Figma)
+
+- ✅ Bound: fills and text colors.
+- ❌ Hard-coded: radius 12.
+
+## Properties
+
+<Controls of={S.Default} />

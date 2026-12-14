@@ -1,0 +1,43 @@
+.radio {
+  --radio-color: var(--color-action-default);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--font-weight-medium); /* body/md */
+  color: var(--color-text-default);
+  cursor: pointer;
+}
+.radio--black { --radio-color: var(--color-action-secondary); }
+
+/* Disabled: Figma uses the black style at 40% opacity (opacity not tokenized). */
+.radio--disabled { --radio-color: var(--color-action-secondary); opacity: 0.4; cursor: not-allowed; }
+
+.radio__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+
+/* 24x24 circle, 1.5px border inside (border width not tokenized in Figma). */
+.radio__circle {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--radio-color);
+  border-radius: var(--radius-full);
+}
+
+/* Selected: 15px dot in the middle */
+.radio__input:checked + .radio__circle::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: var(--radius-full);
+  background: var(--radio-color);
+}
+
+.radio__input:focus-visible + .radio__circle {
+  outline: 2px solid var(--color-text-default);
+  outline-offset: 2px;
+}

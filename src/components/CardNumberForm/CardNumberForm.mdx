@@ -1,0 +1,67 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as S from './CardNumberForm.stories';
+
+<Meta of={S} />
+
+<Title />
+
+**Status:** on prod · **Figma:** [Design System › CardNumberForm](https://www.figma.com/design/cSNzTMpjfYrd3xNBRdAUx0/Design-system?node-id=5452-3576)
+
+The block where the user **types a bank card**: number, expiry date, CVC and cardholder name, with the accepted card logos and a security note. It's a composition of **Label**, **TextField** and **InfoPanel**: change those and this block follows.
+
+<Canvas of={S.Default} />
+
+## States & Variants
+
+### Filled false / true
+
+Empty fields show their hint; once typed, the labels float on the borders (TextField behavior).
+
+<Canvas of={S.Filled} />
+
+### With errors
+
+Each field shows its own message under it.
+
+<Canvas of={S.WithErrors} />
+
+### Payment link
+
+Without the cardholder block, when the name is already known.
+
+<Canvas of={S.PaymentLink} />
+
+## Usage
+
+- ✓ Add a card, pay with a card.
+- ✗ To show a saved card: use **CardSelectVisa** / **ItemVisa**.
+
+## Do / Don't
+
+- ✓ Keep the security InfoPanel: it reassures at the most sensitive step.
+- ✓ Format the number by groups of 4 while typing.
+- ✗ Don't ask for the cardholder name if you already know it.
+
+## Accessibility
+
+Rules and how to test: [Foundations › Accessibility](?path=/docs/01-foundations-accessibility--docs).
+
+- Each field has its label and the right `autoComplete` (`cc-number`, `cc-exp`, `cc-csc`, `cc-name`): browsers and password managers can fill the card.
+- Number fields use `inputMode="numeric"`: phones show the number pad.
+- The card logos are one image: "Accepted cards: CB, Visa, Mastercard, American Express".
+- Contrast: see **TextField** and **Label**.
+
+## Tokens
+
+Inherits from Label, TextField, InfoPanel. Own spacing: `spacing/4` between blocks, `spacing/8` between expiry and CVC.
+
+### Token audit (Figma)
+
+- Gap 16 and 32 and radius 12: **hard-coded**.
+- Inherits every TextField and InfoPanel gap (grey border, `#FAFAFA` background).
+- The Amex background `#016FD0` is a brand color: normal.
+- `PaymentLink` boolean: its effect isn't visible in Figma; in code it hides the cardholder block (best guess).
+
+## Properties
+
+<Controls of={S.Default} />
